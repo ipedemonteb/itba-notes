@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Listas en la exportación a PDF (Better Export PDF / export nativo)
+   Todo está bajo .print, que solo existe en el documento que se exporta,
+   así que no cambia cómo se ve dentro de Obsidian.
+
+   1. Justificar el texto de los bullets / listas numeradas (justify.css solo
+      justifica <p>, y los ítems de lista no son <p>).
+   2. Achicar el espacio entre un párrafo y la lista que lo sigue. bullets.css
+      usa las clases .el-p / .el-ul, pero Better Export PDF envuelve cada bloque
+      en un <div> sin clase, así que esas reglas no aplican en el PDF.
+   ========================================================================== */
+
+/* 1. Justificar ítems de lista */
+.print .markdown-rendered li {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* 2. Espacio párrafo → lista (divs sin clase de Better Export PDF) */
+.print .markdown-rendered div:has(> p) + div:has(> ul, > ol),
+.print .markdown-rendered div.el-p + div.el-ul,
+.print .markdown-rendered div.el-p + div.el-ol {
+  margin-top: -0.8em !important;
+}
+
+.print .markdown-rendered ul,
+.print .markdown-rendered ol {
+  margin-top: 0 !important;
+  margin-block-start: 0 !important;
+  padding-top: 0 !important;
+}
+
+.print .markdown-rendered li {
+  margin-top: 0.1em !important;
+  margin-bottom: 0.1em !important;
+}

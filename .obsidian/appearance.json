@@ -7,7 +7,8 @@
     "bullets",
     "mermaid",
     "pdf-callout-fix",
-    "claude-mermaid"
+    "claude-mermaid",
+    "pdf-lists"
   ],
   "cssTheme": "Cupertino",
   "baseFontSize": 16,

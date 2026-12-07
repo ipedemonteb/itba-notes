@@ -7,7 +7,10 @@
           "codeblock": {
             "activeLineColor": "--color-base-30",
             "backgroundColor": "--code-background",
-            "highlightColor": "--text-highlight-bg",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "--text-highlight-bg"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#A30505",
@@ -72,7 +75,10 @@
           "codeblock": {
             "activeLineColor": "--color-base-30",
             "backgroundColor": "--code-background",
-            "highlightColor": "--text-highlight-bg",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "--text-highlight-bg"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#A30505",
@@ -142,7 +148,10 @@
           "codeblock": {
             "activeLineColor": "#3B3D4E",
             "backgroundColor": "#44475a",
-            "highlightColor": "#6272a4",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "#6272a4"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#f8f8f2",
@@ -207,7 +216,10 @@
           "codeblock": {
             "activeLineColor": "#e9e9f2",
             "backgroundColor": "#f8f8f2",
-            "highlightColor": "#e1d6f5",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "#e1d6f5"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#282a36",
@@ -277,7 +289,10 @@
           "codeblock": {
             "activeLineColor": "#504945",
             "backgroundColor": "#3c3836",
-            "highlightColor": "#5B5654",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "#5B5654"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#ebdbb2",
@@ -342,7 +357,10 @@
           "codeblock": {
             "activeLineColor": "#E0D2AE",
             "backgroundColor": "#EBDBB2",
-            "highlightColor": "#d5c4a1",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "#d5c4a1"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#3c3836",
@@ -412,7 +430,10 @@
           "codeblock": {
             "activeLineColor": "#434C5E",
             "backgroundColor": "#3B4252",
-            "highlightColor": "#4C566A",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "#4C566A"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#E5E9F0",
@@ -477,7 +498,10 @@
           "codeblock": {
             "activeLineColor": "#D8DEE9",
             "backgroundColor": "#ECEFF4",
-            "highlightColor": "#5E81AC66",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "#5E81AC66"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#3B4252",
@@ -547,7 +571,10 @@
           "codeblock": {
             "activeLineColor": "#073642",
             "backgroundColor": "#002B36",
-            "highlightColor": "#054b5c",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "#054b5c"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#A30505",
@@ -612,7 +639,10 @@
           "codeblock": {
             "activeLineColor": "#EDE8D6",
             "backgroundColor": "#FCF6E4",
-            "highlightColor": "#E9DFBA",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "#E9DFBA"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#A30505",
@@ -682,7 +712,10 @@
           "codeblock": {
             "activeLineColor": "#292e42",
             "backgroundColor": "#24283b",
-            "highlightColor": "#414868",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "#414868"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#c0caf5",
@@ -747,7 +780,10 @@
           "codeblock": {
             "activeLineColor": "#B5B7BA",
             "backgroundColor": "#c3c5c9",
-            "highlightColor": "#d5d6e2",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "#d5d6e2"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#343b58",
@@ -817,7 +853,10 @@
           "codeblock": {
             "activeLineColor": "#073642",
             "backgroundColor": "#002B36",
-            "highlightColor": "#054b5c",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "#054b5c"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#A30505",
@@ -882,7 +921,10 @@
           "codeblock": {
             "activeLineColor": "#EDE8D6",
             "backgroundColor": "#2B2B2B",
-            "highlightColor": "#E9DFBA",
+            "highlightColor": {
+              "useBackgroundColor": true,
+              "backgroundColor": "#E9DFBA"
+            },
             "alternateHighlightColors": {},
             "languageBorderColors": {},
             "textColor": "#A30505",
@@ -1024,7 +1066,9 @@
       "avoidPageBreaks": false
     },
     "common": {
-      "enableInSourceMode": false
+      "enableInSourceMode": false,
+      "disableEditorSyntaxHighlight": false,
+      "enableHtmlCodeBlocks": false
     },
     "prompts": {
       "editedDefaults": {},
@@ -1049,7 +1093,8 @@
       "executeCode": {
         "enabled": true,
         "styleOutput": true,
-        "executeCodeSeparatorStyle": "zigzag"
+        "executeCodeSeparatorStyle": "zigzag",
+        "additionalLanguages": ""
       }
     },
     "frontmatter": {
@@ -1069,7 +1114,10 @@
         "codeblock": {
           "activeLineColor": "#434C5E",
           "backgroundColor": "#3B4252",
-          "highlightColor": "#4C566A",
+          "highlightColor": {
+            "useBackgroundColor": true,
+            "backgroundColor": "#4C566A"
+          },
           "alternateHighlightColors": {},
           "languageBorderColors": {},
           "textColor": "#E5E9F0",
@@ -1134,7 +1182,10 @@
         "codeblock": {
           "activeLineColor": "#D8DEE9",
           "backgroundColor": "#ECEFF4",
-          "highlightColor": "#5E81AC66",
+          "highlightColor": {
+            "useBackgroundColor": true,
+            "backgroundColor": "#5E81AC66"
+          },
           "alternateHighlightColors": {},
           "languageBorderColors": {},
           "textColor": "#3B4252",
