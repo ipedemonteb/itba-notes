@@ -119,7 +119,7 @@ $$\text{Acción} + \text{Contribución} + \text{Escala} + \text{Horizonte Tempor
 Henry Mintzberg plantea 5 Ps para pensar la estrategia:
 1. **Plan**: pensar la estrategia como justamente un plan, es decir, un curso de acción conscientemente determinado para abordar una situación específica. Se elaboran antes de las acciones en las que se aplican.
 2. **Patrón**: está centrada en la acción, en lo que es el comportamiento esperado (que se desea que se produzca). La estrategia es consistencia en el comportamiento. El patrón debe venir desde la alta dirección.
-3. **Pauta de Acción**: consiste en una maniobra o táctica para desincentivar a un competidor, para ganar la partida al contrincante o competidor. Incluye el branding
+3. **Pauta de Acción**: consiste en una maniobra o táctica para desincentivar a un competidor, para ganar la partida al contrincante o competidor. Incluye el branding.
 4. **Posición**: se centra en la mirada, sobre todo desde afuera. Tiene en cuenta cuál es el lugar que decide ocupar la organización y qué posición ubica respecto al entorno (interacción entre el medio interno y externo). Implica asumir una estrategia frente a sus competidores.
 5. **Perspectiva**: refiere a lo que pasa dentro de una organización, y cómo esta percibe el mundo y a las cosas. Forma parte de lo que Mirtzberg llama una mentalidad colectiva, es decir, compartida entre todos los miembros de la organización a través de intenciones y acciones. Abarca la ideología propia de la organización, la cultura, el encuadre, etc. Para McDonald’s, esto se basa en "calidad, servicio y limpieza", pero en un hospital sería "el compromiso con el bienestar del paciente".
 
