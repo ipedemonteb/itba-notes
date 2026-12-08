@@ -10,6 +10,7 @@
   "displayMetadata": false,
   "debug": false,
   "isTimestamp": false,
+  "saveNextToNote": false,
   "enabledCss": false,
   "concurrency": "5",
   "version": "2",

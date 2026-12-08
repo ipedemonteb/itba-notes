@@ -34,3 +34,15 @@
   margin-top: 0.1em !important;
   margin-bottom: 0.1em !important;
 }
+
+/* ==========================================================================
+   Imágenes en la exportación a PDF y en la vista de lectura (no en edición):
+   un poco de aire respecto del texto de arriba
+   ========================================================================== */
+.print .markdown-rendered .image-embed,
+.print .markdown-rendered p > img,
+.markdown-reading-view .markdown-rendered .image-embed,
+.markdown-reading-view .markdown-rendered p > img {
+  display: block;
+  margin-top: 0.5em !important;
+}
