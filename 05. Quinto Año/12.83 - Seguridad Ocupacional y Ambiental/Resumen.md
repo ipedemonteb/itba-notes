@@ -48,7 +48,7 @@ Cuando se sale de esas barreras, decimos que **perdimos el control** de ese pr
 ---
 ## Contaminación Ambiental
 
-La contaminación ambiental se refiere al ambiente laboral, es decir, que nos interesa estudiar la contaminación dentro del lugar de trabajo. Según su acción, los contaminantes pueden ser clasificados en:
+La **contaminación ambiental** se refiere al ambiente laboral, es decir, que nos interesa estudiar la contaminación dentro del lugar de trabajo. Según su acción, los contaminantes pueden ser clasificados en:
 - Irritantes: Absorción, irritan piel o mucosas.
 - Asfixiantes:
     - Simples: Desplaza el aire que hay en un entorno de trabajo remplazándolo por el agente asfixiante (CO2 o nitrógeno). 
@@ -273,7 +273,7 @@ Como ya vimos, en este formulario se deben seguir los siguientes pasos:
 En las empresas hay señalización de colores, y ellos no son aleatorios, sino que están normados:
 ![[Pasted image 20260908090626.png|center|556]]
 
-Cuando hablamos de **ergonomía** nos referimos a las buenas prácticas para proteger a las personas para que no contraigan enfermedades profesionales como puede ser una lumbalgia o distintas lesiones por traumas acumulativos por repetición. es importante que haya conceptos de ergonomía en los puestos de trabajo en las empresas, teniendo en consideración también que es clave erradicar el concepto de la **persona promedio**. Las medidas tomadas pueden no servirle al que es muy alto ni al que es muy bajo.
+Cuando hablamos de **ergonomía** nos referimos a las buenas prácticas para proteger a las personas para que no contraigan enfermedades profesionales como puede ser una lumbalgia o distintas lesiones por traumas acumulativos por repetición. Es importante que haya conceptos de ergonomía en los puestos de trabajo en las empresas, teniendo en consideración también que es clave erradicar el concepto de la **persona promedio**. Las medidas tomadas pueden no servirle al que es muy alto ni al que es muy bajo.
 
 Al analizar las posturas de trabajo, el objetivo principal es evitar el **torque o momento de la fuerza** ($\text{Fuerza} \times \text{Distancia}$). Para minimizar el torque resultante ($\tau = F \cdot d$), es imprescindible aplicar dos medidas preventivas conjuntas:
 1. **Acotar la fuerza**: disminuyendo las cargas o pesos a levantar.
@@ -287,7 +287,7 @@ En la práctica, muchos operarios arrancan usando el elemento, pero con el tiemp
 - **Realimentación correctiva**: señalar y corregir al trabajador de inmediato cuando no usa el equipo de protección.
 - **Realimentación positiva**: felicitar y reforzar la conducta cuando sí lo utiliza.
 
-Algunos mecanismos de prevención de riesgos son los siguientes. El **Lockout** (bloqueo físico) consiste en colocar una traba mecánica o candado para impedir físicamente el cambio de estado de un comando.  El **Tagout** (etiquetado e identificación) es la tarjeta o rótulo que acompaña al candado, la cual lleva la identificación clara del responsable para advertir visiblemente que el sistema está intervenido.
+Algunos mecanismos de prevención de riesgos son los siguientes. El **Lockout** (bloqueo físico) consiste en colocar una traba mecánica o candado para impedir físicamente el cambio de estado de un comando. El **Tagout** (etiquetado e identificación) es la tarjeta o rótulo que acompaña al candado, la cual lleva la identificación clara del responsable para advertir visiblemente que el sistema está intervenido.
 
 Un clásico accidente a nivel mundial al ingresar a un espacio confinado es el efecto en cadena por rescate improvisado. Para evitar estas fatalidades, el ingreso a espacios confinados exige un estricto **permiso de trabajo** vinculado a un procedimiento seguro, el cual debe contemplar como mínimo:
 - Medición de atmósfera
@@ -367,6 +367,15 @@ El proceso de auditoría de tercera parte es el siguiente:
 3. **Emisión del certificado**: Tiene una validez de tres años, con la condición de recibir auditorías anuales de seguimiento.
 4. **Dos Auditorías de Seguimiento**: Verifica que el sistema esté vivo y en funcionamiento. Son más cortas.
 5. **Re-Certificación**: Se realiza al tercer año y se debe revisar en mayor detalle el sistema. En caso de aprobarse, se vuelve al paso 3.
+
+---
+## Aspectos LegalesAspectos Legales
+
+Las siguientes cuatro leyes, con sus números y sus decretos reglamentarios, se deben conocer y recordar, ya que son las que regulan fundamentalmente la actividad laboral:
+- **Ley 19.587 (Higiene y Seguridad) → Dec. 351/79**:  el decreto reglamentario tiene un cuerpo importante, porque es el que detalla todas las cuestiones técnicas y reglamentarias, con números, asociadas a la higiene y seguridad.
+- **Ley 24.557 (Riesgos del Trabajo) → Dec. 170/96 y 334/96**: es la génesis de las ARTs.
+- **Ley 20.744 (Contrato de Trabajo) → Dec. 390/76**: es la que regula el vínculo entre empleadores y empleados. Establece la obligatoriedad de los derechos y deberes de cada una de las partes.
+- **Ley 14.250 (Convenios Colectivos de Trabajo) → Dec. 1135/04**: indica que pueden realizarse convenios particulares por actividad, como la agraria, la construcción, la minera o la metalúrgica. 
 
 ---
 ## Ambiente
