@@ -79,7 +79,7 @@ El **arco eléctrico (arc flash)** es un fenómeno durante el cual se produce un
 - **Alta tensión (AT)**: tensiones sobre de 33.000V.
 - **Tensión de seguridad**: hasta 24V respecto a tierra tanto en ambientes secos y húmedos se considerará como tensión de seguridad.
 
-De la electricidad, mata la intensidad de corriente, no el voltaje, ya que hay una dependencia de la resistencia en la trayectoria. La **tetanización** se produce cuando pasan mas de 10mA por las manos, que tienden a cerrarse (se generan contracciones en los músculos)
+De la electricidad, mata la intensidad de corriente, no el voltaje, ya que hay una dependencia de la resistencia en la trayectoria. La **tetanización** se produce cuando pasan mas de 10mA por las manos, que tienden a cerrarse (se generan contracciones en los músculos).
 
 Los efectos fisiológicos indirectos de la electricidad:
 - Trastornos Cardiovasculares: El choque eléctrico afecta al ritmo cardíaco.
@@ -184,7 +184,7 @@ Para controlar el ruido, se pueden proponer las siguientes **barreras preventiva
 ---
 ## Riesgos Visuales
 
-Más de 80% de toda la información que llega al cerebro es de origen visual. La Ley pide que se tengan en cuenta tres factores fundamentales. El primero, es la **illuminancia**. Nos importa cuánto flujo luminoso por unidad de superficie impacta en la zona de interés. Ese flujo se llama **lúmenes**, y es proporcional a la iluminación y relativo a la distancia de la fuente. 
+Más de 80% de toda la información que llega al cerebro es de origen visual. La Ley pide que se tengan en cuenta tres factores fundamentales. El primero, es la **iluminancia**. Nos importa cuánto flujo luminoso por unidad de superficie impacta en la zona de interés. Ese flujo se llama **lúmenes**, y es proporcional a la iluminación y relativo a la distancia de la fuente. 
 
 El segundo factor es la **uniformidad de iluminancia**. No siempre necesitamos la misma iluminación para el mismo entorno. Entonces, no se pueden exceder los limites de altura de montaje y desplazamiento para evitar producir un estrés en el ojo por falta de uniformidad.
 
@@ -345,6 +345,8 @@ Es recomendable tener una matriz más simple, porque el resultado no va a variar
 
 El resultado del proceso, es una matriz del siguiente aspecto:
 ![[Pasted image 20260925175734.png|center]]
+Las normas ISO 14001 e ISO 45001 establecen una **jerarquía de los controles**, que prioriza los de mayor fiabilidad: eliminación, sustitución, controles de ingeniería, señales, advertencias y controles administrativos, y por último EPP.
+
 La pirámide de Bird muestra que por cada 641 accidentes, se tienen:
 - 1 lesión mortal o grave
 - 10 lesiones leves
@@ -369,7 +371,7 @@ El proceso de auditoría de tercera parte es el siguiente:
 5. **Re-Certificación**: Se realiza al tercer año y se debe revisar en mayor detalle el sistema. En caso de aprobarse, se vuelve al paso 3.
 
 ---
-## Aspectos LegalesAspectos Legales
+## Aspectos Legales
 
 Las siguientes cuatro leyes, con sus números y sus decretos reglamentarios, se deben conocer y recordar, ya que son las que regulan fundamentalmente la actividad laboral:
 - **Ley 19.587 (Higiene y Seguridad) → Dec. 351/79**:  el decreto reglamentario tiene un cuerpo importante, porque es el que detalla todas las cuestiones técnicas y reglamentarias, con números, asociadas a la higiene y seguridad.
@@ -665,6 +667,8 @@ El **monóxido de carbono** proviene de la combustión incompleta. Su peligro ra
 
 Cuando una persona tiene problemas respiratorios, lo primero que se analiza es el **material particulado (PM)**, que es un contaminante presente en el aire. El problema es que lo inhalamos y penetra en los pulmones, y cuanto más pequeño es, más profundo llega.
 
+Los **BTEX** son el **benceno**, el **tolueno**, el **etilbenceno** y el **xileno**. Forman parte de los **compuestos orgánicos volátiles (COV)** y se miden como indicador de los mismos. Los **PAH** son los hidrocarburos aromáticos policíclicos. Tienen varios anillos aromáticos y la mayoría son carcinogénicos. Su principal problema es que son **resistentes a la degradación**. Las **dioxinas** tienen origen industrial, derivado principalmente de la combustión y de la industria química. Pueden ser mortales incluso en dosis mínimas. Los **PCBs** son los **bifenilos policlorados**, que se utilizaban mucho como fluidos refrigerantes en transformadores y condensadores eléctricos.
+
 Recordemos la diferencia entre ambos tipos de exposición:
 - **Crónica**, una exposición sostenida en el tiempo.
 - **Aguda**, un pico de concentración en un momento dado.
@@ -816,8 +820,8 @@ El **estudio de impacto ambiental (EsIA)** es el corazón de la evaluación de i
 Para el EsIA, el **método de Conesa Fernández-Vítora** se organiza en los siguientes pasos:
 1. Definición de tres matrices: 
 	1. Matriz de Impacto: se identifican los factores ambientales, agrupados por medio (físico, natural, antrópico o perceptual), luego se definen las acciones y se cruzan cada factor con cada acción.
-	2. Matriz de Importancia: se le asigna un valor a cada cruce entre factor y acción.  Se clasifica luego en compatible ($I<25$), moderado ($25\leq I \leq 50$), severo ($50 < I \leq 50$) o crítico ($I > 75$).
-	3. Matriz de Cuantifiación: En cada celda se registra la importancia $I$ (en UIP) y la magnitud $M$ (en UCA, unidades de calidad ambiental), y el impacto ambiental resulta de su producto ($IA=I\times M$).
+	2. Matriz de Importancia: se le asigna un valor a cada cruce entre factor y acción. Ese valor se obtiene con una **fórmula polinómica**, sumando variables como la intensidad, la extensión, el momento, etc. Se clasifica luego en compatible ($I<25$), moderado ($25\leq I \leq 50$), severo ($50 < I \leq 75$) o crítico ($I > 75$).
+	3. Matriz de Cuantifiación: En cada celda se registra la importancia $I$ (en UIP) y la magnitud $M$ (en UCA, unidades de calidad ambiental), y el impacto ambiental resulta de su producto ($IA=I\times M$). La magnitud se calcula con una **función de transformación**, que convierte el valor de un indicador en una calidad ambiental entre 0 y 1.
 2. Cálculo del impacto ambiental sobre cada factor evaluado.
 3. Diseño del plan de gestión ambiental: incluye dos tipos de medidas, las correctoras (mitigadoras, correctoras, compensadoras y planes de contingencia) y las de vigilancia (monitoreo e información)
 
