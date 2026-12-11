@@ -156,7 +156,7 @@ La **carga de fuego** es un estudio que se realiza, calculando un equivalente en
 ---
 ## Riesgos Sonoros
 
-El órgano sensitivo del oído es la **cóclea**, que transforma las vibraciones en impulsos eléctricos que luego son llevados al cerebro. Algunas definiciones importantes:
+El órgano sensitivo del oído es la **cóclea**, que transforma las vibraciones en impulsos eléctricos que luego son llevados al cerebro. La primera zona de la cóclea en dañarse es la de los $4.000\text{Hz}$, y el daño no se puede reparar. Algunas definiciones importantes:
 - **Sonido**: vibración mecánica que se propaga en un medio elástico.
 - **Ruido**: es un sonido indeseable, inarticulado y confuso.
 - **Medición del Nivel Sonoro**: se utiliza una escala logarítmica para medir niveles de intensidad (presión).
@@ -428,7 +428,7 @@ La **atmósfera** es la capa gaseosa que rodea el planeta. A su vez, sus capas e
 - **Estratósfera**: al ascender hay una primera zona de temperatura constante, y luego la temperatura aumenta paulatinamente hasta alcanzar, en la **estratopausa**, una temperatura cercana a la de superficie.
 - **Tropósfera**: es la zona más baja, donde la temperatura desciende al ascender. Entre la tropósfera y la estratósfera se encuentra la **tropopausa**. Con los **cumulonimbus**, nubes que se extienden en toda la altura troposférica, podemos saber visualmente hasta dónde llega.
 
-La **ionósfera** no está definida por el perfil térmico, sino que es una capa de la atmósfera ionizada que se forma por efecto de la radiación solar y de la radiación cósmica. 
+La **ionósfera** no está definida por el perfil térmico, sino que es una capa de la atmósfera ionizada que se forma por efecto de la radiación solar y de la radiación cósmica. Como la ionósfera depende mucho de la radiación solar, su nivel bajo difuso (nivel D) está presente de día y se va difuminando de noche.
 
 Normalmente, cuando subimos en la tropósfera, la temperatura disminuye (lo sabemos de haber subido alguna montaña). Sin embargo, por diversas causas que no estudiaremos aquí, suelen ocurrir **inversiones térmicas**, ya sea a nivel del suelo o en altura. Son fenómenos que pueden durar horas, bastantes días o incluso meses.
 $$\begin{gathered} \text{Condiciones normales:} \quad \frac{dT}{dz} < 0 \\[2ex] \text{Inversión térmica:} \quad \frac{dT}{dz} > 0 \end{gathered}$$
@@ -581,7 +581,7 @@ Para que se formen las **olas** es necesaria la presencia de un área con gran p
 ---
 ## Energía y Biósfera
 
- La superficie de la TIerra emite radiación. Esta radiación es la que choca con la capa de **gases de efecto invernadero**, por lo que no puede salir completamente: una parte queda atrapada y vuelve hacia la superficie, elevando la temperatura.
+ La superficie de la Tierra emite radiación. Esta radiación es la que choca con la capa de **gases de efecto invernadero**, por lo que no puede salir completamente: una parte queda atrapada y vuelve hacia la superficie, elevando la temperatura.
  ![[Pasted image 20261016200922.png|center|548]]
 
 El efecto invernadero es causado por gases de origen tanto natural como antropogénico (es decir, de la actividad humana), y siempre existió, permitiendo que la temperatura promedio de la Tierra no sea tan baja. La radiación del Sol puede atravesar estos gases y la de la Tierra no, y esto se explica con la **ley de Planck**, que describe la emisión de energía según la longitud de onda para una dada temperatura. 
@@ -621,13 +621,13 @@ La **ley de Liebig** dice que el rendimiento de un cultivo está limitado por el
 
 Las especies pueden clasificarse según su estrategia de vida en **especies r** (o r-estrategas) y **especies K** (o K-estrategas):
 
-| **Especies r**                          | **Especies K**                                |
-| --------------------------------------- | --------------------------------------------- |
-| Se reproducen rápido                    | Respetan la capacidad de carga del ecosistema |
-| Tienen muchos hijos                     | Poseen períodos de gestación largos           |
-| No invierten mucha energía en cuidarlos | Tienen pocos hijos                            |
-| Suelen ser organismos sencillos         | Invierten mucha energía en cuidarlos          |
-| Son colonizadores                       | Son complejos y desplazan a los colonizadores |
+|             **Especies r**              |                **Especies K**                 |
+| :-------------------------------------: | :-------------------------------------------: |
+|          Se reproducen rápido           | Respetan la capacidad de carga del ecosistema |
+|           Tienen muchos hijos           |      Poseen períodos de gestación largos      |
+| No invierten mucha energía en cuidarlos |              Tienen pocos hijos               |
+|     Suelen ser organismos sencillos     |     Invierten mucha energía en cuidarlos      |
+|            Son colonizadores            | Son complejos y desplazan a los colonizadores |
 
 Las especies **r** se reproducen **r**ápido, y las especies **K** respetan la capacidad de **c**arga del ecosistema. La **capacidad de carga** es la cantidad máxima de individuos que un ecosistema puede sostener con sus recursos.
 
