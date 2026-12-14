@@ -1,14 +1,14 @@
 ## Capa Física
 
-La **capa física** es el soporte físico para entablar comunicaciones. El **medio de coaxil** tiene un core de cobre con un material aislante y otro conductor de malla trenzada que cubre ese material. Esto es contenido por una capa protectora de plástico. Tiene una característica importante que es la inmunidad al ruido.
+La **capa física** es el soporte físico para entablar comunicaciones. El **medio coaxial** tiene un core de cobre con un material aislante y otro conductor de malla trenzada que cubre ese material. Esto es contenido por una capa protectora de plástico. Tiene una característica importante que es la inmunidad al ruido.
 
-El **Unshielded Twisted Pair (UTP)** consiste en dos hilos de un material de cobre que funcionan de manera diferencial. Es muy poco inmune al ruido, ya que no tiene la malla que veíamos antes. Para mejorar la supervivencia se lo trenza.
+El **Unshielded Twisted Pair (UTP)** consiste en dos hilos de un material de cobre que funcionan de manera diferencial. Es muy poco inmune al ruido, ya que no tiene la malla que veíamos antes. Para mejorar la inmunidad al ruido se lo trenza.
 
 La **fibra óptica** consiste en un filamento de vidrio del grosor de un cabello o de un polímero con características similares al vidrio de la frecuencia a la que transmite. El transporte de información se realiza según dos modos:
-- **Multimodo**: Se utiliza para cortas distancias (menores a 1Km), y se idetnfican mediante una cobertura exterior de color naranja.
-- **Monomodo**: Se utiliza para distancias largas (mayores a 1Km), y se identifican mediante una cobertura exterior de color amarillo.
+- **Multimodo**: Se utiliza para distancias cortas (menores a 1 km), y se identifican mediante una cobertura exterior de color naranja.
+- **Monomodo**: Se utiliza para distancias largas (mayores a 1 km), y se identifican mediante una cobertura exterior de color amarillo.
 
-Los **cables submarinos** son la misma fibra monomodo que vimos recién pero con embañado mecánico que, según la zona a instalar, es más o menos gordo. 
+Los **cables submarinos** son la misma fibra monomodo que vimos recién pero con blindaje mecánico que, según la zona a instalar, es más o menos gordo. 
 
 Los **medios no guiados** transportan ondas electromagnéticas sin usar un conductor físico, propagando la señal a través del aire o del vacío a la velocidad de la luz. El espectro para medios no guiados se divide en tres rangos principales según el uso y comportamiento de la onda:
 - **Microondas ($2\text{ GHz}$ a $40\text{ GHz}$):** Se utilizan para enlaces punto a punto terrestres (entre torres de telecomunicación) o enlaces satelitales, requiriendo alineación precisa y línea de vista despejada.
@@ -18,7 +18,7 @@ Los **medios no guiados** transportan ondas electromagnéticas sin usar un condu
 Los **radioenlaces de microondas terrestres** son sistemas de comunicación inalámbrica punto a punto que utilizan ondas electromagnéticas de alta frecuencia para transmitir datos a través de la atmósfera.
 
 En las **comunicaciones inalámbricas por satélite**, los sistemas se clasifican según la altitud de su órbita con respecto a la Tierra:
-- **GEO (Geostationary Earth Orbit):** Aporx. $36.000\text{ km}$. El periodo orbital coincide con la velocidad de rotación terrestre y por ende permanece en una posición fija. Facilita la comunicación sin necesidad de mover las antenas receptoras.
+- **GEO (Geostationary Earth Orbit):** Aprox. $36.000\text{ km}$. El periodo orbital coincide con la velocidad de rotación terrestre y por ende permanece en una posición fija. Facilita la comunicación sin necesidad de mover las antenas receptoras.
 - **MEO (Medium Earth Orbit):** Entre $10.000\text{ km}$ y $20.000\text{ km}$. No giran a la misma velocidad angular que la Tierra y son menos comunes para telecomunicaciones convencionales.
 - **LEO (Low Earth Orbit):** De $5.000\text{ km}$ o menos. Al estar tan cerca de la Tierra, se desplazan a gran velocidad y requieren antenas motorizadas con capacidad de seguimiento o la creación de constelaciones.
 
@@ -36,7 +36,7 @@ El **cableado estructurado** es un tendido de cables que provee voz, datos, vide
 
 El tramo que va desde la toma de usuario en la pared hasta el rack o armario de telecomunicaciones de esa misma planta, es el **tendido horizontal** (con un límite estricto de $100\text{m}$ por canal). Para interconectar los diferentes pisos con la sala de comunicaciones principal (MDF o Data Center), se utiliza el **tendido vertical**, el cual requiere medios de mayor capacidad y ancho de banda.
 
-Historicamente, la infraestructura de cableado en edificios pasó por dos etapas:
+Históricamente, la infraestructura de cableado en edificios pasó por dos etapas:
 - **Instalaciones Heterogéneas:** Redes separadas para voz y datos. 
 - **Instalaciones Homogéneas:** Red unificada bajo un mismo estándar.
 
@@ -46,7 +46,7 @@ Los **conectores** de cobre más comunes son el **RJ-11**, utilizado históricam
 
 El **rack** o gabinete de telecomunicaciones es la estructura metálica estandarizada diseñada para alojar y organizar los equipos de red, paneles de conexiones (patch panels), servidores y sistemas de energía (UPS). La altura útil y la capacidad de los racks se miden en **Unidades de Rack (U o RU)**. Todos los equipos para montaje en rack (como un switch estándar de $1\text{U}$ o un servidor de $2\text{U}$ a $4\text{U}$) respetan esta modularidad vertical y los orificios normalizados en los rieles.
 
-La **patchera de cobre (Patch Panel)** es el elemento pasivo modular (típicamente de $1\text{U}$ o $2\text{U}$ con 24 o 48 puertos) que sirve como punto de terminación y ordenamiento de todo el cableado horizontal que llega al rack. En su vista posterior, los cables UTP rígidos que vienen desde los puestos de trabajo se conectan de forma directa y permanente sin ficha RJ-45. En su vista frontal, cada cable queda expuesto a través de una boca hembra RJ-45 numerada y rotulada.  La patchera se interconecta a los switches mediante cables de parcheo cortos y flexibles  llamados **patch cords**. 
+La **patchera de cobre (Patch Panel)** es el elemento pasivo modular (típicamente de $1\text{U}$ o $2\text{U}$ con 24 o 48 puertos) que sirve como punto de terminación y ordenamiento de todo el cableado horizontal que llega al rack. En su vista posterior, los cables UTP rígidos que vienen desde los puestos de trabajo se conectan de forma directa y permanente sin ficha RJ-45. En su vista frontal, cada cable queda expuesto a través de una boca hembra RJ-45 numerada y rotulada.  La patchera se interconecta a los switches mediante cables de parcheo cortos y flexibles llamados **patch cords**. 
 
 La **roseta** es la caja plástica superficial ubicada en el área de trabajo donde finaliza el extremo de usuario del cableado horizontal. En su interior aloja uno o más conectores hembra, sirviendo como punto de interfaz físico y estandarizado para que el usuario conecte su computadora, teléfono IP o dispositivo de red.
 
@@ -59,9 +59,9 @@ En un cableado estructurado como el de la imagen, podemos distinguir las siguien
 1. **Conexión al Dispositivo Final**: el dispositivo es lo que conocemos como estación de trabajo, y puede ser una desktop, una laptop, etc. Se conoce como Work Area (WA). Lo que nos importa es conocer qué cantidad de estaciones de trabajo vamos a necesitar. Contemplan espacios de entre $4\text{m}^2$ y $10\text{m}^2$.
 2. **Cableado Horizontal**: son las conexiones rojas que van desde la estación de trabajo hacia el rack 3, que es la sala de telecomunicaciones de piso. Para estas conexiones, generalmente se utiliza cobre y son menores a $100\text{m}$. De ellos, se considera que $90\text{m}$ son de conexión permanente, para así dejar $5\text{m}$ extra de cada lado para futuras necesidades. 
 3. **Sala de Telecomunicaciones (TR)**: es donde vamos a tener nuestros racks. Llega el cable proveniente de la roseta y se conecta a una patchera por la parte trasera. Por la parte delantera se utiliza un patch cord corto para conectarse a un switch. Contienen el tráfico acumulado de todas las estaciones de trabajo de ese piso.
-4. **Cableado Vertical**: son las conexiones que permiten conectar las salas de telecomunicaciones entre distintos. Se utiliza fibra por las distancias y porque no tiene interferencia, además de ser más rápida. Se quiere conectar los switches de acceso a uno de distribución. Estas conexiones se conocen como uplinks.![[Pasted image 20260811202312.png|center|268]]
+4. **Cableado Vertical**: son las conexiones que permiten conectar las salas de telecomunicaciones entre distintos pisos. Se utiliza fibra por las distancias y porque no tiene interferencia, además de ser más rápida. Se quiere conectar los switches de acceso a uno de distribución. Estas conexiones se conocen como uplinks. ![[Pasted image 20260811202312.png|center|268]]
 5. **Servidores**: se encuentran en el Equipment Room (ER), y es donde van a estar los racks grandes. Cada uno va a tener su propio switch (Switch ToR) que se va a conectar a todos los servidores que contiene dentro. Estos se pueden conectar directo a los switches core, aunque puede haber una capa intermedia si estos últimos no tienen puertos suficientes para todos los ToRs.![[Pasted image 20260813190859.png|center|227]]
-6. **Routers y Switches**: es donde se encuentran los switches de las capas de distribución y los core, además de routers que permiten la conexión a internet. Suelen enocontrarce también en el ER.
+6. **Routers y Switches**: es donde se encuentran los switches de las capas de distribución y los core, además de routers que permiten la conexión a internet. Suelen encontrarse también en el ER. Cuando se colocan dos routers (o switches L3) para evitar un SPOF, se puede utilizar **HSRP (Hot Standby Router Protocol)**, un protocolo de Cisco que permite que ambos compartan una IP virtual, que es la que los dispositivos finales tienen configurada como único default gateway. El de mayor prioridad queda como **active** y cursa el tráfico, mientras que el otro queda en **standby** y toma la IP virtual si el primero se cae, sin cambiar nada en los dispositivos. Su equivalente estándar es **VRRP**. Por otro lado, para conectar dos switches entre sí con más de un cable se utiliza **LACP (Link Aggregation Control Protocol)**, que agrupa los enlaces físicos en un único enlace lógico. De esta forma se suma el ancho de banda de todos los cables, no se generan bucles entre ellos y, si uno se corta, el tráfico sigue por los demás.
 7. **Conexión externa**: es la conexión entrante y saliente del edificio hacia los proveedores de servicios, como por ejemplo el ISP. El espacio se conoce como Entrance Facilities (EF).
 
 ---
@@ -108,7 +108,7 @@ Los proveedores de telecomunicaciones comercializan diferentes modalidades de v�
 - **Fibra oscura**: Arrendamiento de filamentos de fibra óptica ya tendidos e instalados físicamente por la empresa de telecomunicaciones que se encuentran sin iluminar (sin equipamiento óptico activo conectado). El cliente adquiere el derecho de uso exclusivo y aporta sus propios transmisores y switches para gestionar el protocolo, la velocidad y la capacidad total del enlace.
 
 **Wi-Fi (Wireless Fidelity)** es la tecnología estándar de redes locales inalámbricas (WLAN) regida por la familia de normas IEEE 802.11x. En los **medios compartidos**, el emisor chequea y, si está libre el medio, transmite. Esto tiene dos problemas principales:
-- **Problema Near-Far**: Ocurre cuando dos emisores transmiten hacia el receptor simultáneamente y , por las diferencia de distancias, la señal del nodo más cercano arriba con una potencia significativamente superior, saturando el receptor y enmascarando por completo la señal débil del nodo lejano.
+- **Problema Near-Far**: Ocurre cuando dos emisores transmiten hacia el receptor simultáneamente y, por las diferencias de distancias, la señal del nodo más cercano llega con una potencia significativamente superior, saturando el receptor y enmascarando por completo la señal débil del nodo lejano.
 - **Problema Hidden Node**: Sucede cuando dos estaciones están dentro del rango de cobertura del Access Point pero fuera del alcance mutuo. Al no poder escucharse entre sí, ambas asumen que el canal está libre e inician transmisiones en paralelo hacia el AP, provocando colisiones destructivas en el receptor. 
 
 ---
@@ -133,7 +133,7 @@ El mecanismo fundamental de BGP para evitar bucles (loops) de enrutamiento se ba
 - Descarte por coincidencia de ASN
 - Invariabilidad de la ruta
 
-Los **Interior Gate Protocol (IGP)** se utilizan dentro de un Sistema Autónomo, por lo que están diseñados para redes pequeñas, e incluye protocolos como RIP, OSPF, iBGP, EIGRP. Estos protocolos no se preocupan por enrutamiento hacia entidades externas al sistema autónomo. Se pueden clasificar en:
+Los **Interior Gateway Protocol (IGP)** se utilizan dentro de un Sistema Autónomo, por lo que están diseñados para redes pequeñas, e incluyen protocolos como RIP, OSPF, iBGP, EIGRP. Estos protocolos no se preocupan por enrutamiento hacia entidades externas al sistema autónomo. Se pueden clasificar en:
 - **Link-State Routing**: Cada router construye una visión completa e idéntica de la topología de la red para luego calcular de forma independiente los caminos más cortos hacia cada destino.
 	- OSPF
 	- IS-IS
@@ -146,10 +146,10 @@ Podemos comparar:
 |                                         **Link State**                                          |                    **Distance Vector**                     |
 | :---------------------------------------------------------------------------------------------: | :--------------------------------------------------------: |
 |         Cada router comparte el mapa completo que tiene de la red con todos los routers         |   Cada router comparte su tabla de ruteo con sus vecinos   |
-| Las decisiones de ruteo, se toman con todo el mapa completo de la red (mas reliable y accurate) | Las decisiones de ruteo, se basan en información limitada  |
+| Las decisiones de ruteo, se toman con todo el mapa completo de la red (más reliable y accurate) | Las decisiones de ruteo, se basan en información limitada  |
 |                                      Difícil de configurar                                      |                    Fácil de configurar                     |
 |                                       Convergencia rápida                                       |                       Converge lento                       |
-|          Su métrica esta dada por multiples factores: bandwith, delay en un link, etc           | Su métrica es la cantidad de saltos entre origen y destino |
+|          Su métrica está dada por múltiples factores: bandwidth, delay en un link, etc           | Su métrica es la cantidad de saltos entre origen y destino |
 |                                Preferible para networks grandes                                 |              Preferible para networks chicas               |
 
 La **IANA (Internet Assigned Numbers Authority)** es el organismo responsable de la coordinación global del direccionamiento en Internet, encargado de asignar bloques de **[[06. Capa de Red|direcciones IP]]** (IPv4 e IPv6) y **números de sistemas autónomos (ASN)**.
@@ -172,8 +172,8 @@ La **Distancia Administrativa (AD)** es el criterio utilizado por un router para
 ## Wide Area Network (WAN)
 
 Una **WAN (Wide Area Network)** es una red de telecomunicaciones diseñada para interconectar múltiples redes locales (LAN) dispersas en distintas ciudades, países o continentes. Puede ser pública (Internet) o privada. Esta última se puede clasificar en:
-- **Dedicada:** Consiste en otorgar un porción de la red para uso exclusivo de un cliente. Tiene muy poco overhead pero es más caro.
-- **Switched**: La infraestructura del proveedor es compartida con otros clientes que tenga de manera segura.
+- **Dedicada:** Consiste en otorgar una porción de la red para uso exclusivo de un cliente. Tiene muy poco overhead pero es más caro.
+- **Switched**: La infraestructura del proveedor es compartida con otros clientes que tiene de manera segura.
 	- **Circuit-Switched**: Establece dinámicamente una conexión dedicada para voz o datos entre un emisor y un receptor. Se establece la conexión previamente a comenzar cualquier comunicación. 
 	- **Packet-Switched**: Es un circuito virtual punto a punto establecido utilizando la red de un proveedor, que permite a múltiples clientes compartir sus recursos. 
 
@@ -201,7 +201,7 @@ La **buferización (buffering)** es una técnica que se aplica directamente en e
 
 Las **normas de encolamiento** entran en juego en las interfaces del router, donde cada puerto dispone de una cola de memoria para retener temporalmente los paquetes que esperan ser transmitidos.
 - **Cola FIFO**: Se retienen los paquetes y los despacha estrictamente en el mismo orden cronológico en el que ingresaron.
-- **Cola de Prioridad**: Clasifica el tráfico separándolo en cuatro colas jerárquicas. La interfaz sólo transmite paquetes de un nivel inferior cuando la cola de mayor prioridad se encuentra completamente vacía. Hay riesgo de inanición (starvation).
+- **Cola de Prioridad**: Clasifica el tráfico separándolo en cuatro colas jerárquicas. La interfaz solo transmite paquetes de un nivel inferior cuando la cola de mayor prioridad se encuentra completamente vacía. Hay riesgo de inanición (starvation).
 - **Cola Personalizada**: Aplica Round-Robin para alternar de forma cíclica entre distintas colas. El administrador puede definir qué tipo de tráfico se asocia a cada una y otras reglas.
 - **Weighted Fair Queueing (WFQ)**: Crea dinámicamente una cola separada para cada flujo de tráfico individual. El algoritmo busca la equidad al balancear flujos de poco caudal frente a transferencias masivas.
 
@@ -246,7 +246,7 @@ En la práctica, Anycast "engaña" a la capa de red, ya que mientras que en la r
 La arquitectura de un ISP se organiza en capas jerárquicas:
 - **Access Network**: red de acceso que llega hasta la casa del usuario.
 - **Aggregation Network**: también llamada red de distribución. Red de múltiples capas que va consolidando el tráfico de diferentes partes de la red de acceso.
-- **Edge Network**: red de borde. Se usa tanto como borde de la red de interior (hacia los usuarios) como de la red exterior (hacia internet).
+- **Edge Network**: red de borde. Se usa tanto como borde de la red de interior (hacia los usuarios) como de la red exterior (hacia Internet).
 	- Red que termina el tráfico de los usuarios donde son autenticados y se controla el ancho de banda (esto también puede hacerse en la red de acceso)
 	- Red donde se interconecta con otras redes (ISPs/IXP)
 - **Core Network**: red de núcleo es la red que interconecta a todo el ISP internamente. En particular conecta los Edge entre sí.
@@ -292,14 +292,14 @@ Para **autenticar** la conexión entre cliente y servidor VPN se usan principalm
 
 El **network edge** es el borde entre la red interna (hogareña o empresarial) y la red externa, típicamente Internet. Aunque muchas veces se piensa como "el router" nada más, en la práctica puede ser bastante más que eso: puede incluir firewalls, proxies u otros equipos que en conjunto cumplen la función de frontera.
 
-La **DMZ (Demilitarized Zone)** es una zona de red intermedia entre la red interna y externa, pensada como una especie de tierra de nadie donde se ubican los servicios que necesitan ser accesibles desde Internet, pero sin exponer directamente la red interna. La idea es que si un servicio en la DMZ es comprometido, el atacante no obtiene automáticamente acceso a la red interna real.
+La **DMZ (Demilitarized Zone)** es una zona de red intermedia entre la red interna y la externa, pensada como una especie de tierra de nadie donde se ubican los servicios que necesitan ser accesibles desde Internet, pero sin exponer directamente la red interna. La idea es que si un servicio en la DMZ es comprometido, el atacante no obtiene automáticamente acceso a la red interna real.
 
 Existen básicamente dos topologías para implementar esto. Con **un solo firewall**, el mismo equipo tiene una interfaz hacia Internet, una hacia la DMZ y una hacia la red interna, y es él quien aplica todas las reglas de filtrado entre las tres zonas:
 ![[Pasted image 20260908204843.png|center|231]]
 Con **dos firewalls**, en cambio, la DMZ queda encerrada entre dos equipos distintos: uno mirando hacia Internet y otro mirando hacia la red interna, de forma que un atacante que comprometa el firewall externo todavía tiene que atravesar un segundo firewall independiente para llegar a la red interna:
 ![[Pasted image 20260908204922.png|center|230]]
 
-Existe un problema de side channel attack, ya que los servidores pueden hablar entre sí. Para corregir este problema se introducen **jump servers** como único punto de entrada administrativo.
+Existe un problema de movimiento lateral de un atacante, ya que los servidores pueden hablar entre sí. Para corregir este problema se introducen **jump servers** como único punto de entrada administrativo.
 
 ---
 ## Cloud
@@ -311,7 +311,7 @@ La nube de AWS está dividida en **regiones**, que son ubicaciones geográficas 
 
 Las **zonas de disponibilidad** constituyen particiones lógicas y físicas dentro de la infraestructura de los datacenters virtuales diseñadas para garantizar alta disponibilidad y tolerancia a fallos. Físicamente, una AZ puede estar compuesta por uno o más datacenters discretos que albergan millones de servidores a gran escala.  Los datacenters están conectados por redes de muy baja latencia, y las AZs de una región están separadas por un máximo de 100 km.
 
-Las **Virtual Private Cloud (VPCs)** son construcciones de red definidas por software (SDN) y permiten la implementación de recursos de las IaaS. Son regionales o globales y contienen subredes. Una **Software Defined Networking (SDN)** organiza la conectividad en una arquitectura modular de tres capas superpuestas:
+Las **Virtual Private Cloud (VPCs)** son construcciones de red definidas por software (SDN) y permiten la implementación de recursos de las IaaS. Son regionales o globales y contienen subredes. El modelo **Software Defined Networking (SDN)** organiza la conectividad en una arquitectura modular de tres capas superpuestas:
 ```mermaid
 %%{init: {'themeVariables': { 'fontSize': '12px' }, 'flowchart': { 'nodeSpacing': 20, 'rankSpacing': 30 }}}%%
 flowchart TD
@@ -351,7 +351,7 @@ En AWS, para comunicar nuestra VPC con otras redes usamos **gateways**. Los dos 
 
 El tamaño de los bloques de red asignables está delimitado por restricciones técnicas que fijan tanto una capacidad mínima como una máxima dentro de la infraestructura:
 - Bloque mínimo con máscara `/28`, lo que equivale a un total de 16 direcciones IP.
-- Bloque máximo con máscara `/16`, que permite abarcar un espacio de hasta 65536 direcciones IP.
+- Bloque máximo con máscara `/16`, que permite abarcar un espacio de hasta 65.536 direcciones IP.
 
 Debemos tener en cuenta los aspectos básicos de las direcciones IP públicas y privadas en Google Cloud:
 - **IP Privada**: Se asigna del rango de subred a las VM mediante DHCP, y el lease se renueva cada 24 horas. El nombre de la VM y la IP se registran con un DNS acotado a la red.
@@ -439,7 +439,7 @@ La **facturación en la nube (cloud billing)** es el sistema que utilizan los pr
 La relación y distinción entre DevOps y Site Reliability Engineering suele sintetizarse bajo la analogía programática de que SRE implementa DevOps. Mientras DevOps se define como un conjunto amplio de pautas culturales orientadas a derribar los silos entre desarrollo, operaciones y arquitectura de TI, SRE toma ese núcleo conceptual y lo materializa mediante principios, prácticas y métricas concretas que determinan qué hacer y cómo actuar para maximizar la confiabilidad y la satisfacción del usuario final.
 
 La disciplina de Site Reliability Engineering organiza su marco de trabajo a través de tres componentes estructurales interconectados:
-- **Procesos**: se contempla el alcance del equipo, la gestión de guardias y toil, la planificación de capacidad, la respuesta a incidentes y los post mortems. Una de las metas operativas primordiales es equilibrar el tiempo dedicado al toil frente al trabajo de ingeniería de proyecto. Se define: tope estricto de 50% puramente de proyecto, franja fija y un rango variable entre el 20% y el 50% para el toil en función de las prioridades del momento.
+- **Procesos**: se contempla el alcance del equipo, la gestión de guardias y toil, la planificación de capacidad, la respuesta a incidentes y los post mortems. Una de las metas operativas primordiales es equilibrar el tiempo dedicado al toil frente al trabajo de ingeniería de proyecto. Se define un tope estricto de 50% para el trabajo puramente de proyecto, una franja fija y un rango variable entre el 20% y el 50% para el toil, en función de las prioridades del momento.
 - **Tecnología**: la medición de la confiabilidad evoluciona desde enfoques basados en tiempo hacia métricas centradas en el usuario. Se contempla $\text{Disponibilidad} = \frac{\text{Tiempo Activo}}{\text{Tiempo Total}}$, que se puede pensar también como $\text{Disponibilidad} = \frac{\text{Interacciones Exitosas}}{\text{Interacciones Totales}}$.
 	- **Service Level Indicator (SLI)**: representa la métrica cuantitativa y precisa que define si un evento fue suficientemente exitoso, evaluando si el valor medido se mantiene por debajo de un umbral específico.
 	- **Service Level Objective (SLO)**: constituye el objetivo interno prioritario fijado como una meta de cumplimiento para el indicador, estructurado típicamente como el cociente de la suma de indicadores cumplidos sobre la ventana total.
@@ -490,7 +490,7 @@ Para garantizar la seguridad en la nube, existen una serie de principios que deb
 		- **Verificar Explícitamente**: Siempre se debe autenticar y autorizar basándose en todos los puntos de datos disponibles.
 		- **Usar el Principio de Mínimo Privilegio**
 		- **Asumir una Brecha**: Segmentar la red y los accesos, y aplicar un monitoreo y cifrado continuo de extremo a extremo para detectar anomalías a tiempo.
-	- **Cifrado de Datos**: Asegurar la información. tanto en tránsito (mediante protocolos como TLS) como en reposo (en bases de datos y almacenamiento de objetos) utilizando llaves de cifrado gestionadas.
+	- **Cifrado de Datos**: Asegurar la información, tanto en tránsito (mediante protocolos como TLS) como en reposo (en bases de datos y almacenamiento de objetos) utilizando llaves de cifrado gestionadas.
 
 ---
 ## Docker
@@ -500,7 +500,7 @@ La **virtualización** surgió como la respuesta técnica para resolver los conf
 Los **contenedores** se consolidan como una nueva solución arquitectónica implementando virtualización a nivel de sistema operativo en lugar de emular hardware completo. Son un método para empaquetar un ejecutable de aplicación y sus dependencias (tiempo de ejecución, herramientas del sistema, bibliotecas del sistema, configuración) y ejecutar el paquete como un conjunto de procesos aislados de recursos. Los contenedores:
 - Consumen menos recursos
 - Consumen menos espacio en disco
-- Son más rapidos, nuevos o cambios escenario.
+- Son más rápidos para incorporar nuevos escenarios o cambios.
 - Son independientes del OS
 - No requieren licencias por cada OS
 - Son portables
@@ -564,14 +564,14 @@ Un Dockerfile tiene un `ENTRYPOINT` y un `CMD` como máximo. Trabajan juntos:
 
 El `ENTRYPOINT` (y el `CMD`) se pueden escribir de dos formas:
 - **Con corchetes (exec)**: Docker ejecuta directamente el programa, que pasa a ser el proceso raíz del contenedor. Cada elemento de la lista es un argumento separado. Si ponemos varios elementos, el primero es el comando y el resto son argumentos fijos que el `CMD` no pisa. Por ejemplo, `ENTRYPOINT ["run.sh", "--port", "8080"]`.
-- **Sin corchetes (shell)**: Docker lo envuelve en una shell (como un `sh -c "curl"`), por lo que el proceso raíz es la shell y nuestro programa corre como hijo. Esto cambia cómo reacciona el contenedor al `docker stop`. Primero se crea (`RUN useradd appuser`) y después se lo selecciona con `USER`. Si no existe, el `USER` no sirve. No genera capa.
+- **Sin corchetes (shell)**: Docker lo envuelve en una shell (como un `sh -c "curl"`), por lo que el proceso raíz es la shell y nuestro programa corre como hijo. Esto cambia cómo reacciona el contenedor al `docker stop`.
 
-Hasta que aparece un `USER`, todas las instrucciones del Dockerfile corren como root. A partir de `USER appuser`, los `RUN` siguientes y el contenedor al ejecutarse corren con ese usuario.
+Hasta que aparece un `USER`, todas las instrucciones del Dockerfile corren como root. A partir de `USER appuser`, los `RUN` siguientes y el contenedor al ejecutarse corren con ese usuario. Primero se crea el usuario (`RUN useradd appuser`) y después se lo selecciona con `USER`. Si no existe, el `USER` no sirve. `USER` no genera capa.
 
 `EXPOSE` en el Dockerfile es solo **declarativo**: indica que la aplicación escucha en ese puerto, pero no lo publica.
 
- Los **volúmenes** son un mecanismo de almacenamiento que brinda la capacidad de conservar datos más allá del ciclo de vida de un contenedor individual. Existen distintos tipos:
-- **Named Volumes**: los maneja internamente docker. Arranca vacío. Se le pueden configurar parámetros, como un límite de tamaño.
+Los **volúmenes** son un mecanismo de almacenamiento que brinda la capacidad de conservar datos más allá del ciclo de vida de un contenedor individual. Existen distintos tipos:
+- **Named Volumes**: los maneja internamente Docker. Arranca vacío. Se le pueden configurar parámetros, como un límite de tamaño.
 - **Bind Mounts**: monta un directorio del host. El origen tiene que ser una ruta absoluta; no se pueden usar rutas relativas como `../carpeta`. La conexión es bidireccional.
 - **tmpfs Mounts**: maneja data en memoria sin persistencia.
 - **Volumen Anónimo**: se declara solo el destino, sin origen (`-v /mi-volumen`), o con `VOLUME /mi-volumen` en el Dockerfile.
@@ -596,7 +596,7 @@ ENTRYPOINT ["./hello_world"]
 
 **Kubernetes** (abreviado k8s) es un sistema de orquestación de clústeres de contenedores de código abierto. En la vista general tenemos un usuario que accede al clúster mediante una CLI, una API o una interfaz gráfica que ofrezca el proveedor. Todos estos pedidos llegan al **Master** (o **Control Plane**), que es el punto desde donde se maneja todo e instrumenta todas las funcionalidades. Este contiene:
 - **apiserver**: Recibe todos los comandos y consulta a los otros componentes. El tráfico pasa por él.
-- **etcd**: base de datos clave-valor que persiste tanto el estado actual (real) del clúster como el estado deseado, es decir, lo que pidió el cliente. Lo accede únicamente apiserver.
+- **etcd**: base de datos clave-valor que persiste tanto el estado actual (real) del clúster como el estado deseado, es decir, lo que pidió el cliente. Lo accede únicamente el apiserver.
 - **scheduler**: asigna a un nodo los pods que todavía no tienen uno asignado, teniendo en cuenta los recursos disponibles y las restricciones que definamos.
 - **controller manager**: supervisa el estado del clúster y lo lleva hacia el estado deseado. Maneja casos específicos de pods como ReplicaSets (cantidad de réplicas), CronJobs, DaemonSets, etc.
 
@@ -621,9 +621,9 @@ Un **pod** es la unidad mínima que maneja Kubernetes: no se despliegan contened
 - Comparten: `NET`, `IPC` y `UTS` (hostname). El `PID` puede compartirse opcionalmente.
 - No comparten: `MNT`, `USER` y `CGroup`, es decir, cada contenedor tiene su propio filesystem y sus propios límites de recursos.
 
-Lo primero que tenemos que decidir es cuántos clústers necesitamos. Tenemos dos enfoques:
-- **Por aplicación**: un clúster por cada aplicación, tanto en desarrollo como en producción. Esto da mucho aislamiento, pero termina en una gran cantidad de clústers para administrar.
-- **Multi-Tenant**: pocos clústers grandes compartidos por varias aplicaciones, típicamente uno de producción y otro de no-producción. Es más simple de administrar, pero el aislamiento se tiene que lograr dentro del clúster (con namespaces, como veremos más adelante).
+Lo primero que tenemos que decidir es cuántos clústeres necesitamos. Tenemos dos enfoques:
+- **Por aplicación**: un clúster por cada aplicación, tanto en desarrollo como en producción. Esto da mucho aislamiento, pero termina en una gran cantidad de clústeres para administrar.
+- **Multi-Tenant**: pocos clústeres grandes compartidos por varias aplicaciones, típicamente uno de producción y otro de no-producción. Es más simple de administrar, pero el aislamiento se tiene que lograr dentro del clúster (con namespaces, como veremos más adelante).
 
 El master y los nodos pueden distribuirse entre las zonas de disponibilidad de distintas maneras:
 - **Zonal**: el master y todos los nodos están en una misma zona.
@@ -632,7 +632,7 @@ El master y los nodos pueden distribuirse entre las zonas de disponibilidad de d
 
 Los objetos en Kubernetes se definen en archivos **Manifest**, que tienen formato YAML. Todo manifest debe tener los siguientes parámetros:
 - `apiVersion`: versión de la API de Kubernetes para el objeto.
-- `kind`: tipo de objeto (Pod, Service, Deployment, etc).
+- `kind`: tipo de objeto (Pod, Service, Deployment, etc.).
 - `metadata`: Datos que ayudan a identificar de forma única al objeto. Incluye `name`, `namespace`, `labels` y `annotations`.
 - `spec`: toda la configuración, es decir, el estado deseado.
 
@@ -675,7 +675,7 @@ Tenemos tres opciones para derivar workloads (pods) a determinados nodos:
 Los **namespaces** de Kubernetes (que no hay que confundir con los namespaces de Linux) nos permiten, en clústeres multi-tenant, segmentar los pods por aplicación o grupo de trabajo. Cada namespace funciona como un clúster virtual dentro del clúster físico, sobre el cual podemos aplicar permisos y cuotas de recursos por separado.
 
 Podemos elegir qué **canal de release** va a usar el clúster, es decir, con qué ritmo se actualiza la versión de Kubernetes que corre:
--  **Rapid** recibe la última versión que salió.
+- **Rapid** recibe la última versión que salió.
 - **Regular** recibe versiones que ya fueron probadas, y es el canal por defecto.
 - **Stable** recibe versiones que vienen funcionando bien hace mucho tiempo y no tienen ningún problema conocido.
 
@@ -728,7 +728,7 @@ Para proteger un clúster usamos el paradigma de **defensa en profundidad**, que
 1. **Cloud**: la capa externa, que es el datacenter o la nube que sustenta toda la arquitectura. Ya sea la VPC de cualquiera de las nubes o una nube privada, tiene que estar cerrada, y todo lo que está dentro tiene que estar protegido. Las medidas son las siguientes. Se usan las reglas IAM del proveedor, y se aplica hardening de VMs y nodos.
 2. **Cluster**: es la protección del plano de control. El API server es el punto central de administración, y se gestiona mediante RBAC (Role-Based Access Control), con Roles y RoleBindings explícitos. El **etcd** también se tiene que proteger, ya que es la base de datos de estado del clúster y acceder a él equivale a tener privilegios de root absolutos. La API tiene una feature de **Admission Control**. Un **Role** define qué acciones se pueden hacer sobre qué recursos. Un **RoleBinding** asigna ese rol a un sujeto.
 3. **Container**: protege el entorno de ejecución y los privilegios del contenedor, con configuraciones en el manifest (ejecución como no-root user, read-only root filesystem, bloqueo de escalada de privilegios). Además, como los contenedores en definitiva se basan en funcionalidades de Linux, podemos aislarlos a nivel kernel y de recursos (como los límites de CPU y memoria, o el filtrado de syscalls).
-4. **Code**: la capa interna, con la lógica de la aplicación, sus dependencias y sus secretos. Puede implementarse mediante escaneo de dependencias, firma criptográfica de imágenes y validación en el clúster. También se puede utilizar una arquitectura de bóvedas externas, donde se accede a secretos a través de una aplicación, para evitar teneros hardcodeados.
+4. **Code**: la capa interna, con la lógica de la aplicación, sus dependencias y sus secretos. Puede implementarse mediante escaneo de dependencias, firma criptográfica de imágenes y validación en el clúster. También se puede utilizar una arquitectura de bóvedas externas, donde se accede a secretos a través de una aplicación, para evitar tenerlos hardcodeados.
 
 ---
 ## Chaos Engineering
@@ -769,13 +769,13 @@ La arquitectura de **streaming de video** tiene cuatro etapas:
 
 En un principio se utilizó la **transmisión por HTTP**. En este esquema, el video simplemente se almacena en un servidor HTTP como un archivo ordinario con una URL específica. Del lado del cliente, los bytes se van recogiendo en un búfer de la aplicación. Una vez que la cantidad de bytes del búfer supera un umbral predeterminado, la aplicación comienza la reproducción. Esto tiene un problema: todos los clientes reciben la misma codificación del video, a pesar de las grandes variaciones en el ancho de banda disponible.
 
-Para resolver esto se desarrolló un nuevo tipo de transmisión basada en HTTP, llamado **transmisión adaptativa dinámica sobre HTTP (DASH)**. el video se codifica en varias versiones diferentes, cada una con una tasa de bits distinta y, en consecuencia, un nivel de calidad distinto. El cliente solicita dinámicamente fragmentos de segmentos de video de unos pocos segundos de duración. 
+Para resolver esto se desarrolló un nuevo tipo de transmisión basada en HTTP, llamado **transmisión adaptativa dinámica sobre HTTP (DASH)**. El video se codifica en varias versiones diferentes, cada una con una tasa de bits distinta y, en consecuencia, un nivel de calidad distinto. El cliente solicita dinámicamente fragmentos de segmentos de video de unos pocos segundos de duración. 
 
 Cuando el ancho de banda disponible es alto, la aplicación del cliente selecciona fragmentos de una versión de alta tasa, y cuando es bajo, selecciona fragmentos de una versión de tasa más baja. Por eso decimos que es un protocolo **adaptativo**, que se ajusta al ancho de banda y al dispositivo del usuario final. El **encoder** recibe el video de entrada con un bitrate alto y lo codifica en las distintas versiones de bitrate. Estas versiones van al servidor web, que crea un **archivo manifiesto**.
 
 DASH es uno de muchos protocolos de streaming. De acuerdo con las características que necesitemos, vamos a elegir un protocolo específico. Lo que no cambia es el funcionamiento general, que tiene que permitir que todo el mundo reciba los contenidos en distintas calidades sin depender tanto del ancho de banda ni del dispositivo.
 
-Si tenemos un noticiero o un servicio como Netflix, ¿alcanza con un único servidor que tenga todos los manifiestos y todos los contenidos? No. Cuando aumenta la escala, un centro de datos único y centralizado tiene varias limitaciones, como por ejemplo cuellos de botella. La solución es tener una **Content Delivery Network (CDN)** quwe ubican servidores en el borde (edge servers), en los puntos de presencia, y los clientes acceden al que tienen más cerca, mientras que el servidor original mantiene el contenido de origen.
+Si tenemos un noticiero o un servicio como Netflix, ¿alcanza con un único servidor que tenga todos los manifiestos y todos los contenidos? No. Cuando aumenta la escala, un centro de datos único y centralizado tiene varias limitaciones, como por ejemplo cuellos de botella. La solución es tener una **Content Delivery Network (CDN)** que ubican servidores en el borde (edge servers), en los puntos de presencia, y los clientes acceden al que tienen más cerca, mientras que el servidor original mantiene el contenido de origen.
 - El **contenido estático** son archivos que rara vez cambian y que se almacenan en la memoria caché de los edge servers, cerca de los usuarios. 
 - El  **contenido dinámico** son datos que cambian en tiempo real según el usuario, su ubicación o sus acciones. Sirve para proporcionar respuestas personalizadas, realizar streaming en vivo y permitir llamadas a APIs aceleradas.
 
@@ -792,7 +792,7 @@ En la redirección por DNS (segunda estrategia previa) el servidor DNS autoritat
 
 Los servidores que entregan el contenido lo tienen en una **caché**, que es una memoria distribuida que necesitamos que sea persistente para sacar provecho y tener mejor performance. 
 - **Estrategia Push**: los servidores centrales predicen la demanda regional y distribuyen el contenido a las cachés antes de que los usuarios lo soliciten.
-- **Estrategia Pull**: la caché local entrega el video directamente al usuario si se produce un acierto. Sino, el nodo solicita el archivo al servidor central, guarda una copia local y transmite en paralelo al usuario tras recibir los primeros fragmentos, minimizando la latencia.
+- **Estrategia Pull**: la caché local entrega el video directamente al usuario si se produce un acierto. Si no, el nodo solicita el archivo al servidor central, guarda una copia local y transmite en paralelo al usuario tras recibir los primeros fragmentos, minimizando la latencia.
 - **Enfoque Híbrido**: combina la inserción programada con la extracción bajo demanda según el perfil del cliente o del contenido.
 
 **Transcodificar** significa cambiar el formato del video o su compresión. Para hacerlo simple, se convierten todos los formatos entrantes en un archivo maestro, llamado **mezzanine**, y a partir de él se generan las copias en los distintos formatos que utilizan los usuarios.
@@ -824,7 +824,7 @@ Una **PBX (Private Branch Exchange)** es la central telefónica privada de una e
 
 Los **internos** son equipos especiales con interfaz IP, que se conectan a los switches de la red de la empresa. También puede haber un **softphone**, que es un software instalado en la computadora que permite tener un interno de la empresa sin necesidad de un dispositivo físico. Los **contact centers** también hacen uso de estos servicios. Utilizar servicios IP permite procesar las llamadas, grabarlas y tener un tratamiento de los datos mucho más dinámico que con una central analógica.
 
- La red de telefonía de una empresa con una PBX IP es de la siguiente forma:
+La red de telefonía de una empresa con una PBX IP es de la siguiente forma:
 ![[Pasted image 20261030170121.png|center|581]]
 - **IP-PBX**: es la central telefónica interna, conectada a un switch de la empresa.
 - **Internos**: al switch se conectan los internos IP físicos y los softphones.
