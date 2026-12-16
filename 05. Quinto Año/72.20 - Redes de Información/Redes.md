@@ -11,9 +11,12 @@ Docentes:
 ---
 ## 🔗 Links Útiles
 
-| Recurso |                                                      Link                                                       |
-| :-----: | :-------------------------------------------------------------------------------------------------------------: |
-| Apuntes | [Redes - Apuntes](https://docs.google.com/document/d/1h2uDJwLUvAl20MGm1DLPmCnYog0EN__QtMrtXkf2uec/edit?tab=t.0) |
+|     Recurso     |                                                Link                                                 |
+| :-------------: | :-------------------------------------------------------------------------------------------------: |
+|     Apuntes     |     [Redes - Apuntes](https://drive.google.com/drive/folders/1dQXYqiP9B2-Z0hmywDNgcWsQ_Sh7lc6B)     |
+|    Práctica     |    [Redes - Práctica](https://drive.google.com/drive/folders/17ZYX-ZisBSw87pqU_jgoqmeUumfadCM_)     |
+|      Guías      |      [Redes - Guías](https://drive.google.com/drive/folders/153oDVpsSIPpiRxi63EiJMkW-PbCzJFD7)      |
+| Exámenes Viejos | [Redes - Exámenes Viejos](https://drive.google.com/drive/folders/1lNZodJCIGbwcMzIvYkJhpaOpyv4k2cmb) |
 
 ---
 ## 📋 Índice de Unidades
@@ -32,6 +35,16 @@ Docentes:
 - [[11. Servicios Multimedia]]
 ### Prácticas:
 - [[01. Protocolos]]
-- [[02. BGP]]
+- [[02. Cableado Estructurado]]
+- [[03. Networking & Cisco Packet Tracer]]
+- [[04. BGP]]
 - [[05. Cloud]]
 - [[06. Docker]]
+- [[07. Kubernetes]]
+
+---
+## 📝 Trabajos Prácticos
+
+| N°  |               Tema                |                          Link                           |
+| :-: | :-------------------------------: | :-----------------------------------------------------: |
+| TPE | Implementación de WAF a The Store | [Repositorio](https://github.com/ipedemonteb/redes-tpe) |
