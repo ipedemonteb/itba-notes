@@ -8,7 +8,8 @@
     "mermaid",
     "pdf-callout-fix",
     "claude-mermaid",
-    "pdf-lists"
+    "pdf-lists",
+    "pdf-size"
   ],
   "cssTheme": "Cupertino",
   "baseFontSize": 16,

@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Tamaño del texto en el PDF, con las proporciones de los apuntes de Google
+   Docs (Nunito 12). La letra es la de Obsidian, que a igual tamaño se ve más
+   grande que Nunito: por eso 11 pt. Solo afecta al PDF (.print).
+   Los márgenes se configuran en Better Export PDF (17 mm a los costados
+   + 8,5 mm de padding de la vista = 2,54 cm, como en Docs).
+   ========================================================================== */
+.print > .markdown-preview-view {
+  font-size: 11pt !important;
+  line-height: 1.7 !important;
+}
+
+.print > .markdown-preview-view :is(p, li) {
+  line-height: 1.7;
+}
+
+/* El tema fija los callouts en 16px; que acompañen al resto del texto */
+.print > .markdown-preview-view :is(.callout, .callout-title) {
+  font-size: 11pt !important;
+}
