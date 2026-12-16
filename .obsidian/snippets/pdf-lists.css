@@ -46,3 +46,45 @@
   display: block;
   margin-top: 0.5em !important;
 }
+
+/* ==========================================================================
+   Primera página del PDF: sacar el espacio extra de arriba (padding de la
+   vista + margen del título o primer encabezado), para que el texto arranque
+   a la misma altura que en el resto de las páginas
+   ========================================================================== */
+.print > .markdown-preview-view {
+  padding-top: 0 !important;
+}
+
+/* No reservar lugar para la barra de scroll en el PDF: corría el borde derecho
+   del texto unos 4 mm según el tipo de barra de macOS, y desalineaba el logo */
+.print > .markdown-preview-view {
+  scrollbar-gutter: auto !important;
+  overflow: visible !important;
+}
+
+.print > .markdown-preview-view > .__title__,
+.print > .markdown-preview-view > .__title__[style*="none"] + div,
+.print > .markdown-preview-view > .__title__[style*="none"] + div > :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: 0 !important;
+}
+
+/* Menos espacio entre el nombre de la nota y el primer encabezado, solo si la
+   nota arranca con uno (para ajustarlo, cambiar el 1.1em). El segundo selector
+   de cada regla es para notas con propiedades (frontmatter oculto en el medio) */
+.print > .markdown-preview-view > .__title__:has(+ div > :is(h1, h2, h3, h4, h5, h6):first-child),
+.print > .markdown-preview-view > .__title__:has(+ div > .frontmatter):has(+ div + div > :is(h1, h2, h3, h4, h5, h6):first-child) {
+  margin-bottom: 0 !important;
+}
+
+.print > .markdown-preview-view > .__title__ + div:has(> :is(h1, h2, h3, h4, h5, h6):first-child),
+.print > .markdown-preview-view > .__title__ + div:has(> .frontmatter):has(+ div > :is(h1, h2, h3, h4, h5, h6):first-child),
+.print > .markdown-preview-view > .__title__ + div:has(> .frontmatter) + div:has(> :is(h1, h2, h3, h4, h5, h6):first-child) {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.print > .markdown-preview-view > .__title__ + div > :is(h1, h2, h3, h4, h5, h6):first-child,
+.print > .markdown-preview-view > .__title__ + div:has(> .frontmatter) + div > :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: 1.1em !important;
+}
