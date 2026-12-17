@@ -9,9 +9,10 @@ Docentes:
 ---
 ## 🔗 Links Útiles
 
-| Recurso |                                                      Link                                                      |
-| :-----: | :------------------------------------------------------------------------------------------------------------: |
-| Apuntes | [LLMs - Apuntes](https://docs.google.com/document/d/1vX18Q487VJ1LOFrFfZi7H0Q-EDBRn8v7gi5jf3uCBqw/edit?tab=t.0) |
+| Recurso |                                            Link                                            |
+| :-----: | :----------------------------------------------------------------------------------------: |
+| Apuntes | [LLMs - Apuntes](https://drive.google.com/drive/folders/17UwkPYSAQHcx2chGD1Qli7i4JQRMSkRg) |
+|  Utils  |  [LLMs - Utils](https://drive.google.com/drive/folders/1VlKK18qxrSz52Y5-f7waB8slrL-8uCDp)  |
 
 ---
 ## 📋 Índice de Unidades
@@ -25,10 +26,15 @@ Docentes:
 - [[07. RAG]]
 - [[08. Imágenes y Audio]]
 - [[09. Métricas]]
+- [[10. Responsible AI]]
+- [[11. Ecosistema Empresarial]]
+- [[12. Multimodales y Alternativas]]
 
 ---
 ## 📝 Trabajos Prácticos
 
-| N°  |  Tema  |                                                   Link                                                    |
-| :-: | :----: | :-------------------------------------------------------------------------------------------------------: |
-| TP1 | asdasd | [Documento](https://docs.google.com/document/d/10NfKN5rpodEPaakT1KBIq6Q-kf1cs5-L4iHmEqCFYS4/edit?tab=t.0) |
+| N°  |            Tema             |                                        Link                                         |
+| :-: | :-------------------------: | :---------------------------------------------------------------------------------: |
+| TP1 | Arquitectura de Transformer |               [Repositorio](https://github.com/ipedemonteb/llms-tp1)                |
+| TP2 |      Debate AI Safety       | [Carpeta](https://drive.google.com/drive/folders/1K4nYuxMGwlVXKLEgQxWnhHTAOFriumOQ) |
+| TP3 |    Implementación de RAG    |               [Repositorio](https://github.com/ipedemonteb/llms-tp3)                |
