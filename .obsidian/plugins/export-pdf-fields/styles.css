@@ -1,0 +1,34 @@
+/* Campos Título y Header en la ventana de Better Export PDF */
+.export-pdf-fields .setting-item {
+  display: block;
+  padding: 0 0 16px !important; /* el tema se lo saca al último campo */
+  border: none;
+}
+
+.export-pdf-fields .setting-item + .setting-item {
+  padding-top: 14px !important;
+}
+
+.export-pdf-fields .setting-item-control {
+  margin-top: 6px;
+}
+
+.export-pdf-fields input[type="text"] {
+  width: 100%;
+}
+
+/* Que scrollee el panel de opciones y no la ventana entera: la barra quedaba
+   sobre las esquinas redondeadas y el botón Export pegado al borde */
+.modal:has(.export-pdf-fields) #better-export-pdf {
+  height: min(75vh, calc(85vh - 64px));
+}
+
+.modal:has(.export-pdf-fields) #better-export-pdf .setting-wrapper {
+  box-sizing: border-box;
+  flex: none;
+  width: 348px;
+  height: 100%;
+  padding: 0 12px 4px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}

@@ -1,0 +1,6 @@
+/* Modo edición: que entre el nombre de la nota y el primer encabezado haya el
+   mismo espacio que entre ese encabezado y el texto de abajo. Solo si la nota
+   arranca con un encabezado. No afecta la vista de lectura ni el PDF. */
+.markdown-source-view.mod-cm6 .inline-title ~ .cm-contentContainer .cm-content > .HyperMD-header:first-child {
+  padding-top: 0.1em !important;
+}

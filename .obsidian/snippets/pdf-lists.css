@@ -88,3 +88,13 @@
 .print > .markdown-preview-view > .__title__ + div:has(> .frontmatter) + div > :is(h1, h2, h3, h4, h5, h6):first-child {
   margin-top: 1.1em !important;
 }
+
+/* ==========================================================================
+   Links a otras notas en el PDF: no llevan a ningún lado, así que van con el
+   color del texto. Los que sí funcionan (páginas web y secciones de la misma
+   nota) siguen en violeta.
+   ========================================================================== */
+.print .markdown-rendered a.internal-link:not([href]) {
+  color: inherit !important;
+  text-decoration: none !important;
+}

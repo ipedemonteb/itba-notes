@@ -19,3 +19,24 @@
     background: hsl(from var(--callout-color) h s l / 0.1) !important;
   }
 }
+
+/* Márgenes simétricos, en el PDF y también en Obsidian (edición y lectura): el
+   texto queda a la misma distancia de los dos costados
+   (izquierda: 16px + 16px del ícono + 8px de separación = 40px) */
+.callout:not([data-callout="note-toolbar"]) {
+  padding-left: 16px !important;
+  padding-right: 40px !important;
+}
+
+/* Si el recuadro se corta entre dos páginas, cada parte conserva su espacio
+   arriba y abajo, para que el texto no quede pegado al corte */
+.print .markdown-rendered .callout:not([data-callout="note-toolbar"]),
+.print .markdown-rendered blockquote {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Que el título del recuadro no quede solo al final de una página */
+.print .markdown-rendered .callout-title {
+  break-after: avoid;
+}

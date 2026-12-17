@@ -31,3 +31,66 @@
     margin-left: auto !important;
     margin-right: auto !important;
 }
+
+/* ==========================================================================
+   Tablas en el PDF: que se vean igual que en Obsidian. Better Export PDF pisa
+   las variables del tema, y por eso salían con el encabezado recuadrado y la
+   letra más grande que el resto del texto.
+   ========================================================================== */
+.print .markdown-rendered table {
+  --table-header-border-color: transparent;
+  --radius-s: 8px;
+}
+
+.print .markdown-rendered :is(th, td) {
+  font-size: 0.933em !important; /* misma proporción con el texto que en Obsidian */
+}
+
+.print .markdown-rendered table > thead:not(:only-child) > tr > th {
+  border-color: transparent !important;
+}
+
+/* El fondo va en cada celda y no en el cuerpo de la tabla: al imprimir, el del
+   cuerpo se pintaba arriba de algunos bordes y los tapaba */
+.print .markdown-rendered table > tbody {
+  background-color: transparent !important;
+}
+
+.print .markdown-rendered table > tbody > tr > :is(th, td) {
+  background-color: var(--background-primary-alt);
+  overflow: visible !important;
+}
+
+/* La línea entre columnas se dibuja aparte: como borde izquierdo desaparecía en
+   las celdas que tienen una esquina redondeada */
+.print .markdown-rendered table > tbody > tr > :is(th, td) {
+  position: relative;
+}
+
+.print .markdown-rendered table > tbody > tr > :is(th, td):not(:first-child) {
+  border-left-color: transparent !important;
+}
+
+.print .markdown-rendered table > tbody > tr > :is(th, td):not(:first-child)::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 1px;
+  background-color: var(--table-border-color);
+}
+
+/* No cortar una fila entre dos páginas */
+.print .markdown-rendered table tr {
+  break-inside: avoid;
+}
+
+/* Si la tabla sigue en otra página, no repetir los encabezados. Y que nunca
+   queden solos al final de una página, separados de la primera fila */
+.print .markdown-rendered table > thead {
+  display: table-row-group;
+}
+
+.print .markdown-rendered table > thead:not(:only-child),
+.print .markdown-rendered table > thead:not(:only-child) > tr {
+  break-after: avoid;
+}

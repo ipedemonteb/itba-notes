@@ -9,7 +9,8 @@
     "pdf-callout-fix",
     "claude-mermaid",
     "pdf-lists",
-    "pdf-size"
+    "pdf-size",
+    "edit-title-gap"
   ],
   "cssTheme": "Cupertino",
   "baseFontSize": 16,

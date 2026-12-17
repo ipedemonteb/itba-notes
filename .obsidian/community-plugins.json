@@ -10,5 +10,6 @@
   "obsidian-icon-folder",
   "obsidian-tikzjax",
   "obsidian-excalidraw-plugin",
-  "better-export-pdf"
+  "better-export-pdf",
+  "export-pdf-fields"
 ]

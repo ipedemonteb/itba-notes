@@ -14,7 +14,12 @@
   line-height: 1.7;
 }
 
-/* El tema fija los callouts en 16px; que acompañen al resto del texto */
-.print > .markdown-preview-view :is(.callout, .callout-title) {
+/* El tema fija los callouts y las citas en 16px; que acompañen al resto del texto */
+.print > .markdown-preview-view :is(.callout, .callout-title, blockquote) {
   font-size: 11pt !important;
+}
+
+/* Nombre de la nota centrado */
+.print > .markdown-preview-view > .__title__ {
+  text-align: center !important;
 }

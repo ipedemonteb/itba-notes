@@ -1,0 +1,9 @@
+{
+  "id": "export-pdf-fields",
+  "name": "Export PDF Fields",
+  "version": "1.0.0",
+  "minAppVersion": "1.3.5",
+  "description": "Agrega los campos Título y Header a la ventana de Better Export PDF. Solo cambia el PDF, nunca la nota.",
+  "author": "Nacho",
+  "isDesktopOnly": true
+}
