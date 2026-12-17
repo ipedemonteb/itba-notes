@@ -1,5 +1,3 @@
-# SIA - Resumen Final
-
 ## Unidad 1 - Introducción
 
 La **inteligencia artificial** es un sistema que sensa, procesa y actúa de manera que es adecuada en un contexto físico y temporal particular. Requiere una corporización para manifestarse con claridad y es un continuo, un ”moving goalpost”. Presenta Autonomía como un comportamiento emergente y manifiesta una conciencia, que se materializa como comportamientos que representan un conocimiento sobre su propia existencia, en relación al contexto físico y temporal, y una diferenciación en relación a los otros.
