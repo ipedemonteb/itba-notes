@@ -9,9 +9,13 @@ Docentes:
 ---
 ## 🔗 Links Útiles
 
-| Recurso |                                                        Link                                                         |
-| :-----: | :-----------------------------------------------------------------------------------------------------------------: |
-| Apuntes | [Forma III - Apuntes](https://docs.google.com/document/d/1V4qlt_QwC-12I6C_CYpyFZDwuLr59jg_eiFQiWac-XU/edit?tab=t.0) |
+|     Recurso     |                                                  Link                                                   |
+| :-------------: | :-----------------------------------------------------------------------------------------------------: |
+|     Apuntes     |     [Forma III - Apuntes](https://drive.google.com/drive/folders/1IV_HbhE0d68MweZ1sD8dRyXDsh3Lon64)     |
+|   Actividades   |   [Forma III - Actividades](https://drive.google.com/drive/folders/1SYdSPGqORUd-M-gvvrUD_yjJqgHWE1Vv)   |
+|     Resumen     |     [Forma III - Resumen](https://drive.google.com/drive/folders/1EcfFsqlfKjmAM0ju2PYFEqze4CP3F6WY)     |
+| Exámenes Viejos | [Forma III - Exámenes Viejos](https://drive.google.com/drive/folders/1b1y1yM1ATmScrOb2uBD9c3BjwvAwU5E1) |
+|      Utils      |      [Forma III - Utils](https://drive.google.com/drive/folders/1fiFZVVOePrmHp14Bk5CE0pD6opdgXRVs)      |
 
 ---
 ## 📋 Índice de Unidades
@@ -27,3 +31,10 @@ Docentes:
 - [[09. Modelos de Organizaciones]]
 - [[10. Planeamiento Estratégico]]
 - [[11. Integración]]
+
+---
+## 📝 Trabajos Prácticos
+
+| N°  |      Tema       |                                        Link                                         |
+| :-: | :-------------: | :---------------------------------------------------------------------------------: |
+| TPC | Análisis de ABV | [Carpeta](https://drive.google.com/drive/folders/16ZXmDdm0op0hbYG6vieEAmM31WBEdJOs) |

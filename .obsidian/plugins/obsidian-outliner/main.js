@@ -1396,7 +1396,7 @@ class DragAndDrop {
             new obsidian.Notice(`The item cannot be moved. The page content changed during the move.`, 5000);
             return;
         }
-        this.operationPerformer.eval(root, new MoveListToDifferentPosition(root, list, dropVariant.placeToMove, dropVariant.whereToMove, this.obisidian.getDefaultIndentChars()), editor);
+        this.operationPerformer.applyOperation(root, new MoveListToDifferentPosition(root, list, dropVariant.placeToMove, dropVariant.whereToMove, this.obisidian.getDefaultIndentChars()), editor);
     }
     highlightDraggingLines() {
         const { state } = this;
@@ -1823,7 +1823,7 @@ class EditorSelectionsBehaviourOverride {
                 return;
             }
             if (this.settings.expandSelection) {
-                const { shouldStopPropagation } = this.operationPerformer.eval(root, new ExpandSelectionToFullItems(root), editor);
+                const { shouldStopPropagation } = this.operationPerformer.applyOperation(root, new ExpandSelectionToFullItems(root), editor);
                 if (shouldStopPropagation) {
                     return;
                 }
@@ -1832,12 +1832,12 @@ class EditorSelectionsBehaviourOverride {
                 return;
             }
             {
-                const { shouldStopPropagation } = this.operationPerformer.eval(root, new KeepCursorOutsideFoldedLines(root), editor);
+                const { shouldStopPropagation } = this.operationPerformer.applyOperation(root, new KeepCursorOutsideFoldedLines(root), editor);
                 if (shouldStopPropagation) {
                     return;
                 }
             }
-            this.operationPerformer.eval(root, new KeepCursorWithinListContent(root), editor);
+            this.operationPerformer.applyOperation(root, new KeepCursorWithinListContent(root), editor);
         };
     }
     load() {
@@ -2121,7 +2121,7 @@ class EnterBehaviourOverride {
                 };
             }
             if (this.settings.enterOutdentsEmptyListItem) {
-                const res = this.operationPerformer.eval(root, new OutdentListIfItsEmpty(root), editor);
+                const res = this.operationPerformer.applyOperation(root, new OutdentListIfItsEmpty(root), editor);
                 if (res.shouldStopPropagation) {
                     return res;
                 }
@@ -2132,7 +2132,7 @@ class EnterBehaviourOverride {
                 const getZoomRange = {
                     getZoomRange: () => zoomRange,
                 };
-                const res = this.operationPerformer.eval(root, new CreateNewItem(root, defaultIndentChars, getZoomRange, true, this.settings.enterOutdentsEmptyListItem), editor);
+                const res = this.operationPerformer.applyOperation(root, new CreateNewItem(root, defaultIndentChars, getZoomRange, true, this.settings.enterOutdentsEmptyListItem), editor);
                 if (res.shouldUpdate && zoomRange) {
                     editor.tryRefreshZoom(zoomRange.from.line);
                 }
@@ -2800,19 +2800,17 @@ class SystemInfoModal extends obsidian.Modal {
             },
         };
         const text = JSON.stringify(data, null, 2);
-        const pre = this.contentEl.createEl("pre");
-        pre.setText(text);
-        pre.addClass("outliner-system-info");
-        const button = this.contentEl.createEl("button");
-        button.setText("Copy and Close");
-        button.onClickEvent(() => {
-            navigator.clipboard
-                .writeText("```json\n" + text + "\n```")
-                .then(() => this.close())
-                .catch((error) => {
-                console.error("Failed to copy system information", error);
-            });
+        const label = this.contentEl.createEl("label", {
+            text: "Press Cmd+C (macOS) or Ctrl+C to copy.",
         });
+        const textarea = label.createEl("textarea", {
+            cls: "outliner-system-info",
+        });
+        textarea.value = "```json\n" + text + "\n```";
+        textarea.readOnly = true;
+        textarea.spellcheck = false;
+        textarea.focus();
+        textarea.select();
     }
 }
 class SystemInfo {
@@ -2884,6 +2882,7 @@ class VerticalLinesPluginValue {
         this.parser = parser;
         this.view = view;
         this.lineElements = [];
+        this.markerMargin = null;
         this.waitForEditor = () => {
             const editor = getEditorFromState(this.view.state);
             if (!editor) {
@@ -2949,6 +2948,7 @@ class VerticalLinesPluginValue {
         if (update.docChanged ||
             update.viewportChanged ||
             update.geometryChanged ||
+            (update.selectionSet && this.markerMargin === null) ||
             update.transactions.some((tr) => tr.reconfigured)) {
             this.scheduleRecalculate();
         }
@@ -3002,7 +3002,8 @@ class VerticalLinesPluginValue {
     }
     recursive(list, parentCtx) {
         const children = list.getChildren();
-        if (children.length === 0) {
+        // Continuation lines also need a guide, even without nested bullets.
+        if (children.length === 0 && list.getLineCount() === 1) {
             return;
         }
         const indent = list.getFirstLineIndent();
@@ -3063,7 +3064,7 @@ class VerticalLinesPluginValue {
             });
         }
         for (const child of children) {
-            if (!child.isEmpty()) {
+            if (!child.isEmpty() || child.getLineCount() > 1) {
                 this.recursive(child, context);
             }
         }
@@ -3103,6 +3104,24 @@ class VerticalLinesPluginValue {
         const cmContent = this.view.contentDOM;
         const cmContentContainer = cmContent.parentElement;
         const cmSizer = cmContentContainer.parentElement;
+        if (!this.view.dom.closest(".is-live-preview")) {
+            this.markerMargin = null;
+        }
+        else {
+            const bullet = cmContent.querySelector(".cm-formatting-list .list-bullet");
+            const marker = bullet === null || bullet === void 0 ? void 0 : bullet.closest(".cm-formatting-list");
+            if (marker) {
+                const rect = bullet.getBoundingClientRect();
+                // Match native marker padding and glyph width, not an assumed ch width.
+                // Center the existing 5px click target (and its 1px stroke at x=2px).
+                this.markerMargin =
+                    rect.left +
+                        rect.width / 2 -
+                        marker.getBoundingClientRect().left -
+                        2.5;
+            }
+            // Keep the last measurement when scrolling past all rendered bullets.
+        }
         /**
          * Obsidian can add additional elements into Content Manager.
          * The most obvious case is the 'embedded-backlinks' core plugin that adds a menu inside a Content Manager.
@@ -3133,6 +3152,7 @@ class VerticalLinesPluginValue {
             e.setCssStyles({
                 top: l.top + "px",
                 left: l.left + "px",
+                marginLeft: this.markerMargin === null ? "" : this.markerMargin + "px",
                 height: l.height,
             });
             e.show();
@@ -3233,7 +3253,7 @@ class VimOBehaviourOverride {
                     getZoomRange: () => zoomRange,
                 };
                 const op = new CreateNewItem(root, defaultIndentChars, getZoomRange, operatorArgs.after, true);
-                const res = operationPerformer.eval(root, op, editor);
+                const res = operationPerformer.applyOperation(root, op, editor);
                 if (op.wasSkippedInsideCodeblock()) {
                     // Code blocks inside list items get no new bullet; open a plain
                     // line instead, as Vim would. Other no-op cases (e.g. an empty
@@ -3360,6 +3380,15 @@ class ChangesApplicator {
         if (oldTmp === newTmp) {
             return null;
         }
+        // Keep unchanged text out of the replacement, including the last line of
+        // a folded subtree. Otherwise undo maps the fold's end to the start of
+        // that replaced line and leaves the restored child visible after it.
+        let prefix = 0;
+        while (prefix < oldTmp.length && oldTmp[prefix] === newTmp[prefix]) {
+            prefix++;
+        }
+        changeFrom.ch += prefix;
+        newTmp = newTmp.slice(prefix);
         return {
             replacement: newTmp,
             changeFrom,
@@ -3477,7 +3506,7 @@ class OperationPerformer {
         this.parser = parser;
         this.changesApplicator = changesApplicator;
     }
-    eval(root, op, editor) {
+    applyOperation(root, op, editor) {
         const prevRoot = root.clone();
         op.perform();
         if (op.shouldUpdate()) {
@@ -3494,7 +3523,7 @@ class OperationPerformer {
             return { shouldUpdate: false, shouldStopPropagation: false };
         }
         const op = cb(root);
-        return this.eval(root, op, editor);
+        return this.applyOperation(root, op, editor);
     }
 }
 
