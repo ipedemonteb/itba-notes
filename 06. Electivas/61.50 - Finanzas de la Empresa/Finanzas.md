@@ -10,9 +10,12 @@ Docentes:
 ---
 ## 🔗 Links Útiles
 
-| Recurso |                                              Link                                              |
-| :-----: | :--------------------------------------------------------------------------------------------: |
-| Apuntes | [Finanzas - Apuntes](https://drive.google.com/drive/folders/1EspvhszRd-M0_-l40g785A50_RCT1cPg) |
+|     Recurso     |                                                  Link                                                  |
+| :-------------: | :----------------------------------------------------------------------------------------------------: |
+|     Apuntes     |     [Finanzas - Apuntes](https://drive.google.com/drive/folders/1aNldpuQCb7VMxJyp71Tgm2P9N-u4bLAC)     |
+|     Resumen     |   [Finanzas - Resumen](https://drive.google.com/drive/u/0/folders/1EspvhszRd-M0_-l40g785A50_RCT1cPg)   |
+|      Utils      |      [Finanzas - Utils](https://drive.google.com/drive/folders/13D1UvBYE6sdNNd9vS5ptq1puWs6gb9kt)      |
+| Exámenes Viejos | [Finanzas - Exámenes Viejos](https://drive.google.com/drive/folders/1GZHuSGKT7DkTVsNR0dlAetgNWHQgAwu-) |
 
 ---
 ## 📋 Índice de Unidades
