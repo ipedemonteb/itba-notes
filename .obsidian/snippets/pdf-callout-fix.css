@@ -28,6 +28,19 @@
   padding-right: 40px !important;
 }
 
+/* Desde la 1.16 Obsidian agrega su propia sangría al contenido del recuadro, que
+   se sumaba a la del tema (24px + 24px). Queda solo la del tema, para que el
+   texto arranque alineado con el título */
+.callout:not([data-callout="note-toolbar"]) {
+  --callout-content-indent: 0px;
+}
+
+/* En edición, Obsidian recorta la sombra del recuadro y solo quedaban a la vista
+   unas marcas grises en las esquinas */
+body .markdown-source-view.mod-cm6 .cm-callout .callout:not([data-callout="note-toolbar"]) {
+  box-shadow: none !important;
+}
+
 /* Si el recuadro se corta entre dos páginas, cada parte conserva su espacio
    arriba y abajo, para que el texto no quede pegado al corte */
 .print .markdown-rendered .callout:not([data-callout="note-toolbar"]),
