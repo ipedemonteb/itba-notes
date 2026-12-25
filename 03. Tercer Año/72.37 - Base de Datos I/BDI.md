@@ -1,7 +1,7 @@
 ---
 Código: "72.37"
 Nombre: Base de Datos I
-Cursa: 2C-2024
+Cursada: 2C-2024
 Créditos: "6"
 Docentes:
   - Leticia Gómez
