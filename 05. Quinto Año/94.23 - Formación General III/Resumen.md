@@ -187,7 +187,57 @@ Aparte de las funciones operativas y de apoyo, existen otras tres también de gr
 - **Funciones de Resguardo**: cumplen las tareas de control de las anteriores. Ejemplos: auditoría interna, calidad de procesos y productos, preparación de presupuestos y cuentas, control de tendencias de gastos, etc.
 
 Una **estructura organizacional** es el sistema de relacionamiento entre roles, o sea, posiciones que mantienen las personas al trabajar juntas y donde se establecen los límites dentro de los cuales la gente se relaciona entre sí. Como todavía no sabemos cuántos niveles tiene esta organización, en nuestra **molécula de la estructura universal** vamos a tener un **estrato N** a partir de la figura del PRE, que es desde donde vamos a empezar a medir la organización. Además, vamos a tener un **estrato N-1**, que serán los segmentos que la organización va a necesitar para cumplir con su misión organizacional.
-![[Pasted image 20260823191215.png|center|418]]
+
+```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{naranja}{HTML}{CE8038}
+\definecolor{verde}{HTML}{327D4C}
+\definecolor{gris}{HTML}{767A83}
+\begin{document}
+\begin{tikzpicture}[
+  >=stealth,
+  rol/.style={circle, draw=#1, semithick, fill=#1, fill opacity=0.25, text opacity=1, minimum size=0.9cm, inner sep=0pt, font=\small},
+  caja/.style={draw=#1, semithick, fill=#1, fill opacity=0.25, text opacity=1, rounded corners=2pt, align=center, font=\small},
+  zona/.style={draw=#1, semithick, fill=#1, fill opacity=0.25},
+  jrg/.style={gris, semithick, dash pattern=on 4pt off 2pt on 1pt off 2pt}
+]
+\node[draw=naranja, semithick, fill=naranja, fill opacity=0.25, text opacity=1, minimum width=3.4cm, minimum height=0.7cm, font=\small] at (0,0) {Directorio};
+\draw[jrg] (-4.8,-5.6) -- (-4.8,-3.6) to[out=90, in=180] (0,-0.7) to[out=0, in=90] (4.8,-3.6) -- (4.8,-5.6) -- cycle;
+\draw (0,-0.35) -- (0,-1.4);
+\node[caja=verde, minimum width=2.1cm, minimum height=0.7cm] at (0,-1.75) {$i$ - $D$ - $M$ - $I$};
+\node[rol=gris] at (-2.1,-1.75) {NN};
+\draw (-1.65,-1.75) -- (-1.05,-1.75);
+\node[right, font=\small] at (1.1,-1.75) {PRE};
+\draw (0,-2.1) -- (0,-3.9) -- (2.2,-3.9) -- (2.2,-4.55);
+\draw (-3.9,-3.9) -- (0,-3.9);
+\draw (-3.9,-3.9) -- (-3.9,-4.45);
+\node[rol=azul, minimum size=0.8cm] at (-3.9,-4.9) {$i$};
+\draw (-2.9,-3.9) -- (-2.9,-4.45);
+\node[rol=azul, minimum size=0.8cm] at (-2.9,-4.9) {$D$};
+\draw (-1.9,-3.9) -- (-1.9,-4.45);
+\node[rol=azul, minimum size=0.8cm] at (-1.9,-4.9) {$M$};
+\draw (-0.9,-3.9) -- (-0.9,-4.45);
+\node[rol=azul, minimum size=0.8cm] at (-0.9,-4.9) {$I$};
+\filldraw[zona=naranja] (0.1,-5.25) rectangle (0.7,-4.55);
+\node[font=\small] at (0.4,-4.9) {RH};
+\filldraw[zona=naranja] (0.7,-5.25) rectangle (1.3,-4.55);
+\node[font=\small] at (1,-4.9) {T};
+\filldraw[zona=naranja] (1.3,-5.25) rectangle (1.9,-4.55);
+\node[font=\small] at (1.6,-4.9) {Pl};
+\filldraw[zona=naranja] (1.9,-5.25) rectangle (2.5,-4.55);
+\node[font=\small] at (2.2,-4.9) {A};
+\filldraw[zona=naranja] (2.5,-5.25) rectangle (3.1,-4.55);
+\node[font=\small] at (2.8,-4.9) {S};
+\filldraw[zona=naranja] (3.1,-5.25) rectangle (3.7,-4.55);
+\node[font=\small] at (3.4,-4.9) {Ss};
+\filldraw[zona=naranja] (3.7,-5.25) rectangle (4.3,-4.55);
+\node[font=\small] at (4,-4.9) {R};
+\node[font=\small] at (-6,-1.75) {e-$n$};
+\draw[semithick] (-6.6,-3.1) -- (-5.4,-3.1);
+\node[font=\small] at (-6,-4.6) {e-$n$-1};
+\end{tikzpicture}
+\end{document}
+```
 
 ---
 ## Modelo Factoreal
@@ -381,7 +431,34 @@ Las relaciones entre roles se dividen según haya o no autoridad entre ellos:
 - **Relaciones entre Roles de Iniciación de Tareas (RRIT)**: Son las relaciones horizontales transfuncionales de iniciación de tareas, que son las que no se conocen claramente y donde ocurren los mayores rozamientos.
 
 Para RRIT, tomemos el siguiente caso:
-![[Pasted image 20261103235358.png|center|188]]
+
+```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{naranja}{HTML}{CE8038}
+\definecolor{violeta}{HTML}{9780C8}
+\definecolor{gris}{HTML}{767A83}
+\begin{document}
+\begin{tikzpicture}[
+  >=stealth,
+  rol/.style={circle, draw=#1, semithick, fill=#1, fill opacity=0.25, text opacity=1, minimum size=0.9cm, inner sep=0pt, font=\small},
+  jrg/.style={gris, semithick, dash pattern=on 4pt off 2pt on 1pt off 2pt},
+  flecha/.style={->, gris, semithick}
+]
+\draw (-0.8,0.85) -- (2.8,0.85);
+\draw[jrg] (1,-0.6) -- (1,2.6);
+\node[] at (0,2.55) {$F_A$};
+\node[rol=violeta] at (0,1.7) {$G_A$};
+\draw (0,1.25) -- (0,0.45);
+\node[rol=azul] at (0,0) {A};
+\node[] at (2,2.55) {$F_B$};
+\node[rol=violeta] at (2,1.7) {$G_B$};
+\draw (2,1.25) -- (2,0.45);
+\node[rol=naranja] at (2,0) {B};
+\draw[flecha] (0.55,0) -- (1.45,0);
+\end{tikzpicture}
+\end{document}
+```
+
 A tiene diversas autoridades (según la relación transfuncional dada) para que B inicie una determinada tarea. Pero es el GB, y NO el GA, el respondible por lo que B haga, deje de hacer o postergue. En una disputa, lo correcto es involucrar a los superiores, empezando por nuestro superior directo.
 
 La recomendación profesional es, primero, intentar resolverlo hablando de buena manera. Segundo, cuando nos toque establecer un proceso y armar una planificación, dejar bien claro quién hace cada cosa, y hacerlo desde el momento del planeamiento y no en el día a día, cuando la rueda ya está en funcionamiento.
