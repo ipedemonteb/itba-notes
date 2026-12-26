@@ -1,49 +1,47 @@
-Hostear en Cloud vs On Premise
-- Marco regulatorio (data residency --> donde se deben guardar los datos por ley)
-- Temas normativos que hacen a la seguridad física de los datos (cajas cofres por ejemplo)
-- Costos, pero traen un tradeoff, porque bajan los costos operativos pero sube el costo total
-- Latencia
+## Hosteo
 
-Opciones para Hostear:
-- Cloud
-- On Premise - si pongo mis equipos en un datacenter es también on premise
+Para decidir si hostear en Cloud u On Premise tenemos que mirar:
+- **Marco regulatorio**: data residency, es decir, dónde se deben guardar los datos por ley.
+- **Temas normativos**: los que hacen a la seguridad física de los datos (cajas cofres, por ejemplo).
+- **Costos**: traen un tradeoff, porque en Cloud bajan los costos de operar la infraestructura propia, pero puede subir el costo total.
+- **Latencia**
 
-Errores:
-- Colas con Response Request. Es decir, en una operacion request response (en 5seg me tenes que decir si entro o fallo) que es sincronico, no podemos tener una cola en el medio, porque no tiene como volver la informacion del resultado de la operacion.
-- Escalamiento horizontal sin load balancer
-- Cachear datos que no deben ser cacheados
-- Olvidarse entidades externas
-- Tener en cuenta la transacccionalidad, cómo se guarda y donde
-- Usar bases OLAP para transaccionar
-- Managability tiene que ver con la salud del sistema, no un administrador del sistema que puede dar de baja usuarios
+Las opciones para hostear son:
+- **Cloud**
+- **On Premise**: si ponemos nuestros equipos en un datacenter, también es on premise.
 
-Para guardar logs: una variante de stack ELC ? No lo vimos
+---
+## Errores Comunes
 
-Si tenemos auditability, los logs se tiene que guardar en un lugar distinto al de la operatoria normal y con un control de accesos distintos. 
+Los errores que más se repiten en los ejercicios son:
+- Poner colas en una operación request-response. Si es sincrónica (en 5 segundos hay que decir si entró o falló), no podemos tener una cola en el medio, porque no tiene cómo volver la información del resultado de la operación.
+- Hacer escalamiento horizontal sin load balancer.
+- Cachear datos que no deben ser cacheados.
+- Olvidarse entidades externas.
+- No tener en cuenta la transaccionalidad, cómo se guarda y dónde.
+- Usar bases OLAP para transaccionar.
+- Confundir manageability, que tiene que ver con la salud del sistema, con un administrador que puede dar de baja usuarios.
 
-Ejercicio de Banco para Pymes tiene customizability. Hay que especificar cómo se va a mostrar y dónde se va a guardar. Hay que mantener separada la data transaccional de la de configuración.
+De la caché siempre hay que decir qué se guarda y cuándo se invalida. Además, en las operaciones con coordenadas, si se aplica trigonometría aparece mucho error por el punto flotante.
 
-Para mi: Ver despues limitaciones de todas las soluciones estudiadas, como por ejemplo websocket... cuánto tolera. Agregar VPN también.
+---
+## Atributos de Calidad
 
-Reliability vs Availability: el reliability requere que la availability se mantenga a lo largo del tiempo. Debemos considerar qué pasa con la operatoria a lo largo del tiempo. Recordemos que availability se mide estadísticamente, vimos que es mediante 9s. Reliability es más estricto, porque se habla de que algo funcionará de manera initerrumipdo garantizando 
+Un **riesgo** es una situación posible y probable que nuestro sistema no resuelve. Sobre cada atributo surgieron las siguientes aclaraciones:
+- **Auditability**: los logs se tienen que guardar en un lugar distinto al de la operatoria normal y con un control de accesos distinto. Para guardarlos se podría usar una variante del stack ELK, que no vimos.
+- **Customizability**: aparece en el ejercicio del banco para pymes. Hay que especificar cómo se va a mostrar y dónde se va a guardar, y mantener separada la data transaccional de la de configuración.
+- **Reliability y availability**: la reliability requiere que la availability se mantenga a lo largo del tiempo. La availability se mide estadísticamente, con la cantidad de nueves. La reliability es más estricta, porque habla de que algo funcionará de manera ininterrumpida.
+- **Interoperability**: habla de cómo se opera de manera transparente con distintos sistemas. Definir qué hacemos cuando uno se cae es funcionalidad del sistema.
+- **Fault tolerance**: habla de cómo seguimos operando a pesar de que una parte del sistema esté caída. El ejemplo clásico es un sistema de millas. No vamos a frenar una compra por esto, después vemos cómo lo compensamos.
+- **Accessibility**: probar con distintos usuarios, internacionalización, diseños de HCI y texto alternativo en las imágenes para los lectores de pantalla.
+- **Conceptual integrity**: no entra en el parcial.
 
-Interoperability habla de como de manera transparente se opera con distintos sistemas. Si definimos qué hacemos cuando uno se cae, eso es funcionalidad del sistema. Fault tolerance habla de como sigo operando a pesar de que una parte del sistema esté caída. El ejemplo clásico es un sistema de millas. No voy a frenar una compra por esto, después veo cómo lo compenso.
+>[!WARNING] Tradeoff de los WebSockets
+>Los WebSockets funcionan de manera stateful, por lo que traen riesgos para availability y fault tolerance. Se puede morir la instancia que está manejando la conexión y nadie la toma. Es un buen tradeoff para poner.
 
-Un **riesgo** es una situación posible, probable y mi sistema no lo resuelve. 
+Entonces, para transaccionalidad conviene usar request-response (a confirmar, se habló a las 20:39).
 
-Caché -> qué guardo y cuándo se invalida.
+---
+## Pendientes
 
-En las operaciones para coordenadas, si aplico trigonometría aparece un montón de error. Puede haber punto flotante.
-
-Conceptual Integrity --> No entra en el parcial
-
-Los websockets funcionan de manera statefull, por lo que traen riesgos para availability y para fault tolerance, porque se puede morir la instancia que esta manejando la request y nadie toma esa conexion. --> Buen tradeoff para poner
-
-Entonces, para transaccionalidad, usar request response (creo que entendi asi - 20:39hs)
-
-Accessibility:
-- Probar con distintos usuarios
-- Internacionalización
-- Diseños HCI
-- Alt en imagénes para lectores de pantalla
-- Lectores de pantalla
+Quedan para ver después las limitaciones de todas las soluciones estudiadas, como por ejemplo cuánto tolera un WebSocket. También falta agregar VPN.
