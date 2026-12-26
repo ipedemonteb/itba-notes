@@ -548,7 +548,59 @@ La **Inteligencia Artificial Explicable (xAI)** es un campo que busca comprender
 Los **transformers** son redes neuronales utilizadas para transformar una secuencia en otra basada en un mecanismo de atención. Tienen una arquitectura general determinada por:
 - **Encoder**: Recibe la información de la cadena de entrada. Tiene dos componentes, el primero corresponde a una capa que implementa el **Mecanismo de Atención (Self-Attention)**, que relacionará los lexemas de la entrada entre sí. La segunda capa es un MLP. La salida pasa al encoder subsiguiente del stack.
 - **Decoder**: La salida final del último encoder es la entrada a cada uno de los decoders, y reciben una entrada adicional que viene de la salida hasta el momento para el primer decoder, y de la salida del decoder anterior para todos los otros. El decoder tiene una capa de Self-Attention, luego una capa de encoder-decoder-attention (que toma la salida de la capa anterior versus las entradas recibidas del encoder) y finalmente un MLP. La salida final del último decoder genera la salida actual, en este caso el token actual de traducción.
-![[Pasted image 20260713135832.png|center|541]]
+```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{naranja}{HTML}{CE8038}
+\definecolor{verde}{HTML}{327D4C}
+\definecolor{violeta}{HTML}{9780C8}
+\definecolor{rosa}{HTML}{C4769B}
+\definecolor{gris}{HTML}{767A83}
+\begin{document}
+\begin{tikzpicture}[
+  >=stealth,
+  caja/.style={draw=#1, semithick, fill=#1, fill opacity=0.25, text opacity=1, rounded corners=2pt, align=center, font=\small},
+  flecha/.style={->, gris, semithick}
+]
+% Transformer
+\draw[gris, semithick, rounded corners=8pt] (0,0) rectangle (12.4,5);
+\node[above right, font=\small] at (0.1,5) {Transformer};
+% Encoder
+\draw[verde, semithick, fill=verde, fill opacity=0.15, rounded corners=8pt] (0.5,0.35) rectangle (5.5,3.5);
+\fill[white, rounded corners=2pt] (0.5,4.15) rectangle (5.5,4.75);
+\node[caja=verde, minimum width=5cm, minimum height=0.6cm, inner sep=2pt] (en) at (3,4.45) {Encoder $n$};
+\node at (3,3.88) {$\vdots$};
+% Decoder
+\draw[naranja, semithick, fill=naranja, fill opacity=0.15, rounded corners=8pt] (6.9,0.35) rectangle (11.9,3.5);
+\fill[white, rounded corners=2pt] (6.9,4.15) rectangle (11.9,4.75);
+\node[caja=naranja, minimum width=5cm, minimum height=0.6cm, inner sep=2pt] (dn) at (9.4,4.45) {Decoder $n$};
+\node at (9.4,3.88) {$\vdots$};
+\fill[white, rounded corners=2pt] (0.8,0.7) rectangle (5.2,1.6);
+\node[caja=rosa, minimum width=4.4cm, minimum height=0.9cm, inner sep=2pt] (e1) at (3,1.15) {Self-Attention Layer};
+\fill[white, rounded corners=2pt] (0.8,2.2) rectangle (5.2,3.1);
+\node[caja=violeta, minimum width=4.4cm, minimum height=0.9cm, inner sep=2pt] (e2) at (3,2.65) {Feed-Forward Neural Network};
+\draw[flecha] (e1) -- (e2);
+\fill[white, rounded corners=2pt] (7.2,0.57) rectangle (11.6,1.23);
+\node[caja=rosa, minimum width=4.4cm, minimum height=0.65cm, inner sep=2pt] (d1) at (9.4,0.9) {Self-Attention Layer};
+\fill[white, rounded corners=2pt] (7.2,1.6) rectangle (11.6,2.25);
+\node[caja=azul, minimum width=4.4cm, minimum height=0.65cm, inner sep=2pt] (d2) at (9.4,1.93) {Encoder-Decoder Attention};
+\fill[white, rounded corners=2pt] (7.2,2.63) rectangle (11.6,3.29);
+\node[caja=violeta, minimum width=4.4cm, minimum height=0.65cm, inner sep=2pt] (d3) at (9.4,2.96) {Feed-Forward Neural Network};
+\draw[flecha] (d1) -- (d2);
+\draw[flecha] (d2) -- (d3);
+% Entrada y salida
+\fill[white, rounded corners=2pt] (0.85,-1.45) rectangle (5.15,-0.75);
+\node[caja=verde, minimum width=4.3cm, minimum height=0.7cm, inner sep=2pt] (i) at (3,-1.1) {Soy un estudiante};
+\draw[flecha] (i) -- (e1);
+\node[left, font=\small] at (0.7,-1.1) {Input};
+\fill[white, rounded corners=2pt] (7.25,5.75) rectangle (11.55,6.45);
+\node[caja=verde, minimum width=4.3cm, minimum height=0.7cm, inner sep=2pt] (o) at (9.4,6.1) {I am a student};
+\draw[flecha] (dn) -- (o);
+\node[right, font=\small] at (11.7,6.1) {Output};
+\draw[flecha] (en) -- (dn);
+\draw[flecha] (en.east) -- (d2.west);
+\end{tikzpicture}
+\end{document}
+```
 
 Los **embeddings** son los diferentes esquemas de codificación de los lexemas. Las palabras (o tokens) se transforman en números en base a un diccionario global de codificación. Luego, cada token es representado en un vector numérico de dimensión fija, capturando relaciones semánticas y sintácticas en función de su contexto en el lenguaje. Se requiere además que la codificación tenga en cuenta la ubicación del token en la secuencia.
 ```tikz
