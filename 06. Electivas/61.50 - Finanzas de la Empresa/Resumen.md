@@ -339,66 +339,35 @@ Las opciones tienen dos características fundamentales:
 
 La cobertura es simétrica, ya que se sacrifica el riesgo upside (ganancia) para protegerse del riesgo downside (pérdida), mientras que el aseguramiento es asimétrico, pues se mantiene el riesgo upside (ganancia), pero conservando parte del riesgo downside (pérdida).
 ```tikz
-\begin {document}
-\begin{tikzpicture}
-  % Líneas de cuadrícula horizontal
-  \foreach \y in {0, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6, 4.2, 4.8, 5.4} {
-    \draw[gray!30] (1, \y) -- (9, \y);
-  }
-
-  % Ejes principales
-  \draw[black, thick] (1,0) -- (9.5,0);
-  \draw[black, thick] (1,0) -- (1,5.6);
-
-  % Valores Eje X
-  \foreach \x in {1,...,9} {
-    \draw[black] (\x, 0) -- (\x, -0.1);
-    \node[below, black] at (\x, -0.1) {\small \x};
-  }
-  \node[black, font=\bfseries] at (5, -0.8) {Precio soja};
-
-  % Valores Eje Y
-  \foreach \val/\y in {0/0, 50000/0.6, 100000/1.2, 150000/1.8, 200000/2.4, 250000/3.0, 300000/3.6, 350000/4.2, 400000/4.8, 450000/5.4} {
-    \draw[black] (0.9, \y) -- (1, \y);
-    \node[left, black] at (0.9, \y) {\small \val};
-  }
-  \node[black, font=\bfseries, rotate=90] at (-0.8, 2.7) {Ingreso};
-
-  % 1. Pos.Original (Negro con círculos blancos)
-  \draw[black, ultra thick] (1,0) -- (9,4.8);
-  \foreach \x/\y in {1/0, 2/0.6, 3/1.2, 4/1.8, 5/2.4, 6/3.0, 7/3.6, 8/4.2, 9/4.8} {
-    \draw[black, fill=white, thick] (\x,\y) circle (2.2pt);
-  }
-
-  % 2. Cubierto (Rojo constante en 200.000)
-  \draw[red!75!black, ultra thick] (1,2.4) -- (9,2.4);
-  \foreach \x in {1,...,9} {
-    \fill[red!75!black] (\x-0.08, 2.4-0.08) rectangle (\x+0.08, 2.4+0.08);
-  }
-
-  % 3. Asegurado (Verde/Teal)
-  \draw[teal, ultra thick] (1,2.1) -- (5,2.1) -- (9,4.5);
-  \foreach \x/\y in {1/2.1, 2/2.1, 3/2.1, 4/2.1, 5/2.1, 6/2.7, 7/3.3, 8/3.9, 9/4.5} {
-    \fill[teal] (\x,\y) circle (2.2pt);
-  }
-
-  % Leyenda a la derecha
-  \begin{scope}[shift={(10.2, 2.4)}]
-    % Pos.Original
-    \draw[black, thick] (0, 0.6) -- (0.5, 0.6);
-    \draw[black, fill=white, thick] (0.25, 0.6) circle (2pt);
-    \node[right, black, font=\small\bfseries] at (0.6, 0.6) {Pos.Original};
-
-    % Cubierto
-    \draw[red!75!black, thick] (0, 0) -- (0.5, 0);
-    \fill[red!75!black] (0.25-0.07, -0.07) rectangle (0.25+0.07, 0.07);
-    \node[right, black, font=\small\bfseries] at (0.6, 0) {Cubierto};
-
-    % Asegurado
-    \draw[teal, thick] (0, -0.6) -- (0.5, -0.6);
-    \fill[teal] (0.25, -0.6) circle (2pt);
-    \node[right, black, font=\small\bfseries] at (0.6, -0.6) {Asegurado};
-  \end{scope}
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{naranja}{HTML}{CE8038}
+\definecolor{verde}{HTML}{327D4C}
+\definecolor{gris}{HTML}{767A83}
+\begin{document}
+\begin{tikzpicture}[
+  >=stealth, x=1.05cm, y=0.0125cm,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round, line join=round},
+  grilla/.style={gris, very thin, opacity=0.4},
+  dato/.style={circle, fill=#1, inner sep=0pt, minimum size=4pt}
+]
+% Grilla
+\foreach \y in {50,100,...,450} \draw[grilla] (1,\y) -- (9,\y);
+% Ejes
+\draw[eje] (1,0) -- (9.6,0) node[right] {Precio soja};
+\draw[eje] (1,0) -- (1,490) node[above] {Ingreso};
+\foreach \x in {1,...,9} \node[below, font=\small] at (\x,0) {\x};
+\foreach \y in {50,100,...,450} \node[left, font=\small] at (1,\y) {\y.000};
+\node[left, font=\small] at (1,0) {0};
+% Curvas
+\draw[curva, naranja] (1,0) -- (9,400) node[above right, black, font=\small] {Pos. Original};
+\draw[curva, azul] (1,200) -- (9,200) node[right, black, font=\small] {Cubierto};
+\draw[curva, verde] (1,175) -- (5,175) -- (9,375) node[below right, black, font=\small] {Asegurado};
+\foreach \x in {1,...,9} {
+  \node[dato=naranja] at (\x,{50*(\x-1)}) {};
+  \node[dato=azul] at (\x,200) {};
+}
+\foreach \x/\y in {1/175,2/175,3/175,4/175,5/175,6/225,7/275,8/325,9/375} \node[dato=verde] at (\x,\y) {};
 \end{tikzpicture}
 \end{document}
 ```
@@ -409,77 +378,62 @@ El concepto de **moneyness** describe la posición relativa entre el precio de m
 - **Out of the money (sobre la par)**: $S_t < X$
 
 ```tikz
+\definecolor{verde}{HTML}{327D4C}
+\definecolor{rojo}{HTML}{B64E56}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[x=1cm, y=1cm]
-
-  % -------------------------
-  % 1. Comprador de call
-  % -------------------------
-  \begin{scope}[shift={(0, 0)}]
-    \node[font=\bfseries] at (2.9, 3.5) {Comprador de call};
-    \node[font=\small, text=gray!70!black] at (2.9, 3.0) {Derecho a comprar a $X$};
-    \draw[gray!70!black, thick, ->] (0, -2.6) -- (0, 2.6) node[above] {$\$$};
-    \draw[gray!70!black, thick, ->] (-0.2, 0) -- (5.6, 0) node[right] {$S_T$};
-    \draw[gray!60, dotted, thick] (2.8, 0) -- (2.8, -0.8);
-    \draw[green!50!black, ultra thick] (0, -0.8) -- (2.8, -0.8) -- (5.2, 1.6);
-    \node[left, font=\small] at (0, -0.8) {$-P_c$};
-    \node[above, font=\small] at (2.8, 0) {$X$};
-    \node[below right, font=\small] at (3.6, 0) {$X + P_c$};
-    \node[font=\small, align=center] at (2.9, -3.2) {Ganancia m{\'a}x.: ilimitada\\P{\'e}rdida m{\'a}x.: $P_c$};
-  \end{scope}
-
-  % -------------------------
-  % 2. Vendedor de call
-  % -------------------------
-  \begin{scope}[shift={(8.5, 0)}]
-    \node[font=\bfseries] at (2.9, 3.5) {Vendedor de call};
-    \node[font=\small, text=gray!70!black] at (2.9, 3.0) {Obligado a vender a $X$ si ejercen};
-    \draw[gray!70!black, thick, ->] (0, -2.6) -- (0, 2.6) node[above] {$\$$};
-    \draw[gray!70!black, thick, ->] (-0.2, 0) -- (5.6, 0) node[right] {$S_T$};
-    \draw[gray!60, dotted, thick] (2.8, 0) -- (2.8, 0.8);
-    \draw[red!75!black, ultra thick] (0, 0.8) -- (2.8, 0.8) -- (5.2, -1.6);
-    \node[left, font=\small] at (0, 0.8) {$P_c$};
-    \node[below, font=\small] at (2.8, 0) {$X$};
-    \node[above right, font=\small] at (3.6, 0) {$X + P_c$};
-    \node[font=\small, align=center] at (2.9, -3.2) {Ganancia m{\'a}x.: $P_c$\\P{\'e}rdida m{\'a}x.: ilimitada};
-  \end{scope}
-
-  % -------------------------
-  % 3. Comprador de put
-  % -------------------------
-  \begin{scope}[shift={(0, -8.5)}]
-    \node[font=\bfseries] at (2.9, 3.5) {Comprador de put};
-    \node[font=\small, text=gray!70!black] at (2.9, 3.0) {Derecho a vender a $X$};
-    \draw[gray!70!black, thick, ->] (0, -2.6) -- (0, 2.6) node[above] {$\$$};
-    \draw[gray!70!black, thick, ->] (-0.2, 0) -- (5.6, 0) node[right] {$S_T$};
-    \draw[gray!60, dotted, thick] (2.8, 0) -- (2.8, -0.8);
-    \draw[green!50!black, ultra thick] (0, 2) -- (2.8, -0.8) -- (5.2, -0.8);
-    \node[left, font=\small] at (0, 2) {$X - P_p$};
-    \node[left, font=\small] at (0, -0.8) {$-P_p$};
-    \draw[gray!60, dotted, thick] (0, -0.8) -- (2.8, -0.8);
-    \node[above, font=\small] at (2.8, 0) {$X$};
-    \node[below left, font=\small] at (2, 0) {$X - P_p$};
-    \node[font=\small, align=center] at (2.9, -3.2) {Ganancia m{\'a}x.: $X - P_p$\\P{\'e}rdida m{\'a}x.: $P_p$};
-  \end{scope}
-
-  % -------------------------
-  % 4. Vendedor de put
-  % -------------------------
-  \begin{scope}[shift={(8.5, -8.5)}]
-    \node[font=\bfseries] at (2.9, 3.5) {Vendedor de put};
-    \node[font=\small, text=gray!70!black] at (2.9, 3.0) {Obligado a comprar a $X$ si ejercen};
-    \draw[gray!70!black, thick, ->] (0, -2.6) -- (0, 2.6) node[above] {$\$$};
-    \draw[gray!70!black, thick, ->] (-0.2, 0) -- (5.6, 0) node[right] {$S_T$};
-    \draw[gray!60, dotted, thick] (2.8, 0) -- (2.8, 0.8);
-    \draw[gray!60, dotted, thick] (0, 0.8) -- (2.8, 0.8);
-    \draw[red!75!black, ultra thick] (0, -2) -- (2.8, 0.8) -- (5.2, 0.8);
-    \node[left, font=\small] at (0, -2) {$-(X - P_p)$};
-    \node[left, font=\small] at (0, 0.8) {$P_p$};
-    \node[below, font=\small] at (2.8, 0) {$X$};
-    \node[above left, font=\small] at (2, 0) {$X - P_p$};
-    \node[font=\small, align=center] at (2.9, -3.2) {Ganancia m{\'a}x.: $P_p$\\P{\'e}rdida m{\'a}x.: $X - P_p$};
-  \end{scope}
-
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round, line join=round},
+  guia/.style={gris, thin, dashed}
+]
+% Comprador de call
+\begin{scope}[shift={(0,0)}]
+\draw[eje] (-0.2,0) -- (5.4,0) node[right] {$S_T$};
+\draw[eje] (0,-2.6) -- (0,2.4) node[above] {$\$$};
+\draw[guia] (2.8,0) -- (2.8,-0.8);
+\draw[curva, verde] (0,-0.8) -- (2.8,-0.8) -- (5.2,1.6);
+\node[left, font=\small] at (0,-0.8) {$-P_c$};
+\node[above, font=\small] at (2.8,0) {$X$};
+\node[below right, font=\small] at (3.6,0) {$X + P_c$};
+\node[font=\small, align=center] at (2.7,-3.7) {\textbf{Comprador de call}\\Derecho a comprar a $X$\\Ganancia m\'ax.: ilimitada\\P\'erdida m\'ax.: $P_c$};
+\end{scope}
+% Vendedor de call
+\begin{scope}[shift={(8.3,0)}]
+\draw[eje] (-0.2,0) -- (5.4,0) node[right] {$S_T$};
+\draw[eje] (0,-2.6) -- (0,2.4) node[above] {$\$$};
+\draw[guia] (2.8,0) -- (2.8,0.8);
+\draw[curva, rojo] (0,0.8) -- (2.8,0.8) -- (5.2,-1.6);
+\node[left, font=\small] at (0,0.8) {$P_c$};
+\node[below, font=\small] at (2.8,0) {$X$};
+\node[above right, font=\small] at (3.6,0) {$X + P_c$};
+\node[font=\small, align=center] at (2.7,-3.7) {\textbf{Vendedor de call}\\Obligado a vender a $X$ si ejercen\\Ganancia m\'ax.: $P_c$\\P\'erdida m\'ax.: ilimitada};
+\end{scope}
+% Comprador de put
+\begin{scope}[shift={(0,-8.6)}]
+\draw[eje] (-0.2,0) -- (5.4,0) node[right] {$S_T$};
+\draw[eje] (0,-2.6) -- (0,2.4) node[above] {$\$$};
+\draw[guia] (2.8,0) -- (2.8,-0.8) -- (0,-0.8);
+\draw[curva, verde] (0,2) -- (2.8,-0.8) -- (5.2,-0.8);
+\node[left, font=\small] at (0,2) {$X - P_p$};
+\node[left, font=\small] at (0,-0.8) {$-P_p$};
+\node[above, font=\small] at (2.8,0) {$X$};
+\node[below left, font=\small] at (1.95,0) {$X - P_p$};
+\node[font=\small, align=center] at (2.7,-3.7) {\textbf{Comprador de put}\\Derecho a vender a $X$\\Ganancia m\'ax.: $X - P_p$\\P\'erdida m\'ax.: $P_p$};
+\end{scope}
+% Vendedor de put
+\begin{scope}[shift={(8.3,-8.6)}]
+\draw[eje] (-0.2,0) -- (5.4,0) node[right] {$S_T$};
+\draw[eje] (0,-2.6) -- (0,2.4) node[above] {$\$$};
+\draw[guia] (2.8,0) -- (2.8,0.8) -- (0,0.8);
+\draw[curva, rojo] (0,-2) -- (2.8,0.8) -- (5.2,0.8);
+\node[left, font=\small] at (0,-2) {$-(X - P_p)$};
+\node[left, font=\small] at (0,0.8) {$P_p$};
+\node[below, font=\small] at (2.8,0) {$X$};
+\node[above left, font=\small] at (1.95,0) {$X - P_p$};
+\node[font=\small, align=center] at (2.7,-3.7) {\textbf{Vendedor de put}\\Obligado a comprar a $X$ si ejercen\\Ganancia m\'ax.: $P_p$\\P\'erdida m\'ax.: $X - P_p$};
+\end{scope}
 \end{tikzpicture}
 \end{document}
 ```
@@ -518,40 +472,28 @@ Donde:
 
 Un **Protective Put** consiste simplemente en comprar una acción y, al mismo tiempo, comprar una opción de venta (put) sobre esa misma acción.
 ```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{naranja}{HTML}{CE8038}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[x=1cm, y=1cm]
-
-% Colores
-\definecolor{colorCall}{RGB}{43, 98, 168}        % Azul
-\definecolor{colorAccion}{RGB}{108, 122, 137}    % Gris pizarra
-\definecolor{colorBorde}{RGB}{218, 225, 233}     % Marco tenue
-
-% Marco rectangular del gráfico
-\draw[colorBorde, thin] (0, -1.5) rectangle (10, 4);
-
-% Eje vertical (Y)
-\draw[black, thick] (0, -1.5) -- (0, 4) node[above=3pt, anchor=south west, black] {\textit{Beneficio (USD)}};
-
-% Eje horizontal (X) en el nivel 0
-\draw[black, thick] (0, 0) -- (10, 0);
-
-% Línea vertical discontinua en 50 (precio de ejercicio X=50)
-\draw[colorCall, thick, dashed] (5, -1.5) -- (5, 4);
-
-% 1. Línea gris (Acción / Subyacente): pendiente recta que cruza el eje 0
-\draw[colorAccion, line width=1.8pt] (2.87, -1.5) -- (9.88, 4);
-
-% 2. Línea azul (Opción Call comprada): horizontal negativa (-prima) hasta 50, luego sube
-\draw[colorCall, line width=2pt] (0, -0.37) -- (5, -0.37) -- (10, 3.63);
-
-% Etiquetas de los ejes
-\node[below=4pt, colorAccion, font=\small] at (1.7, 0) {40};
-\node[below=4pt, colorAccion, font=\small] at (5, 0) {50};
-\node[below=4pt, colorAccion, font=\small] at (8.3, 0) {60};
-
-% Título del eje horizontal
-\node[below=6pt, black] at (5, -1.5) {\textit{$S_T$ (precio de la acción al vencimiento, USD)}};
-
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round, line join=round},
+  guia/.style={gris, thin, dashed}
+]
+% Gu\'{\i}as
+\draw[guia] (5,-1.5) -- (5,4);
+% Ejes
+\draw[eje] (0,0) -- (10.6,0);
+\draw[eje] (0,-1.5) -- (0,4.4) node[above] {Beneficio (USD)};
+\node[above, font=\small] at (1.7,0) {40};
+\node[above left, font=\small] at (5,0) {50};
+\node[below, font=\small] at (8.3,0) {60};
+\node[below left] at (10.6,-1.5) {$S_T$ (precio de la acci\'on al vencimiento, USD)};
+% Curvas
+\draw[curva, naranja] (2.87,-1.5) -- (9.88,4) node[above, black, font=\small] {Acci\'on};
+\draw[curva, azul] (0,-0.37) -- (5,-0.37) -- (10,3.63) node[right, black, font=\small] {Protective Put};
 \end{tikzpicture}
 \end{document}
 ```
@@ -559,123 +501,80 @@ Un **Protective Put** consiste simplemente en comprar una acción y, al mismo ti
 Un **Bull Spread** consiste en comprar un call con un strike más bajo (más caro) y, al mismo tiempo, vender un call con un strike más alto (más barato). La idea es abaratar el costo de apostar a la subida.
 
 ```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[x=1cm, y=1cm]
-
-% Colores
-\definecolor{colorAzul}{RGB}{43, 98, 168}        % Azul de la estrategia (Bull Call Spread)
-\definecolor{colorGris}{RGB}{108, 122, 137}      % Gris para líneas de referencia y texto
-\definecolor{colorBorde}{RGB}{218, 225, 233}     % Marco tenue
-
-% Marco rectangular del gráfico
-\draw[colorBorde, thin] (0, -1.8) rectangle (10, 2.8);
-
-% Eje vertical (Y)
-\draw[black, thick] (0, -1.8) -- (0, 2.8) node[above=3pt, anchor=south west, black] {\textit{Beneficio (USD)}};
-
-% Eje horizontal (X) en el nivel 0
-\draw[black, thick] (0, 0) -- (10, 0);
-
-% Líneas verticales discontinuas en 50 y 55
-\draw[colorGris, thick, dashed] (5.0, -1.8) -- (5.0, 2.8);
-\draw[colorGris, thick, dashed] (6.67, -1.8) -- (6.67, 2.8);
-
-% Función Bull Call Spread (Línea azul):
-% 1. Horizontal en pérdida máxima (-prima neta) desde 0 hasta 50
-% 2. Sube en diagonal entre 50 y 55 cruzando el eje horizontal
-% 3. Horizontal en beneficio máximo a partir de 55
-\draw[colorAzul, line width=2pt] (0, -0.75) -- (5.0, -0.75) -- (6.67, 2.05) -- (10, 2.05);
-
-% Etiquetas de los ejes
-\node[below=4pt, colorGris, font=\small] at (5.0, 0) {50};
-\node[below=4pt, colorGris, font=\small] at (6.67, 0) {55};
-
-% Título del eje horizontal
-\node[below=6pt, black] at (5, -1.8) {\textit{$S_T$ (precio de la acción al vencimiento, USD)}};
-
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round, line join=round},
+  guia/.style={gris, thin, dashed}
+]
+% Gu\'{\i}as
+\draw[guia] (5,-1.8) -- (5,2.8);
+\draw[guia] (6.67,-1.8) -- (6.67,2.8);
+% Ejes
+\draw[eje] (0,0) -- (10.6,0);
+\draw[eje] (0,-1.8) -- (0,3.1999999999999997) node[above] {Beneficio (USD)};
+\node[above left, font=\small] at (5,0) {50};
+\node[below right, font=\small] at (6.67,0) {55};
+\node[below left] at (10.6,-1.8) {$S_T$ (precio de la acci\'on al vencimiento, USD)};
+% Curvas
+\draw[curva, azul] (0,-0.75) -- (5,-0.75) -- (6.67,2.05) -- (10,2.05);
 \end{tikzpicture}
 \end{document}
 ```
 
 Un **Bear Spread** consiste en vender un call con strike más bajo (más caro) y comprar un call con strike más alto (más barato) para ponerle un tope a las pérdidas si el mercado sube en contra. Es una estrategia direccional y bajista que representa la contracara exacta del bull spread anterior.
 ```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[x=1cm, y=1cm]
-
-% Colores
-\definecolor{colorRojo}{RGB}{165, 30, 30}        % Rojo de la estrategia (Bear Spread / Contraparte)
-\definecolor{colorGris}{RGB}{108, 122, 137}      % Gris para líneas de referencia y texto
-\definecolor{colorBorde}{RGB}{218, 225, 233}     % Marco tenue
-
-% Marco rectangular del gráfico
-\draw[colorBorde, thin] (0, -2.4) rectangle (10, 2.0);
-
-% Eje vertical (Y)
-\draw[black, thick] (0, -2.4) -- (0, 2.0) node[above=3pt, anchor=south west, black] {\textit{Beneficio (USD)}};
-
-% Eje horizontal (X) en el nivel 0
-\draw[black, thick] (0, 0) -- (10, 0);
-
-% Líneas verticales discontinuas en 50 y 55
-\draw[colorGris, thick, dashed] (5.0, -2.4) -- (5.0, 2.0);
-\draw[colorGris, thick, dashed] (6.67, -2.4) -- (6.67, 2.0);
-
-% Función de la estrategia (Línea roja):
-% 1. Horizontal en ganancia constante hasta 50
-% 2. Baja en diagonal entre 50 y 55 cruzando el eje horizontal
-% 3. Horizontal en pérdida constante a partir de 55
-\draw[colorRojo, line width=2pt] (0, 0.7) -- (5.0, 0.7) -- (6.67, -1.8) -- (10, -1.8);
-
-% Etiquetas de los ejes
-\node[below=4pt, colorGris, font=\small] at (5.0, 0) {50};
-\node[below=4pt, colorGris, font=\small] at (6.67, 0) {55};
-
-% Título del eje horizontal
-\node[below=6pt, black] at (5, -2.4) {\textit{$S_T$ (precio de la acción al vencimiento, USD)}};
-
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round, line join=round},
+  guia/.style={gris, thin, dashed}
+]
+% Gu\'{\i}as
+\draw[guia] (5,-2.4) -- (5,2);
+\draw[guia] (6.67,-2.4) -- (6.67,2);
+% Ejes
+\draw[eje] (0,0) -- (10.6,0);
+\draw[eje] (0,-2.4) -- (0,2.4) node[above] {Beneficio (USD)};
+\node[below left, font=\small] at (5,0) {50};
+\node[above right, font=\small] at (6.67,0) {55};
+\node[below left] at (10.6,-2.4) {$S_T$ (precio de la acci\'on al vencimiento, USD)};
+% Curvas
+\draw[curva, azul] (0,0.7) -- (5,0.7) -- (6.67,-1.8) -- (10,-1.8);
 \end{tikzpicture}
 \end{document}
 ```
 
 Un **Butterfly Spread** busca ganar dinero si el precio del activo se queda quieto o fluctúa muy poco alrededor de un valor central. Se construye combinando tres precios de ejercicio (strikes) equidistantes mediante cuatro opciones en total. Se compran los extremos (las "alas") y se vende el doble en el centro (el "cuerpo").
 ```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[x=1cm, y=1cm]
-
-% Colores
-\definecolor{colorAzul}{RGB}{43, 98, 168}        % Azul de la estrategia (Butterfly Spread)
-\definecolor{colorGris}{RGB}{108, 122, 137}      % Gris para líneas de referencia y texto
-\definecolor{colorBorde}{RGB}{218, 225, 233}     % Marco tenue
-
-% Marco rectangular del gráfico
-\draw[colorBorde, thin] (0, -2.1) rectangle (10, 2.5);
-
-% Eje vertical (Y)
-\draw[black, thick] (0, -2.1) -- (0, 2.5) node[above=3pt, anchor=south west, black] {\textit{Beneficio (USD)}};
-
-% Eje horizontal (X) en el nivel 0
-\draw[black, thick] (0, 0) -- (10, 0);
-
-% Líneas verticales discontinuas en 45, 50 y 55
-\draw[colorGris, thick, dashed] (3.33, -2.1) -- (3.33, 2.5);
-\draw[colorGris, thick, dashed] (5.0, -2.1) -- (5.0, 2.5);
-\draw[colorGris, thick, dashed] (6.67, -2.1) -- (6.67, 2.5);
-
-% Función Butterfly Spread (Línea azul):
-% 1. Horizontal en pérdida constante hasta 45
-% 2. Sube en diagonal hasta el vértice superior en 50
-% 3. Baja en diagonal simétricamente hasta 55
-% 4. Horizontal en pérdida constante a partir de 55
-\draw[colorAzul, line width=2pt] (0, -1.6) -- (3.33, -1.6) -- (5.0, 1.95) -- (6.67, -1.6) -- (10, -1.6);
-
-% Etiquetas de los ejes
-\node[below=4pt, colorGris, font=\small] at (3.33, 0) {45};
-\node[below=4pt, colorGris, font=\small] at (5.0, 0) {50};
-\node[below=4pt, colorGris, font=\small] at (6.67, 0) {55};
-
-% Título del eje horizontal
-\node[below=6pt, black] at (5, -2.1) {\textit{$S_T$ (precio de la acción al vencimiento, USD)}};
-
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round, line join=round},
+  guia/.style={gris, thin, dashed}
+]
+% Gu\'{\i}as
+\draw[guia] (3.33,-2.1) -- (3.33,2.5);
+\draw[guia] (5,-2.1) -- (5,2.5);
+\draw[guia] (6.67,-2.1) -- (6.67,2.5);
+% Ejes
+\draw[eje] (0,0) -- (10.6,0);
+\draw[eje] (0,-2.1) -- (0,2.9) node[above] {Beneficio (USD)};
+\node[above left, font=\small] at (3.33,0) {45};
+\node[below right, font=\small] at (5,0) {50};
+\node[above right, font=\small] at (6.67,0) {55};
+\node[below left] at (10.6,-2.1) {$S_T$ (precio de la acci\'on al vencimiento, USD)};
+% Curvas
+\draw[curva, azul] (0,-1.6) -- (3.33,-1.6) -- (5,1.95) -- (6.67,-1.6) -- (10,-1.6);
 \end{tikzpicture}
 \end{document}
 ```
@@ -683,68 +582,34 @@ Un **Butterfly Spread** busca ganar dinero si el precio del activo se queda quie
 Un **Straddle** es una estrategia pura de apuesta sobre la volatilidad en la que no importa hacia qué dirección se mueve el precio del activo, sino cuánto se mueve. Se construye combinando un call y un put con el mismo precio de ejercicio ($X$) y el mismo vencimiento.
 
 ```tikz
+\definecolor{verde}{HTML}{327D4C}
+\definecolor{rojo}{HTML}{B64E56}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[x=1cm, y=1cm]
-
-% Colores
-\definecolor{colorVerde}{RGB}{28, 114, 53}       % Long Straddle
-\definecolor{colorRojo}{RGB}{165, 30, 30}        % Short Straddle
-\definecolor{colorGris}{RGB}{108, 122, 137}      % Ejes y líneas de referencia
-\definecolor{colorBorde}{RGB}{218, 225, 233}     % Marco tenue
-\definecolor{colorTitulo}{RGB}{11, 33, 70}       % Azul oscuro para los textos inferiores
-
-% =========================================================
-% GRÁFICO 1: IZQUIERDA (Long Straddle)
-% =========================================================
-\begin{scope}[shift={(0, 0)}]
-  % Marco rectangular
-  \draw[colorBorde, thin] (0, -2.2) rectangle (8.5, 3.8);
-
-  % Eje vertical (Y)
-  \draw[black, thick] (0, -2.2) -- (0, 3.8) node[above=3pt, anchor=south west, black] {\textit{Beneficio (USD)}};
-
-  % Eje horizontal (X)
-  \draw[black, thick] (0, 0) -- (8.5, 0);
-
-  % Línea vertical discontinua en 50
-  \draw[colorGris, thick, dashed] (4.25, -2.2) -- (4.25, 3.8);
-
-  % Línea verde (V)
-  \draw[colorVerde, line width=2pt] (0, 3.3) -- (4.25, -1.4) -- (8.5, 3.3);
-
-  % Etiqueta 50
-  \node[below=4pt, colorGris, font=\small] at (4.25, 0) {50};
-
-  % Texto descriptivo inferior
-  \node[below=8pt, colorTitulo, font=\bfseries] at (4.25, -2.2) {Largo: comprar call50 + put50 (costo 3,28)};
+\begin{tikzpicture}[
+  >=stealth, x=0.68cm, y=0.8cm,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round, line join=round},
+  guia/.style={gris, thin, dashed}
+]
+% Largo
+\begin{scope}[shift={(0,0)}]
+\draw[guia] (4.25,-2.2) -- (4.25,3.6);
+\draw[eje] (0,0) -- (9,0);
+\draw[eje] (0,-2.2) -- (0,4) node[above] {Beneficio (USD)};
+\node[above right, font=\small] at (4.25,0) {50};
+\draw[curva, verde] (0,3.3) -- (4.25,-1.4) -- (8.5,3.3);
+\node[below, font=\small, align=center] at (4.25,-2.2) {Largo: comprar call50 + put50\\(costo 3,28)};
 \end{scope}
-
-% =========================================================
-% GRÁFICO 2: DERECHA (Short Straddle)
-% =========================================================
-\begin{scope}[shift={(9.3, 0)}]
-  % Marco rectangular
-  \draw[colorBorde, thin] (0, -2.2) rectangle (8.5, 3.8);
-
-  % Eje vertical (Y)
-  \draw[black, thick] (0, -2.2) -- (0, 3.8) node[above=3pt, anchor=south west, black] {\textit{Beneficio (USD)}};
-
-  % Eje horizontal (X)
-  \draw[black, thick] (0, 1.8) -- (8.5, 1.8);
-
-  % Línea vertical discontinua en 50
-  \draw[colorGris, thick, dashed] (4.25, -2.2) -- (4.25, 3.8);
-
-  % Línea roja (V invertida)
-  \draw[colorRojo, line width=2pt] (0, -1.6) -- (4.25, 3.2) -- (8.5, -1.6);
-
-  % Etiqueta 50
-  \node[below=4pt, colorGris, font=\small] at (4.25, 1.8) {50};
-
-  % Texto descriptivo inferior
-  \node[below=8pt, colorTitulo, font=\bfseries] at (4.25, -2.2) {Corto: vender call50 + put50 (crédito 3,28)};
+% Corto
+\begin{scope}[shift={(10.8,0)}]
+\draw[guia] (4.25,-2.2) -- (4.25,3.6);
+\draw[eje] (0,1.8) -- (9,1.8);
+\draw[eje] (0,-2.2) -- (0,4) node[above] {Beneficio (USD)};
+\node[below right, font=\small] at (4.25,1.8) {50};
+\draw[curva, rojo] (0,-1.6) -- (4.25,3.2) -- (8.5,-1.6);
+\node[below, font=\small, align=center] at (4.25,-2.2) {Corto: vender call50 + put50\\(cr\'edito 3,28)};
 \end{scope}
-
 \end{tikzpicture}
 \end{document}
 ```
@@ -752,40 +617,26 @@ Un **Straddle** es una estrategia pura de apuesta sobre la volatilidad en la que
 El **Strangle** sigue exactamente la misma lógica, pero en vez de usar el mismo precio de ejercicio, se compran dos opciones Out of the Money, un put con strike más bajo y un call con strike más alto.
 
 ```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[x=1cm, y=1cm]
-
-% Colores
-\definecolor{colorAzul}{RGB}{43, 98, 168}        % Azul de la estrategia (Strangle comprado / Long Strangle)
-\definecolor{colorGris}{RGB}{108, 122, 137}      % Gris para líneas de referencia y texto
-\definecolor{colorBorde}{RGB}{218, 225, 233}     % Marco tenue
-
-% Marco rectangular del gráfico
-\draw[colorBorde, thin] (0, -1.8) rectangle (10, 4.0);
-
-% Eje vertical (Y)
-\draw[black, thick] (0, -1.8) -- (0, 4.0) node[above=3pt, anchor=south west, black] {\textit{Beneficio (USD)}};
-
-% Eje horizontal (X) en el nivel 0
-\draw[black, thick] (0, 0) -- (10, 0);
-
-% Líneas verticales discontinuas en 45 y 55
-\draw[colorGris, thick, dashed] (3.33, -1.8) -- (3.33, 4.0);
-\draw[colorGris, thick, dashed] (6.67, -1.8) -- (6.67, 4.0);
-
-% Función Long Strangle (Línea azul en forma de trapecio/U):
-% 1. Baja desde la izquierda hasta x = 3.33 (45)
-% 2. Tramo horizontal plano en pérdida constante entre 45 y 55
-% 3. Sube simétricamente a partir de x = 6.67 (55)
-\draw[colorAzul, line width=2pt] (0, 3.35) -- (3.33, -0.22) -- (6.67, -0.22) -- (10, 3.35);
-
-% Etiquetas de los ejes
-\node[below=4pt, colorGris, font=\small] at (3.33, 0) {45};
-\node[below=4pt, colorGris, font=\small] at (6.67, 0) {55};
-
-% Título del eje horizontal
-\node[below=6pt, black] at (5, -1.8) {\textit{$S_T$ (precio de la acción al vencimiento, USD)}};
-
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round, line join=round},
+  guia/.style={gris, thin, dashed}
+]
+% Gu\'{\i}as
+\draw[guia] (3.33,-1.8) -- (3.33,4);
+\draw[guia] (6.67,-1.8) -- (6.67,4);
+% Ejes
+\draw[eje] (0,0) -- (10.6,0);
+\draw[eje] (0,-1.8) -- (0,4.4) node[above] {Beneficio (USD)};
+\node[above right, font=\small] at (3.33,0) {45};
+\node[above left, font=\small] at (6.67,0) {55};
+\node[below left] at (10.6,-1.8) {$S_T$ (precio de la acci\'on al vencimiento, USD)};
+% Curvas
+\draw[curva, azul] (0,3.35) -- (3.33,-0.22) -- (6.67,-0.22) -- (10,3.35);
 \end{tikzpicture}
 \end{document}
 ```
@@ -793,70 +644,34 @@ El **Strangle** sigue exactamente la misma lógica, pero en vez de usar el mismo
 Tanto el **Strip** como el **Strap** son variantes del Straddle pensadas como una apuesta direccional sobre la volatilidad. En un straddle común se compra la misma cantidad de calls y puts (posición simétrica), pero acá se rompe esa simetría.
 
 ```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{naranja}{HTML}{CE8038}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[x=1cm, y=1cm]
-
-% Colores
-\definecolor{colorAzul}{RGB}{43, 98, 168}        % Azul (Strip: 1 call + 2 puts)
-\definecolor{colorNaranja}{RGB}{214, 114, 28}     % Naranja (Strap: 2 calls + 1 put)
-\definecolor{colorGris}{RGB}{108, 122, 137}      % Ejes y líneas de referencia
-\definecolor{colorBorde}{RGB}{218, 225, 233}     % Marco tenue
-\definecolor{colorTitulo}{RGB}{11, 33, 70}       % Azul oscuro para los textos inferiores
-
-% =========================================================
-% GRÁFICO 1: IZQUIERDA (Strip: 1 call50 + 2 put50)
-% Mayor pendiente a la baja (2 puts), menor al alza (1 call)
-% =========================================================
-\begin{scope}[shift={(0, 0)}]
-  % Marco rectangular
-  \draw[colorBorde, thin] (0, -1.8) rectangle (8.5, 3.8);
-
-  % Eje vertical (Y)
-  \draw[black, thick] (0, -1.8) -- (0, 3.8) node[above=3pt, anchor=south west, black] {\textit{Beneficio (USD)}};
-
-  % Eje horizontal (X)
-  \draw[black, thick] (0, 0) -- (8.5, 0);
-
-  % Línea vertical discontinua en 50
-  \draw[colorGris, thick, dashed] (4.25, -1.8) -- (4.25, 3.8);
-
-  % Función Strip (Línea azul asimétrica: baja pronunciada, subida moderada)
-  \draw[colorAzul, line width=2pt] (0, 3.4) -- (4.25, -1.45) -- (8.5, 1.45);
-
-  % Etiqueta 50
-  \node[below=4pt, colorGris, font=\small] at (4.25, 0) {50};
-
-  % Texto descriptivo inferior
-  \node[below=8pt, colorTitulo, font=\bfseries] at (4.25, -1.8) {Strip: 1 call50 + 2 put50 (costo 5,10)};
+\begin{tikzpicture}[
+  >=stealth, x=0.68cm, y=0.8cm,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round, line join=round},
+  guia/.style={gris, thin, dashed}
+]
+% Strip
+\begin{scope}[shift={(0,0)}]
+\draw[guia] (4.25,-1.8) -- (4.25,3.6);
+\draw[eje] (0,0) -- (9,0);
+\draw[eje] (0,-1.8) -- (0,4) node[above] {Beneficio (USD)};
+\node[above right, font=\small] at (4.25,0) {50};
+\draw[curva, azul] (0,3.4) -- (4.25,-1.45) -- (8.5,1.45);
+\node[below, font=\small, align=center] at (4.25,-1.8) {Strip: 1 call50 + 2 put50\\(costo 5,10)};
 \end{scope}
-
-% =========================================================
-% GRÁFICO 2: DERECHA (Strap: 2 call50 + 1 put50)
-% Menor pendiente a la baja (1 put), mayor al alza (2 calls)
-% =========================================================
-\begin{scope}[shift={(9.3, 0)}]
-  % Marco rectangular
-  \draw[colorBorde, thin] (0, -1.8) rectangle (8.5, 3.8);
-
-  % Eje vertical (Y)
-  \draw[black, thick] (0, -1.8) -- (0, 3.8) node[above=3pt, anchor=south west, black] {\textit{Beneficio (USD)}};
-
-  % Eje horizontal (X)
-  \draw[black, thick] (0, 0) -- (8.5, 0);
-
-  % Línea vertical discontinua en 50
-  \draw[colorGris, thick, dashed] (4.25, -1.8) -- (4.25, 3.8);
-
-  % Función Strap (Línea naranja asimétrica: baja moderada, subida pronunciada)
-  \draw[colorNaranja, line width=2pt] (0, 1.55) -- (4.25, -1.35) -- (8.5, 3.5);
-
-  % Etiqueta 50
-  \node[below=4pt, colorGris, font=\small] at (4.25, 0) {50};
-
-  % Texto descriptivo inferior
-  \node[below=8pt, colorTitulo, font=\bfseries] at (4.25, -1.8) {Strap: 2 call50 + 1 put50 (costo 4,74)};
+% Strap
+\begin{scope}[shift={(10.8,0)}]
+\draw[guia] (4.25,-1.8) -- (4.25,3.6);
+\draw[eje] (0,0) -- (9,0);
+\draw[eje] (0,-1.8) -- (0,4) node[above] {Beneficio (USD)};
+\node[above right, font=\small] at (4.25,0) {50};
+\draw[curva, naranja] (0,1.55) -- (4.25,-1.35) -- (8.5,3.5);
+\node[below, font=\small, align=center] at (4.25,-1.8) {Strap: 2 call50 + 1 put50\\(costo 4,74)};
 \end{scope}
-
 \end{tikzpicture}
 \end{document}
 ```
@@ -879,24 +694,26 @@ El riesgo y el **tiempo** están estrechamente vinculados. El tiempo transforma 
 Los desarrollos recientes en **opciones reales** permiten ponerle un valor concreto a aquello que antes la gerencia mencionaba como intangible. Estas técnicas son capaces de cuantificar elementos complejos como la flexibilidad operativa y las interacciones estratégicas. La primera se refiere a la posibilidad de modificar el curso del proyecto a medida que se resuelve la incertidumbre, mientras que la segunda tiene que ver con las oportunidades futuras y la ventaja competitiva que un proyecto puede generar.
 
 El enfoque de opciones reales se representa con un **árbol de decisión**. Hay eventos de azar, y después de que se revela la información aparecen nuevos nodos de decisión en los que la gerencia elige qué hacer, por ejemplo invertir o no invertir. Cada alternativa conduce a un flujo de caja diferente, y en cada escenario se puede optar por la que resulte más conveniente.
-```mermaid
-flowchart LR
-    D[" "] -->|Buenas Noticias| D1[" "]
-    D -->|Malas Noticias| D2[" "]
-
-    D1 -->|Invertir| F1[Flujo de Caja]
-    D1 -->|No Invertir| F2[Flujo de Caja]
-
-    D2 -->|Invertir| F3[Flujo de Caja]
-    D2 -->|No Invertir| F4[Flujo de Caja]
-
-    classDef decision fill:#E94B27,stroke:#E94B27,color:#E94B27
-    classDef flujo fill:transparent,stroke:transparent
-
-    class D,D1,D2 decision
-    class F1,F2,F3,F4 flujo
-
-    linkStyle default stroke:#E94B27,stroke-width:3px
+```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\begin{document}
+\begin{tikzpicture}[
+  decision/.style={draw=azul, semithick, fill=azul, fill opacity=0.45, minimum size=0.6cm}
+]
+% Nodos
+\node[decision] (o) at (0,0) {};
+\node[decision] (a) at (4,1.5) {};
+\node[decision] (b) at (4,-1.5) {};
+\foreach \y/\n in {2.3/f1,0.7/f2,-0.7/f3,-2.3/f4} \node[right] (\n) at (8,\y) {Flujo de Caja};
+% Ramas
+\draw[semithick] (o) -- node[above left, font=\small] {Buenas Noticias} (a);
+\draw[semithick] (o) -- node[below left, font=\small] {Malas Noticias} (b);
+\draw[semithick] (a) -- node[above, sloped, font=\small] {Invertir} (f1.west);
+\draw[semithick] (a) -- node[below, sloped, font=\small] {No Invertir} (f2.west);
+\draw[semithick] (b) -- node[above, sloped, font=\small] {Invertir} (f3.west);
+\draw[semithick] (b) -- node[below, sloped, font=\small] {No Invertir} (f4.west);
+\end{tikzpicture}
+\end{document}
 ```
 
 La **opción de esperar** se valúa como un call, ponderando el pago de cada escenario por su probabilidad neutral al riesgo y descontando el resultado a la tasa libre de riesgo.
