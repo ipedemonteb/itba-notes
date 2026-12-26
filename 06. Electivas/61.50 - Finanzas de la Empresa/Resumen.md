@@ -696,16 +696,20 @@ Los desarrollos recientes en **opciones reales** permiten ponerle un valor concr
 El enfoque de opciones reales se representa con un **árbol de decisión**. Hay eventos de azar, y después de que se revela la información aparecen nuevos nodos de decisión en los que la gerencia elige qué hacer, por ejemplo invertir o no invertir. Cada alternativa conduce a un flujo de caja diferente, y en cada escenario se puede optar por la que resulte más conveniente.
 ```tikz
 \definecolor{azul}{HTML}{2D71A6}
+\definecolor{naranja}{HTML}{CE8038}
 \begin{document}
 \begin{tikzpicture}[
-  decision/.style={draw=azul, semithick, fill=azul, fill opacity=0.45, minimum size=0.6cm}
+  decision/.style={draw=azul, semithick, fill=azul, fill opacity=0.45, minimum size=0.6cm},
+  azar/.style={draw=naranja, semithick, circle, fill=naranja, fill opacity=0.45, minimum size=0.6cm}
 ]
 % Nodos
-\node[decision] (o) at (0,0) {};
+\node[decision] (i) at (-2.4,0) {};
+\node[azar] (o) at (0,0) {};
 \node[decision] (a) at (4,1.5) {};
 \node[decision] (b) at (4,-1.5) {};
 \foreach \y/\n in {2.3/f1,0.7/f2,-0.7/f3,-2.3/f4} \node[right] (\n) at (8,\y) {Flujo de Caja};
 % Ramas
+\draw[semithick] (i) -- node[above, font=\small] {Invertir} (o);
 \draw[semithick] (o) -- node[above left, font=\small] {Buenas Noticias} (a);
 \draw[semithick] (o) -- node[below left, font=\small] {Malas Noticias} (b);
 \draw[semithick] (a) -- node[above, sloped, font=\small] {Invertir} (f1.west);
