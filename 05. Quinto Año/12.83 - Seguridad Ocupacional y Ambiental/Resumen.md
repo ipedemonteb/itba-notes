@@ -233,7 +233,32 @@ La **litigiosidad** es el número o la proporción de pleitos, juicios o demanda
 En  el **iceberg de los costos**, la parte inferior son costos ocultos (no asegurables), y los de arriba se llaman visibles (son asegurables). Estos últimos son aquellos que se encuentran dentro del scope de la empresa y se pueden gestionar. Si una empresa tiene un daño a su propiedad porque una persona se accientó, no está cubierto por la ART. 
 
 Veamos de qué manera se relacionan los distintos actores en función de la prevención:
-![[Pasted image 20260905202108.png|center|505]]
+
+```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
+\begin{document}
+\begin{tikzpicture}[
+  >=stealth,
+  caja/.style={draw=#1, semithick, fill=#1, fill opacity=0.25, text opacity=1, rounded corners=2pt, minimum width=2.6cm, minimum height=0.9cm, align=center},
+  flecha/.style={->, gris, semithick},
+  txt/.style={black, font=\small, align=center}
+]
+\node[caja=azul, minimum width=3cm, minimum height=1.2cm] (e) at (5,-2.7) {Empresa};
+\node[caja=gris] (p) at (0,0) {Provincias};
+\node[caja=gris] (s) at (10,0) {SRT};
+\node[caja=gris] (o) at (0,-5.4) {Servicio de salud\\ocupacional};
+\node[caja=gris] (a) at (10,-5.4) {ART};
+\draw[flecha] (s) -- node[above, txt] {informa incumplimientos} (p);
+\draw[flecha] (p) -- node[below left, txt] {inspecciona\\y sanciona} (e);
+\draw[flecha] (o) -- node[above left, txt] {asesora} (e);
+\draw[flecha] (a) -- node[below left, txt, pos=0.75] {audita legislaci\'on\\vigente y asesora} (e);
+\draw[flecha] (9.7,-4.95) -- node[left, txt] {informa\\incumplimientos y\\legislaci\'on vigente} (9.7,-0.45);
+\draw[flecha] (10.3,-0.45) -- node[right, txt] {audita y\\sumaria} (10.3,-4.95);
+\draw[flecha, <->] (o) -- node[below, txt] {cooperaci\'on y trabajo en conjunto} (a);
+\end{tikzpicture}
+\end{document}
+```
 
 ---
 ## Accidentes
@@ -311,7 +336,33 @@ Los sistemas más conocidos son:
 - ISO 45001:2018  → Gestión de salud y seguridad en el trabajo.
 
 Estas normas tienen una estructura muy simular, y siguen un mismo esquema de 10 capítulos que son iguales para todas ellas.
-![[Pasted image 20260925165837.png|center|316]]
+
+```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\begin{document}
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round},
+  guia/.style={gris, thin, dashed},
+  punto/.style={circle, fill, inner sep=0pt, minimum size=4pt}
+]
+% Pir\'amide
+\draw[azul, semithick, fill=azul, fill opacity=0.25] (-4.2,0) -- (4.2,0) -- (0,5.2) -- cycle;
+\draw[azul, semithick] (-3.15,1.30) -- (3.15,1.30);
+\draw[azul, semithick] (-2.10,2.60) -- (2.10,2.60);
+\draw[azul, semithick] (-1.05,3.90) -- (1.05,3.90);
+\node[align=center] at (0,4.26) {Pol\'itica};
+\node[align=center] at (0,3.25) {Manual};
+\node[align=center] at (0,1.95) {Procedimientos};
+\node[align=center] at (0,0.65) {Registros del sistema};
+% Ejes
+\draw[eje] (-4.9,0) -- node[above, sloped, font=\small] {Relevancia del documento} (-4.9,5.2);
+\draw[eje] (4.9,5.2) -- node[above, sloped, font=\small] {Detalle del documento} (4.9,0);
+\end{tikzpicture}
+\end{document}
+```
+
 - Política: documento inicial, del cual se va a nutrir el sistema de gestión. Es lo más importante, pero lo menos detallado. Debe ser apropiada al propósito y contexto de la organización incluir un compromiso.
 - Manual: explicación de cómo plasmar esos objetivos detallados.
 - Procedimiento: describe la forma de hacer algo.
@@ -340,7 +391,44 @@ Del capítulo 4 al 10 se encuentran las cuestiones operativas:
  10. Mejora: No conformidad y acción correctiva.
 
 Los cruces en la clasificación de los riesgos dan distintos **niveles de riesgo**. Para poder definir la cantidad de filas y columnas y los límites entre ellas, se debe adoptar previamente un **criterio**.
-![[Pasted image 20260925172659.png|center|426]]
+
+```tikz
+\definecolor{verde}{HTML}{327D4C}
+\definecolor{naranja}{HTML}{CE8038}
+\definecolor{rojo}{HTML}{B64E56}
+\begin{document}
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round},
+  guia/.style={gris, thin, dashed},
+  punto/.style={circle, fill, inner sep=0pt, minimum size=4pt}
+]
+% Matriz
+\draw[semithick, fill=verde, fill opacity=0.45, text opacity=1] (0,-0) rectangle node[align=center] {Riesgo no\\significativo} (3,-1.4);
+\draw[semithick, fill=verde, fill opacity=0.25, text opacity=1] (3,-0) rectangle node[align=center] {Riesgo poco\\significativo} (6,-1.4);
+\draw[semithick, fill=naranja, fill opacity=0.25, text opacity=1] (6,-0) rectangle node[align=center] {Riesgo\\moderado} (9,-1.4);
+\draw[semithick, fill=verde, fill opacity=0.25, text opacity=1] (0,-1.4) rectangle node[align=center] {Riesgo poco\\significativo} (3,-2.8);
+\draw[semithick, fill=naranja, fill opacity=0.25, text opacity=1] (3,-1.4) rectangle node[align=center] {Riesgo\\moderado} (6,-2.8);
+\draw[semithick, fill=naranja, fill opacity=0.45, text opacity=1] (6,-1.4) rectangle node[align=center] {Riesgo\\significativo} (9,-2.8);
+\draw[semithick, fill=naranja, fill opacity=0.25, text opacity=1] (0,-2.8) rectangle node[align=center] {Riesgo\\moderado} (3,-4.2);
+\draw[semithick, fill=naranja, fill opacity=0.45, text opacity=1] (3,-2.8) rectangle node[align=center] {Riesgo\\significativo} (6,-4.2);
+\draw[semithick, fill=rojo, fill opacity=0.45, text opacity=1] (6,-2.8) rectangle node[align=center] {Riesgo\\intolerable} (9,-4.2);
+% Gravedad
+\node at (1.5,0.35) {\small Ligeramente da\~nino};
+\node at (4.5,0.35) {\small Da\~nino};
+\node at (7.5,0.35) {\small Extremadamente da\~nino};
+\draw[eje] (0,0.8) -- node[above] {Gravedad} (9,0.8);
+% Probabilidad
+\node[left, align=right] at (-0.1,-0.7) {Muy poco\\probable};
+\node[left, align=right] at (-0.1,-2.1) {Poco\\probable};
+\node[left, align=right] at (-0.1,-3.5) {Probable};
+\draw[eje] (-2.1,0) -- (-2.1,-4.2);
+\node[rotate=90, above] at (-2.1,-2.1) {Probabilidad};
+\end{tikzpicture}
+\end{document}
+```
+
 Es recomendable tener una matriz más simple, porque el resultado no va a variar mucho y el usuario de ella es el operario, que puede tener una capacidad de atención limitada.
 
 El resultado del proceso, es una matriz del siguiente aspecto:
@@ -356,7 +444,66 @@ La pirámide de Bird muestra que por cada 641 accidentes, se tienen:
 Todo lo que está por encima de la línea de los incidentes se conoce como **reactivo**, y significa que las acciones tomadas para abordar daños materiales, lesiones leves y lesiones mortales o graves generalmente se toman después de que estos incidentes han ocurrido. Cuando se ataca la base, se busca ser **preventivo**, ya que su reducción implica también menor cantidad de cuestiones reactivas.
 
 La primera herramienta para la detección de causas raíz se conoce como los **"5 por qué"**. Busca plantear preguntas adecuadas y buscar respuestas que nos permitan mejorar o encontrar causas básicas o raíz. Otra herramienta es el **diagrama de causa efecto**. Se lo puede complementar con entradas tomadas del **método de las 6 Ms**, como se ve a continuación.
-![[Pasted image 20260925180356.png|center|515]]
+
+```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{naranja}{HTML}{CE8038}
+\definecolor{gris}{HTML}{767A83}
+\begin{document}
+\begin{tikzpicture}[
+  >=stealth,
+  caja/.style={draw=#1, semithick, fill=#1, fill opacity=0.25, text opacity=1, rounded corners=2pt, minimum width=2.6cm, minimum height=0.9cm, align=center},
+  flecha/.style={->, gris, semithick}
+]
+% Encabezado
+\draw[gris, thin] (-1.6,4) -- (13,4);
+\draw[gris, thin] (9.7,4.6) -- (9.7,-3.6);
+\node at (4,4.35) {Causa};
+\node at (11.4,4.35) {Efecto};
+% Espina
+\draw[->, very thick] (-1.2,0) -- (10.1,0);
+\node[caja=naranja, minimum height=1.2cm] at (11.45,0) {Problema};
+\node[caja=azul, minimum width=2.2cm, minimum height=0.8cm] at (1.2,3) {Hombre};
+\draw[->, semithick] (1.2,2.6) -- (2.8,0.05);
+\draw[flecha, thin] (0.13,1.9) -- (1.59,1.9);
+\draw[flecha, thin] (0.48,2.32) -- (0.88,1.9);
+\draw[flecha, thin] (0.68,1) -- (2.14,1);
+\draw[flecha, thin] (1.03,0.58) -- (1.43,1);
+\node[caja=azul, minimum width=2.2cm, minimum height=0.8cm] at (4.2,3) {M\'aquina};
+\draw[->, semithick] (4.2,2.6) -- (5.8,0.05);
+\draw[flecha, thin] (3.13,1.9) -- (4.59,1.9);
+\draw[flecha, thin] (3.48,2.32) -- (3.88,1.9);
+\draw[flecha, thin] (3.68,1) -- (5.14,1);
+\draw[flecha, thin] (4.03,0.58) -- (4.43,1);
+\node[caja=azul, minimum width=2.2cm, minimum height=0.8cm] at (7.2,3) {Entorno};
+\draw[->, semithick] (7.2,2.6) -- (8.8,0.05);
+\draw[flecha, thin] (6.13,1.9) -- (7.59,1.9);
+\draw[flecha, thin] (6.48,2.32) -- (6.88,1.9);
+\draw[flecha, thin] (6.68,1) -- (8.14,1);
+\draw[flecha, thin] (7.03,0.58) -- (7.43,1);
+\node[caja=azul, minimum width=2.2cm, minimum height=0.8cm] at (1.2,-3) {Material};
+\draw[->, semithick] (1.2,-2.6) -- (2.8,-0.05);
+\draw[flecha, thin] (0.13,-1.9) -- (1.59,-1.9);
+\draw[flecha, thin] (0.48,-2.32) -- (0.88,-1.9);
+\draw[flecha, thin] (0.68,-1) -- (2.14,-1);
+\draw[flecha, thin] (1.03,-0.58) -- (1.43,-1);
+\node[caja=azul, minimum width=2.2cm, minimum height=0.8cm] at (4.2,-3) {M\'etodo};
+\draw[->, semithick] (4.2,-2.6) -- (5.8,-0.05);
+\draw[flecha, thin] (3.13,-1.9) -- (4.59,-1.9);
+\draw[flecha, thin] (3.48,-2.32) -- (3.88,-1.9);
+\draw[flecha, thin] (3.68,-1) -- (5.14,-1);
+\draw[flecha, thin] (4.03,-0.58) -- (4.43,-1);
+\node[caja=azul, minimum width=2.2cm, minimum height=0.8cm] at (7.2,-3) {Medida};
+\draw[->, semithick] (7.2,-2.6) -- (8.8,-0.05);
+\draw[flecha, thin] (6.13,-1.9) -- (7.59,-1.9);
+\draw[flecha, thin] (6.48,-2.32) -- (6.88,-1.9);
+\draw[flecha, thin] (6.68,-1) -- (8.14,-1);
+\draw[flecha, thin] (7.03,-0.58) -- (7.43,-1);
+\node[left, font=\small] at (0.75,-0.65) {Subcausa};
+\node[left, font=\small] at (0.65,-1.0) {Causa principal};
+\end{tikzpicture}
+\end{document}
+```
 
 Los **procesos de auditoría** son aquellos que permiten realizar la certificación, pero también son fundamentales dentro de los sistemas de gestión. Pueden ser:
 - **Primera parte**: Una empresa audita sus propios procesos para ver si son conformes con la norma.
@@ -439,108 +586,90 @@ Para estudiar este fenómeno con más precisión, necesitamos definir dos gradie
 
 ```tikz
 \usetikzlibrary{decorations.pathreplacing}
-
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[x=0.14cm, y=3.5cm, every node/.style={font=\sffamily}]
-  % Marco
-  \draw[thick] (0,0) rectangle (50,2);
-
-  % Marcas del eje X (abajo y arriba)
-  \foreach \x in {5,10,...,45} {
-    \draw (\x,0) -- (\x,0.06);
-    \draw (\x,2) -- (\x,1.94);
-  }
-  \foreach \x in {10,20,30,40,50}
-    \node[below] at (\x,0) {\x};
-
-  % Marcas del eje Y (izquierda y derecha)
-  \foreach \y in {0.5,1,1.5} {
-    \draw (0,\y) -- (1,\y);
-    \draw (50,\y) -- (49,\y);
-  }
-  \node[left] at (0,1) {1};
-  \node[left] at (0,2) {2};
-
-  % Rótulos de los ejes
-  \node[below=18pt] at (25,0) {Temperatura $^\circ$C};
-  \node[rotate=90, above=14pt] at (0,1) {Elevación, km};
-
-  % Gradiente adiabático seco (punteado)
-  \draw[densely dotted, very thick, blue!40!black] (25,0) -- (5,2);
-
-  % Gradiente ambiental (línea roja)
-  \draw[very thick, red!60!black]
-    (25,0) -- (25,0.47) -- (30,0.82) -- (18.5,1.41) -- (14,2);
-
-  % Llave de inversión térmica
-  \draw[decorate, decoration={brace, amplitude=7pt}]
-    (31.5,0.82) -- (26.5,0.47);
-
-  % Etiquetas
-  \node[align=center] at (28,1.62) {Gradiente vertical\\ambiental};
-  \node[align=left]   at (11,0.27) {Gradiente vertical\\adiabático seco};
-  \node[align=center] at (39.5,0.52) {Inversión de la\\temperatura};
+\begin{tikzpicture}[
+  x=0.14cm, y=3cm,
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round},
+  guia/.style={gris, thin, dashed},
+  punto/.style={circle, fill, inner sep=0pt, minimum size=4pt},
+  adiabatico/.style={gris, thick, dashed}
+]
+% Ejes
+\draw[eje] (0,0) -- (54,0) node[right] {$T$ ($^\circ$C)};
+\draw[eje] (0,0) -- (0,2.25) node[above] {$z$ (km)};
+\foreach \x in {10,20,30,40,50} \draw[semithick] (\x,0) -- (\x,-0.04) node[below, font=\small] {\x};
+\foreach \y in {1,2} \draw[semithick] (0,\y) -- (-0.8,\y) node[left, font=\small] {\y};
+% Gradiente adiab\'atico seco
+\draw[adiabatico] (25,0) -- (5,2);
+\node[right, align=left, font=\small] at (0.5,0.2) {Gradiente vertical\\adiab\'atico seco};
+% Gradiente ambiental
+\draw[curva, azul] (25,0) -- (25,0.47) -- (30,0.82) -- (18.5,1.41) -- (14,2);
+\node[right, align=left, font=\small] at (19.5,1.6) {Gradiente vertical\\ambiental};
+% Inversi\'on
+\draw[decorate, decoration={brace, amplitude=6pt}] (31.5,0.82) -- (26.5,0.47);
+\node[right, align=left, font=\small] at (31.5,0.55) {Inversi\'on de la\\temperatura};
 \end{tikzpicture}
 \end{document}
 ```
 
 La **estabilidad atmosférica** nos indica si el aire tiende a moverse verticalmente o no, y se determina comparando el gradiente vertical ambiental ($\gamma_a$) con el gradiente adiabático seco ($\gamma_s$).
 ```tikz
-\begin{document}
-\def\marco{
-  \draw[thick] (0,0) rectangle (50,2);
-  \foreach \x in {5,10,...,45} {
-    \draw (\x,0) -- (\x,0.06);
-    \draw (\x,2) -- (\x,1.94);
-  }
-  \foreach \x in {10,20,30,40,50}
-    \node[below] at (\x,0) {\x};
-  \foreach \y in {0.5,1,1.5} {
-    \draw (0,\y) -- (1.5,\y);
-    \draw (50,\y) -- (48.5,\y);
-  }
-  \node[left] at (0,1) {1};
-  \node[left] at (0,2) {2};
-  \node[below=14pt] at (25,0) {Temperatura $^\circ$C};
-  \node[rotate=90, above=12pt] at (0,1) {Elevación, km};
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
+\newcommand{\marco}{
+  \draw[eje] (0,0) -- (54,0) node[right, font=\small] {$T$};
+  \draw[eje] (0,0) -- (0,2.25) node[above, font=\small] {$z$ (km)};
+  \foreach \x in {10,20,30,40,50} \draw[semithick] (\x,0) -- (\x,-0.05) node[below, font=\small] {\x};
+  \foreach \y in {1,2} \draw[semithick] (0,\y) -- (-1,\y) node[left, font=\small] {\y};
 }
-\begin{tikzpicture}[x=0.1cm, y=2.5cm, every node/.style={font=\sffamily\small}]
-
-  % ---------- 1) INESTABLE (arriba izquierda) ----------
-  \begin{scope}
-    \marco
-    \draw[densely dotted, very thick, blue!40!black] (30,0) -- (10,2);
-    \draw[very thick, red!60!black] (30,0) -- (5,2);
-    \draw[very thick, red!60!black] (30,0) -- (0,1.6);
-    \node[anchor=west, font=\sffamily\footnotesize] (li) at (17,1.7) {Ligeramente inestable};
-    \draw[-latex] (li.west) -- (11,1.55);
-    \node[anchor=west, align=left, font=\sffamily\footnotesize] (ga) at (24,0.94) {Gradiente vertical\\adiabático seco};
-    \draw[-latex] (ga.west) -- (20.8,0.94);
-    \node[anchor=west, font=\sffamily\footnotesize] (mi) at (1,0.15) {Muy inestable};
-    \draw[-latex] (mi.east) -- (25,0.27);
-    \node[below=30pt, font=\sffamily\bfseries] at (25,0) {Inestable};
-  \end{scope}
-
-  % ---------- 3) ESTABLE (arriba derecha) ----------
-  \begin{scope}[xshift=7.5cm]
-    \marco
-    \draw[densely dotted, very thick, blue!40!black] (20,0) -- (0,2);
-    \draw[very thick, red!60!black] (20,0) -- (9,2);
-    \draw[very thick, red!60!black] (20,0) -- (34,2);
-    \node[anchor=west, align=left, font=\sffamily\footnotesize] at (12,1.66) {Ligeramente\\estable};
-    \node[anchor=west, font=\sffamily\footnotesize] at (28,0.92) {Muy estable};
-    \node[anchor=west, align=left, font=\sffamily\footnotesize] at (1,0.35) {Gradiente\\vertical\\adiabático\\seco};
-    \node[below=30pt, font=\sffamily\bfseries] at (25,0) {Estable};
-  \end{scope}
-
-  % ---------- 2) NEUTRA (abajo, centrada) ----------
-  \begin{scope}[xshift=3.75cm, yshift=-7.5cm]
-    \marco
-    \draw[densely dotted, very thick, blue!40!black] (30,0) -- (10,2);
-    \draw[very thick, red!60!black] (29,0) -- (9,2);
-    \node[below=30pt, font=\sffamily\bfseries] at (25,0) {Neutra};
-  \end{scope}
-
+\begin{document}
+\begin{tikzpicture}[
+  x=0.095cm, y=2.1cm,
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round},
+  guia/.style={gris, thin, dashed},
+  punto/.style={circle, fill, inner sep=0pt, minimum size=4pt},
+  adiabatico/.style={gris, thick, dashed},
+  marca/.style={->, thin}
+]
+% Inestable
+\begin{scope}
+  \marco
+  \draw[adiabatico] (30,0) -- (10,2);
+  \draw[curva, azul] (30,0) -- (5,2);
+  \draw[curva, azul] (30,0) -- (0,1.6);
+  \node[right, font=\small] (li) at (17,1.75) {Ligeramente inestable};
+  \draw[marca] (li.west) -- (8.7,1.75);
+  \node[right, align=left, font=\small] (ga) at (26,1) {Gradiente vertical\\adiab\'atico seco};
+  \draw[marca] (ga.west) -- (20.7,1);
+  \node[right, font=\small] (mi) at (0.5,0.2) {Muy inestable};
+  \draw[marca] (mi) -- (16.5,0.67);
+  \node at (25,-0.5) {Inestable};
+\end{scope}
+% Estable
+\begin{scope}[xshift=7.3cm]
+  \marco
+  \draw[adiabatico] (20,0) -- (0,2);
+  \draw[curva, azul] (20,0) -- (9,2);
+  \draw[curva, azul] (20,0) -- (34,2);
+  \node[right, align=left, font=\small] at (11,1.8) {Ligeramente\\estable};
+  \node[right, font=\small] at (28,1) {Muy estable};
+  \node[right, align=left, font=\small] (gb) at (29,0.45) {Gradiente vertical\\adiab\'atico seco};
+  \draw[marca] (gb.west) -- (16.3,0.45);
+  \node at (25,-0.5) {Estable};
+\end{scope}
+% Neutra
+\begin{scope}[xshift=3.65cm, yshift=-6.8cm]
+  \marco
+  \draw[adiabatico] (30,0) -- (10,2);
+  \draw[curva, azul] (28.5,0) -- (8.5,2);
+  \node at (25,-0.5) {Neutra};
+\end{scope}
 \end{tikzpicture}
 \end{document}
 ```
@@ -597,7 +726,50 @@ A partir de que el sol se esconde, la Tierra ya no recibe radiación solar pero 
 
 La radiación solar deja marcas en la naturaleza que podemos usar como **indicadores naturales** para orientarnos. Los anillos registran la edad del árbol, y vemos que de un lado se agrandan. Ese daba hacia el sol. En la naturaleza, las plantas crecen a favor de la luz solar, así que en el hemisferio sur lo más probable es que veamos los troncos más anchos hacia el norte. Con los **líquenes** y los hongos ocurre lo contrario: crecen con humedad, lejos de la exposición solar.
 
-Los distintos tipos de clima están asociados a la vegetación, lo que se conoce como el paradigma **clima → vegetación**, y cada combinación da lugar a un **bioma** distinto. ![[Pasted image 20261016203902.png|center|413]]
+Los distintos tipos de clima están asociados a la vegetación, lo que se conoce como el paradigma **clima → vegetación**, y cada combinación da lugar a un **bioma** distinto.
+
+```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{naranja}{HTML}{CE8038}
+\definecolor{verde}{HTML}{327D4C}
+\definecolor{violeta}{HTML}{9780C8}
+\definecolor{gris}{HTML}{767A83}
+\begin{document}
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={<->, semithick},
+  zona/.style={semithick, fill opacity=0.25}
+]
+% Filas, de la base a la punta
+\draw[naranja, fill=naranja, zona] (0,0) -- (12,0) -- (10,2.5) -- (2,2.5) -- cycle;
+\draw[verde, fill=verde, zona] (2,2.5) -- (10,2.5) -- (8.72,4.1) -- (3.28,4.1) -- cycle;
+\draw[azul, fill=azul, zona] (3.28,4.1) -- (8.72,4.1) -- (7.76,5.3) -- (4.24,5.3) -- cycle;
+\draw[violeta, fill=violeta, zona] (4.24,5.3) -- (7.76,5.3) -- (6.88,6.4) -- (5.12,6.4) -- cycle;
+\draw[gris, fill=gris, zona] (5.12,6.4) -- (6.88,6.4) -- (6,7.5) -- cycle;
+% Divisiones
+\foreach \x in {3.2,5.1,6.7,8.8} \draw[naranja, semithick] (\x,0) -- (\x,2.5);
+\foreach \x in {4.7,6.6} \draw[verde, semithick] (\x,2.5) -- (\x,4.1);
+% Nombres
+\begin{scope}[every node/.style={align=center, font=\small}]
+  \node at (2.05,1) {Desierto\\c\'alido};
+  \node at (4.15,1) {Pastizal\\tropical};
+  \node at (5.9,1) {Sabana};
+  \node at (7.75,1) {Bosque\\tropical\\caducifolio};
+  \node at (9.95,1) {Selva\\tropical};
+  \node at (3.75,3.2) {Desierto\\fr\'io};
+  \node at (5.65,3.2) {Pradera};
+  \node at (7.75,3.2) {Bosque\\templado\\caducifolio};
+  \node at (6,4.7) {Bosque boreal};
+  \node at (6,5.8) {Tundra};
+  \node at (6,6.7) {Polar};
+\end{scope}
+% Ejes
+\draw[eje] (-0.6,0) node[left] {C\'alido} -- (-0.6,7.5) node[left] {Fr\'io};
+\draw[eje] (0,-0.5) node[below] {Seco} -- (12,-0.5) node[below] {H\'umedo};
+\end{tikzpicture}
+\end{document}
+```
+
 En la **biósfera**, podemos clasificar a los seres vivos según cómo son sus células, que identifica tres **dominios**:
 - **Arqueas**: organismos unicelulares sin núcleo definido, muchos de los cuales viven en ambientes extremos.
 - **Bacterias**: también unicelulares y sin núcleo definido, son los microorganismos más comunes y están presentes en prácticamente todos los ambientes.
@@ -769,7 +941,65 @@ La **huella hídrica** tiene en cuenta el agua dulce necesaria para producir los
 El **desarrollo sustentable** es la satisfacción de las necesidades de la generación presente sin comprometer la capacidad de las generaciones futuras para satisfacer sus propias necesidades. Tiene que ser **ecológicamente sustentable**, que es lo más obvio, pero también **socioeconómicamente sustentable** y **político-institucionalmente sustentable**. Si estas tres dimensiones no están en sintonía, el desarrollo sustentable no es posible.
 
 Un concepto importante es el **coeficiente de Gini**, que indica la **distribución de ingresos** de un país. Para entenderlo hay que interpretar el gráfico. En el eje X tenemos el porcentaje acumulado de la población, y en el eje Y el porcentaje acumulado de los ingresos.
-![[Pasted image 20261107094320.png|center|542]]
+
+```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
+\newcommand{\marco}[1]{
+  \draw[guia] (0,1) -- (1,1) -- (1,0);
+  \draw[eje] (0,0) -- (1.15,0);
+  \draw[eje] (0,0) -- (0,1.15);
+  \node[below, font=\small] at (0.5,-0.02) {\% de poblaci\'on};
+  \node[font=\small] at (0.5,-0.36) {#1};
+}
+\begin{document}
+\begin{tikzpicture}[
+  x=2.6cm, y=2.6cm,
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round},
+  guia/.style={gris, thin, dashed},
+  punto/.style={circle, fill, inner sep=0pt, minimum size=4pt},
+  zona/.style={fill opacity=0.25}
+]
+% Igualdad perfecta
+\begin{scope}
+  \marco{Igualdad perfecta}
+  \draw[curva, azul] (0,0) -- (1,1);
+  \node[font=\small] at (0.3,0.68) {$G_1=0$};
+  \node[left, font=\small] at (0,0) {0\%};
+  \node[left, font=\small] at (0,1) {100\%};
+  \node[rotate=90, font=\small] at (-0.42,0.5) {\% de ingresos};
+\end{scope}
+% Desigual
+\begin{scope}[xshift=3.5cm]
+  \marco{Desigual}
+  \fill[azul, zona] (0,0) .. controls (0.55,0.05) and (0.92,0.35) .. (1,1) -- cycle;
+  \draw[guia] (0,0) -- (1,1);
+  \draw[curva, azul] (0,0) .. controls (0.55,0.05) and (0.92,0.35) .. (1,1);
+  \node[font=\small] at (0.58,0.42) {$a$};
+  \node[font=\small] at (0.84,0.16) {$b$};
+  \node[font=\small] at (0.3,0.68) {$G_2>0$};
+\end{scope}
+% M\'as desigual
+\begin{scope}[xshift=7cm]
+  \marco{M\'as desigual}
+  \fill[azul, zona] (0,0) .. controls (0.8,0.04) and (0.94,0.1) .. (1,1) -- cycle;
+  \draw[guia] (0,0) -- (1,1);
+  \draw[curva, azul] (0,0) .. controls (0.8,0.04) and (0.94,0.1) .. (1,1);
+  \node[font=\small] at (0.3,0.68) {$G_3>G_2$};
+\end{scope}
+% Desigualdad total
+\begin{scope}[xshift=10.5cm]
+  \marco{Desigualdad total}
+  \fill[azul, zona] (0,0) -- (1,0) -- (1,1) -- cycle;
+  \draw[guia] (0,0) -- (1,1);
+  \draw[curva, azul] (0,0) -- (1,0) -- (1,1);
+  \node[font=\small] at (0.3,0.68) {$G_4=1$};
+\end{scope}
+\end{tikzpicture}
+\end{document}
+```
 
 La herramienta principal para el desarrollo sustentable es la **investigación y desarrollo (I+D)**. La **matriz energética** es la proporción en la que se utiliza cada fuente de energía. Se suele hablar del **gas natural** como la energía de transición, porque su combustión tiene una huella de carbono menor que la del petróleo. Sin embargo, no deja de ser una energía no renovable.
 
@@ -782,7 +1012,46 @@ El World Energy Council (WEC) plantea el **trilema energético**, que consiste e
 ## Legislación
 
 En Argentina las normas se ordenan según la **pirámide jurídica**. Lo que está arriba rige a lo que está abajo, y una norma inferior no puede contradecir a una superior.
-![[Pasted image 20261107100917.png|center|427]]
+
+```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
+\begin{document}
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round},
+  guia/.style={gris, thin, dashed},
+  punto/.style={circle, fill, inner sep=0pt, minimum size=4pt}
+]
+% Pir\'amide
+\draw[azul, semithick, fill=azul, fill opacity=0.25] (-5,0) -- (5,0) -- (0,8) -- cycle;
+\draw[azul, semithick] (-4.34,1.05) -- (4.34,1.05);
+\draw[azul, semithick] (-3.69,2.1) -- (3.69,2.1);
+\draw[azul, semithick] (-3.03,3.15) -- (3.03,3.15);
+\draw[azul, semithick] (-2.38,4.2) -- (2.38,4.2);
+\node[align=center, font=\small] at (0,5.2) {Constituci\'on\\Nacional +\\tratados internacionales\\de DDHH};
+\node[align=center, font=\small] at (0,3.67) {Leyes nacionales +\\c\'odigos};
+\node[align=center, font=\small] at (0,2.62) {Decretos +\\reglamentaciones};
+\node[align=center, font=\small] at (0,1.57) {Normas provinciales y\\ordenanzas municipales};
+\node[align=center, font=\small] at (0,0.52) {Reglamentos, disposiciones\\y resoluciones};
+% Aclaraciones
+\begin{scope}[every node/.style={align=center, font=\footnotesize}]
+  \node[right] (n1) at (3.1,5.2) {Norma suprema\\del pa\'is};
+  \node[left] (n2) at (-3.4,3.67) {C\'odigo Civil y Comercial,\\Ley General de Ambiente,\\de Presupuestos M\'inimos};
+  \node[right] (n3) at (4,2.62) {Poder Ejecutivo:\\aplicaci\'on, no modifican};
+  \node[left] (n4) at (-4.7,1.57) {Regulaci\'on\\local};
+  \node[right] (n5) at (5.2,0.52) {Organismos\\espec\'ificos};
+\end{scope}
+\draw[guia] (n1) -- (1.75,5.2);
+\draw[guia] (n2) -- (-2.71,3.67);
+\draw[guia] (n3) -- (3.36,2.62);
+\draw[guia] (n4) -- (-4.02,1.57);
+\draw[guia] (n5) -- (4.68,0.52);
+\end{tikzpicture}
+\end{document}
+```
+
 El **artículo 41 de la Constitución Nacional** es la base legal de todo lo ambiental en Argentina, incorporado en la reforma de 1994. Dice lo siguiente:
 
 "Todos los habitantes gozan del derecho a un ambiente sano, equilibrado, apto para el desarrollo humano y para que las actividades productivas satisfagan las necesidades presentes sin comprometer las de las generaciones futuras; y tienen el deber de preservarlo. El daño ambiental generará prioritariamente la obligación de recomponer, según lo establezca la ley.
@@ -847,131 +1116,212 @@ El tercer tema es el **manejo de ecosistemas**. Según el resultado que se alcan
 
 La **restauración** consiste en volver desde el ecosistema degradado al ecosistema original, recuperando el $100\%$ de los componentes y del funcionamiento. Es la situación ideal:
 ```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[scale=1, >=stealth, thick]
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round},
+  guia/.style={gris, thin, dashed},
+  punto/.style={circle, fill, inner sep=0pt, minimum size=4pt}
+]
+% Gu\'ias
+\draw[guia] (0,4) -- (4,4) -- (4,0);
+\draw[guia] (0,0.5) -- (0.5,0.5) -- (0.5,0);
+% Ejes
+\draw[eje] (0,0) -- (5,0) node[right] {componentes};
+\draw[eje] (0,0) -- (0,5) node[above] {funcionamiento};
+\node[below, font=\small] at (4,0) {OK};
+\node[left, font=\small] at (0,4) {OK};
+% Recuperaci\'on
+\draw[->, curva, azul] (0.58,0.58) -- node[midway, sloped, above, black] {Restauraci\'on} (3.92,3.92);
 
-  % Ejes
-  \draw[->] (0,0) -- (5,0) node[below right] {componentes};
-  \draw[->] (0,0) -- (0,5) node[above] {funcionamiento};
-
-  % Marcas OK
-  \node[below] at (4,0) {OK};
-  \node[left] at (0,4) {OK};
-  \draw[dashed, thin] (0,4) -- (4,4) -- (4,0);
-  \draw[dashed, thin] (0,0.5) -- (0.5,0.5) -- (0.5,0);
-
-  % Ecosistemas
-  \fill[gray] (0.5,0.5) circle (3pt);
-  \node[right, gray] at (0.6,0.4) {ecosistema degradado};
-  \fill[green!70!black] (4,4) circle (3pt);
-  \node[right, green!50!black] at (4.1,4) {ecosistema original};
-
-  % Flecha
-  \draw[->, line width=3pt, green!50!black] (0.7,0.7) -- (3.85,3.85);
-  \node[green!50!black] at (1.6,2.6) {RESTAURACI\'{O}N};
-
+% Ecosistemas
+\node[punto] at (0.5,0.5) {};
+\node[right, font=\small] at (0.6,0.35) {ecosistema degradado};
+\node[punto] at (4,4) {};
+\node[right, font=\small] at (4.1,4) {ecosistema original};
 \end{tikzpicture}
 \end{document}
 ```
 
 En la **rehabilitación** se recupera el funcionamiento, pero no la totalidad de los componentes. No llegamos al ecosistema original, pero el resultado está mucho mejor que el ecosistema que quedó degradado después de la emergencia:
 ```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[scale=1, >=stealth, thick]
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round},
+  guia/.style={gris, thin, dashed},
+  punto/.style={circle, fill, inner sep=0pt, minimum size=4pt}
+]
+% Gu\'ias
+\draw[guia] (0,4) -- (4,4) -- (4,0);
+\draw[guia] (0,0.5) -- (0.5,0.5) -- (0.5,0);
+\draw[guia] (2,4) -- (2,0.6);
+\draw[guia] (2,0.15) -- (2,0);
+% Ejes
+\draw[eje] (0,0) -- (5,0) node[right] {componentes};
+\draw[eje] (0,0) -- (0,5) node[above] {funcionamiento};
+\node[below, font=\small] at (4,0) {OK};
+\node[left, font=\small] at (0,4) {OK};
+% Recuperaci\'on
+\draw[->, curva, azul] (0.55,0.61) -- node[midway, sloped, above, black] {Rehabilitaci\'on} (1.95,3.89);
 
-  % Ejes
-  \draw[->] (0,0) -- (5,0) node[below right] {componentes};
-  \draw[->] (0,0) -- (0,5) node[above] {funcionamiento};
-
-  % Marcas OK
-  \node[below] at (4,0) {OK};
-  \node[left] at (0,4) {OK};
-  \draw[dashed, thin] (0,4) -- (4,4) -- (4,0);
-  \draw[dashed, thin] (0,0.5) -- (0.5,0.5) -- (0.5,0);
-  \draw[dashed, thin] (2,4) -- (2,0);
-
-  % Ecosistemas
-  \fill[gray] (0.5,0.5) circle (3pt);
-  \node[right, gray] at (0.6,0.4) {ecosistema degradado};
-  \fill[green!70!black] (4,4) circle (3pt);
-  \node[right, green!50!black] at (4.1,4) {ecosistema original};
-  \fill[green!50] (2,4) circle (3pt);
-
-  % Flecha
-  \draw[->, line width=3pt, green!50!black] (0.6,0.7) -- (1.95,3.85);
-  \node[green!50!black] at (0.2,2.4) [right] {REHABILITACI\'{O}N};
-
+% Ecosistemas
+\node[punto] at (0.5,0.5) {};
+\node[right, font=\small] at (0.6,0.35) {ecosistema degradado};
+\node[punto] at (4,4) {};
+\node[right, font=\small] at (4.1,4) {ecosistema original};
+\node[punto] at (2,4) {};
 \end{tikzpicture}
 \end{document}
 ```
 
 La **remediación** es el caso opuesto: recuperamos todos los componentes, pero no el pleno funcionamiento. De nuevo, no estamos en el ecosistema original, ya que tenemos la cantidad de componentes originales, pero no el funcionamiento entre ellos:
 ```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[scale=1, >=stealth, thick]
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round},
+  guia/.style={gris, thin, dashed},
+  punto/.style={circle, fill, inner sep=0pt, minimum size=4pt}
+]
+% Gu\'ias
+\draw[guia] (0,4) -- (4,4) -- (4,0);
+\draw[guia] (0,0.5) -- (0.5,0.5) -- (0.5,0);
+\draw[guia] (0,2.9) -- (4,2.9);
+% Ejes
+\draw[eje] (0,0) -- (5,0) node[right] {componentes};
+\draw[eje] (0,0) -- (0,5) node[above] {funcionamiento};
+\node[below, font=\small] at (4,0) {OK};
+\node[left, font=\small] at (0,4) {OK};
+% Recuperaci\'on
+\draw[->, curva, azul] (0.60,0.57) -- node[midway, sloped, above, black] {Remediaci\'on} (3.90,2.83);
 
-  % Ejes
-  \draw[->] (0,0) -- (5,0) node[below right] {componentes};
-  \draw[->] (0,0) -- (0,5) node[above] {funcionamiento};
-
-  % Marcas OK
-  \node[below] at (4,0) {OK};
-  \node[left] at (0,4) {OK};
-  \draw[dashed, thin] (0,4) -- (4,4) -- (4,0);
-  \draw[dashed, thin] (0,0.5) -- (0.5,0.5) -- (0.5,0);
-  \draw[dashed, thin] (0,2.9) -- (4,2.9);
-
-  % Ecosistemas
-  \fill[gray] (0.5,0.5) circle (3pt);
-  \node[right, gray] at (0.6,0.4) {ecosistema degradado};
-  \fill[green!70!black] (4,4) circle (3pt);
-  \node[right, green!50!black] at (4.1,4) {ecosistema original};
-  \fill[green!50] (4,2.9) circle (3pt);
-
-  % Flecha
-  \draw[->, line width=3pt, green!50!black] (0.7,0.65) -- (3.85,2.8);
-  \node[green!50!black] at (2.3,1.2) {REMEDIACI\'{O}N};
-
+% Ecosistemas
+\node[punto] at (0.5,0.5) {};
+\node[right, font=\small] at (0.6,0.35) {ecosistema degradado};
+\node[punto] at (4,4) {};
+\node[right, font=\small] at (4.1,4) {ecosistema original};
+\node[punto] at (4,2.9) {};
 \end{tikzpicture}
 \end{document}
 ```
 
 El **reemplazo** agrega un tercer eje, el de la **diversidad beta**. Desde el ecosistema degradado pasamos a otro ecosistema que tiene el funcionamiento y los componentes, pero con otra diversidad. No es el original: es una buena opción, pero no es lo mismo.
-![[Pasted image 20261118213817.png|center|344]]
+
+```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
+\begin{document}
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round},
+  guia/.style={gris, thin, dashed},
+  punto/.style={circle, fill, inner sep=0pt, minimum size=4pt}
+]
+% Gu\'ias
+\draw[guia] (0,4) -- (4,4) -- (4,0);
+\draw[guia] (0,0.5) -- (0.5,0.5) -- (0.5,0);
+\draw[guia] (0,4) -- (0.85,3.45) -- (4.85,3.45) -- (4,4);
+\draw[guia] (0.85,3.45) -- (0.85,0.55);
+\draw[guia] (0.85,0.05) -- (0.85,-0.55);
+% Ejes
+\draw[eje] (0,0) -- (5,0) node[right] {componentes};
+\draw[eje] (0,0) -- (0,5) node[above] {funcionamiento};
+\draw[eje] (0,0) -- (1.7,-1.1) node[right] {diversidad $\beta$};
+\node[below, font=\small] at (4,0) {OK};
+\node[left, font=\small] at (0,4) {OK};
+% Recuperaci\'on
+\draw[->, curva, azul] (0.60,0.57) -- node[midway, sloped, above, black] {Reemplazo} (4.75,3.38);
+% Ecosistemas
+\node[punto] at (0.5,0.5) {};
+\node[right, font=\small] at (0.6,0.3) {ecosistema degradado};
+\node[punto] at (4,4) {};
+\node[right, font=\small] at (4.1,4.15) {ecosistema original};
+\node[punto] at (4.85,3.45) {};
+\end{tikzpicture}
+\end{document}
+```
 
 En la **mitigación** mejoramos mucho los componentes y el funcionamiento, pero no llegamos al ecosistema original, ni siquiera al nivel del reemplazo. La recuperación es parcial tanto en componentes como en funcionamiento:
 ```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
 \begin{document}
-\begin{tikzpicture}[scale=1, >=stealth, thick]
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round},
+  guia/.style={gris, thin, dashed},
+  punto/.style={circle, fill, inner sep=0pt, minimum size=4pt}
+]
+% Gu\'ias
+\draw[guia] (0,4) -- (4,4) -- (4,0);
+\draw[guia] (0,0.5) -- (0.5,0.5) -- (0.5,0);
+\draw[guia] (0,2.8) -- (2.7,2.8) -- (2.7,0.6);
+\draw[guia] (2.7,0.15) -- (2.7,0);
+% Ejes
+\draw[eje] (0,0) -- (5,0) node[right] {componentes};
+\draw[eje] (0,0) -- (0,5) node[above] {funcionamiento};
+\node[below, font=\small] at (4,0) {OK};
+\node[left, font=\small] at (0,4) {OK};
+% Recuperaci\'on
+\draw[->, curva, azul] (0.58,0.59) -- node[midway, sloped, above, black] {Mitigaci\'on} (2.62,2.71);
 
-  % Ejes
-  \draw[->] (0,0) -- (5,0) node[below right] {componentes};
-  \draw[->] (0,0) -- (0,5) node[above] {funcionamiento};
-
-  % Marcas OK
-  \node[below] at (4,0) {OK};
-  \node[left] at (0,4) {OK};
-  \draw[dashed, thin] (0,4) -- (4,4) -- (4,0);
-  \draw[dashed, thin] (0,0.5) -- (0.5,0.5) -- (0.5,0);
-  \draw[dashed, thin] (0,2.8) -- (2.7,2.8) -- (2.7,0);
-
-  % Ecosistemas
-  \fill[gray] (0.5,0.5) circle (3pt);
-  \node[right, gray] at (0.6,0.4) {ecosistema degradado};
-  \fill[green!70!black] (4,4) circle (3pt);
-  \node[right, green!50!black] at (4.1,4) {ecosistema original};
-  \fill[green!50] (2.7,2.8) circle (3pt);
-
-  % Flecha
-  \draw[->, line width=3pt, green!50!black] (0.7,0.7) -- (2.6,2.7);
-  \node[green!50!black] at (0.7,1.9) [right] {MITIGACI\'{O}N};
-
+% Ecosistemas
+\node[punto] at (0.5,0.5) {};
+\node[right, font=\small] at (0.6,0.35) {ecosistema degradado};
+\node[punto] at (4,4) {};
+\node[right, font=\small] at (4.1,4) {ecosistema original};
+\node[punto] at (2.7,2.8) {};
 \end{tikzpicture}
 \end{document}
 ```
 
 Por último, la **compensación** vuelve a usar el eje de la diversidad beta. Recuperamos los componentes originales, pero el funcionamiento no es el mismo y la diversidad tampoco. Es un ecosistema distinto, pero ni siquiera es un reemplazo, porque tampoco se alcanzó el funcionamiento original.
-![[Pasted image 20261118213841.png|center|355]]
+
+```tikz
+\definecolor{azul}{HTML}{2D71A6}
+\definecolor{gris}{HTML}{767A83}
+\begin{document}
+\begin{tikzpicture}[
+  >=stealth,
+  eje/.style={->, semithick},
+  curva/.style={very thick, line cap=round},
+  guia/.style={gris, thin, dashed},
+  punto/.style={circle, fill, inner sep=0pt, minimum size=4pt}
+]
+% Gu\'ias
+\draw[guia] (0,4) -- (4,4) -- (4,0);
+\draw[guia] (0,0.5) -- (0.5,0.5) -- (0.5,0);
+\draw[guia] (4.24,2.56) -- (4.24,-0.56) -- (0.87,-0.56);
+\draw[guia] (4.24,-0.56) -- (3.37,0);
+% Ejes
+\draw[eje] (0,0) -- (5,0) node[right] {componentes};
+\draw[eje] (0,0) -- (0,5) node[above] {funcionamiento};
+\draw[eje] (0,0) -- (1.7,-1.1) node[right] {diversidad $\beta$};
+\node[below right, font=\small] at (4.25,0) {OK};
+\node[left, font=\small] at (0,4) {OK};
+% Recuperaci\'on
+\draw[->, curva, azul] (0.61,0.56) -- node[midway, sloped, above, black] {Compensaci\'on} (4.13,2.50);
+% Ecosistemas
+\node[punto] at (0.5,0.5) {};
+\node[right, font=\small] at (0.6,0.3) {ecosistema degradado};
+\node[punto] at (4,4) {};
+\node[right, font=\small] at (4.1,4.15) {ecosistema original};
+\node[punto] at (4.24,2.56) {};
+\end{tikzpicture}
+\end{document}
+```
 
 Los camiones que transportan sustancias químicas llevan un cartel naranja con dos números. El de arriba es el **número de riesgo**, que indica la clase de peligrosidad. El de abajo es el **número UN** (o número ONU), que identifica específicamente qué sustancia se transporta. Ante un derrame de material peligroso se utiliza la **Guía de Respuesta en Caso de Emergencia**, pensada para los primeros respondedores durante la fase inicial de un incidente en el transporte de materiales peligrosos. Tiene cinco secciones divididas por colores para que sea más fácil de usar:
 - **Blanca**: indicaciones generales de uso de la guía.
