@@ -338,18 +338,14 @@ Además de regiones y AZs, AWS ofrece **Local Zones** (mini AZs que extienden un
 
 Las **Virtual Private Cloud (VPCs)** son construcciones de red definidas por software (SDN) y permiten la implementación de recursos de las IaaS. Son regionales o globales y contienen subredes. El modelo **Software Defined Networking (SDN)** organiza la conectividad en una arquitectura modular de tres capas superpuestas:
 ```mermaid
-%%{init: {'themeVariables': { 'fontSize': '12px' }, 'flowchart': { 'nodeSpacing': 20, 'rankSpacing': 30 }}}%%
+%%{init: {'flowchart': {'nodeSpacing': 20, 'rankSpacing': 30}}}%%
 flowchart TD
-    A["Application Layer (Routing, Load Balancing)"]
-    B["Control Layer (SDN Controller)"]
-    C["Infrastructure Layer (Switches, Data Plane)"]
+    A["Application Layer<br>(Routing, Load Balancing)"]
+    B["Control Layer<br>(SDN Controller)"]
+    C["Infrastructure Layer<br>(Switches, Data Plane)"]
 
     A <-->|Northbound APIs| B
     B <-->|Southbound APIs| C
-
-    style A fill:#1e7b15,color:#fff
-    style B fill:#1e7b15,color:#fff
-    style C fill:#1e7b15,color:#fff
 ```
 - **Capa de aplicación**: aloja los servicios y políticas de red superiores.
 	- **Interfaz Northbound APIs**: comunica las aplicaciones y servicios con el controlador central.
@@ -436,7 +432,15 @@ En una **topología de VPN estática**, el túnel cifra la comunicación entre l
 - **Interconexión de Socio**: se proporciona conectividad a la VPC a través de un proveedor de servicios externo compatible.
 
 El **balanceo de cargas** permite distribuir las solicitudes de los usuarios entre conjuntos de instancias de cómputo para optimizar la disponibilidad y el rendimiento.
-![[Pasted image 20261005122141.png|center|591]]
+
+| **Alcance** | **Tráfico** | **Balanceador** | **Distribución** |
+| :---: | :---: | :---: | --- |
+| Global | Externo | HTTP(S) | Tráfico HTTP(S) entre los grupos de instancias según la proximidad al usuario, la URL solicitada o ambas |
+| Global | Externo | Proxy SSL | Tráfico HTTP(S) entre los grupos de instancias según la proximidad al usuario |
+| Global | Externo | Proxy TCP | Tráfico TCP entre los grupos de instancias según la proximidad al usuario |
+| Regional | Externo | De red | Tráfico entre un grupo de instancias dentro de una región. Puede balancear cualquier tipo de tráfico TCP/UDP |
+| Regional | Interno | Interno | Tráfico de máquinas virtuales de Google Cloud a un grupo de instancias en la misma región |
+
 El **balanceador global HTTP(S)** procesa las conexiones a través de un flujo estructurado por etapas lógicas. ![[Pasted image 20261005122237.png|center|618]]
 El paquete ingresa desde Internet hacia una IP global externa gestionada por una regla de reenvío global, la cual analiza la dirección, el protocolo y el puerto de entrada. Esta regla delega la solicitud a un proxy de destino asistido por un mapa de URL, el cual inspecciona el contenido de la petición para asociarla a un servicio de backend específico. Dicho servicio evalúa la capacidad de entrega de cada zona, el estado operativo reportado por las verificaciones de estado continuas y las reglas de firewall vigentes antes de despachar el paquete al grupo de instancias administradas correspondiente.
 
