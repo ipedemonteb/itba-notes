@@ -29,6 +29,7 @@ Docentes:
 - [[07. Bases de Datos NoSQL]]
 - [[08. MongoDB]]
 - [[09. Cassandra]]
+- [[10. Neo4j]]
 - [[11. Redis]]
 - [[12. HBase]]
 - [[13. DynamoDB]]
