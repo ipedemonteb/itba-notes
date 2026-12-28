@@ -41,4 +41,4 @@ Docentes:
 
 | N°  |          Tema          |                          Link                          |
 | :-: | :--------------------: | :----------------------------------------------------: |
-| TPO | Servidor Proxy SOCKSv5 | [Repositorio](https://github.com/ipedemonteb/tpo-bdii) |
+| TPO | Servidor Proxy SOCKSv5 | [Repositorio](https://github.com/ipedemonteb/tpe-protos) |
