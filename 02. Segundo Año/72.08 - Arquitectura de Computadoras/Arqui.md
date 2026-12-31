@@ -25,6 +25,10 @@ Docentes:
 - [[01. Binarios]]
 - [[02. Procesadores y Lenguaje Assembler]]
 - [[03. Assembler y C]]
+- [[04. Memoria y Entrada y Salida]]
+- [[05. Modo Protegido]]
+- [[06. Memoria Caché]]
+- [[07. ARM]]
 
 ---
 ## 📝 Trabajos Prácticos
