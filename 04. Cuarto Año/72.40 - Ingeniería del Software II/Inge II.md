@@ -12,7 +12,7 @@ Docentes:
 |       Recurso        |                                                                   Link                                                                   |
 | :------------------: | :--------------------------------------------------------------------------------------------------------------------------------------: |
 |       Apuntes        | [Inge II - Apuntes](https://docs.google.com/document/d/10ofRHRPTIHiIqqvtWpqWC4M-vHcnpPGywhsUmSqEiVI/edit?tab=t.0#heading=h.84t58wa4av5i) |
-| Atributos de Calidad |                        [Documento](https://drive.google.com/drive/u/0/folders/1Cb-zAYk4BRsGTU7B8_YT5VTil_5MxKi8)                         |
+| Atributos de Calidad |                     [Documento](https://drive.google.com/file/d/1cemUIiFwHKWm8H7h6iwJr_gf__SMzp6S/view?usp=sharing)                      |
 |        Useful        |                         [Carpeta](https://drive.google.com/drive/u/0/folders/1Cb-zAYk4BRsGTU7B8_YT5VTil_5MxKi8)                          |
 |   Exámenes Viejos    |   [Inge II - Exámenes Viejos](https://docs.google.com/document/d/1l0QNKbB5wllFn8Z99XS1RDguTLkFnpcgCGrjyRwmBt0/edit?tab=t.suiw0nobddgz)   |
 |        Final         |                [Documento](https://docs.google.com/document/d/10VtFcq-wGgHHnXK4JKpeIPSgluqeWKwfmxCtrNRI04k/edit?tab=t.0)                 |

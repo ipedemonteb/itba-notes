@@ -9,13 +9,13 @@ Docentes:
 ---
 ## 🔗 Links Útiles
 
-|     Recurso     |                                                  Link                                                   |
-| :-------------: | :-----------------------------------------------------------------------------------------------------: |
-|     Apuntes     |     [Forma III - Apuntes](https://drive.google.com/drive/folders/1IV_HbhE0d68MweZ1sD8dRyXDsh3Lon64)     |
-|   Actividades   |   [Forma III - Actividades](https://drive.google.com/drive/folders/1SYdSPGqORUd-M-gvvrUD_yjJqgHWE1Vv)   |
-|     Resumen     |     [Forma III - Resumen](https://drive.google.com/drive/folders/1EcfFsqlfKjmAM0ju2PYFEqze4CP3F6WY)     |
-| Exámenes Viejos | [Forma III - Exámenes Viejos](https://drive.google.com/drive/folders/1b1y1yM1ATmScrOb2uBD9c3BjwvAwU5E1) |
-|      Utils      |      [Forma III - Utils](https://drive.google.com/drive/folders/1fiFZVVOePrmHp14Bk5CE0pD6opdgXRVs)      |
+|     Recurso     |                                                   Link                                                    |
+| :-------------: | :-------------------------------------------------------------------------------------------------------: |
+|     Apuntes     |      [Forma III - Apuntes](https://drive.google.com/drive/folders/1IV_HbhE0d68MweZ1sD8dRyXDsh3Lon64)      |
+|   Actividades   |    [Forma III - Actividades](https://drive.google.com/drive/folders/1SYdSPGqORUd-M-gvvrUD_yjJqgHWE1Vv)    |
+|     Resumen     | [Forma III - Resumen](https://drive.google.com/file/d/1W-aIF5MPK63SSm7Au8reGBoMSENZq5re/view?usp=sharing) |
+| Exámenes Viejos |  [Forma III - Exámenes Viejos](https://drive.google.com/drive/folders/1b1y1yM1ATmScrOb2uBD9c3BjwvAwU5E1)  |
+|      Utils      |       [Forma III - Utils](https://drive.google.com/drive/folders/1fiFZVVOePrmHp14Bk5CE0pD6opdgXRVs)       |
 
 ---
 ## 📋 Índice de Unidades

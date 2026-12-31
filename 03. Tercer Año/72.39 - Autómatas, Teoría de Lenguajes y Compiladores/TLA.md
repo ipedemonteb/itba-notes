@@ -15,7 +15,7 @@ Docentes:
 |     Resumen     |      [TLA - Resumen](https://docs.google.com/document/d/1qVpsmj7kZh6Ie8jeopMmAxG6hme0M5aegneM4W41jsA/edit?tab=t.0#heading=h.kclhjeeehjst)      |
 |     Useful      |                            [TLA - Useful](https://drive.google.com/drive/folders/15aZbNdkDivKIb03Hv-SrN2BDcql8pmfl)                            |
 |      Guías      |                            [TLA - Guías](https://drive.google.com/drive/folders/1XTVvifC1EdbznAcfhOayG1nzKipOvd6O)                             |
-| Demostraciones  |                    [TLA - Demostraciones (Final)](https://drive.google.com/drive/folders/16hkRXBsmc4m54T72BpWdfVhYb_PQm8_t)                    |
+| Demostraciones  |               [TLA - Demostraciones (Final)](https://drive.google.com/file/d/1mKH0kETk9scYai3dSBcLgZNWN_EKauqz/view?usp=sharing)               |
 | Exámenes Viejos |                       [TLA - Exámenes Viejos](https://drive.google.com/drive/folders/1ign1HIRxGXo-bQ75Yo3PyL35Ya_LAXmT)                        |
 
 ---

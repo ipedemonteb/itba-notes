@@ -11,13 +11,13 @@ Docentes:
 ---
 ## 🔗 Links Útiles
 
-|     Recurso     |                                                Link                                                 |
-| :-------------: | :-------------------------------------------------------------------------------------------------: |
-|     Apuntes     |     [Redes - Apuntes](https://drive.google.com/drive/folders/1dQXYqiP9B2-Z0hmywDNgcWsQ_Sh7lc6B)     |
-|    Práctica     |    [Redes - Práctica](https://drive.google.com/drive/folders/17ZYX-ZisBSw87pqU_jgoqmeUumfadCM_)     |
-|     Resumen     |     [Redes - Resumen](https://drive.google.com/drive/folders/1Uhla-Y-oavU3I8ZiNReCaTPpYf2jqFwz)     |
-|      Guías      |      [Redes - Guías](https://drive.google.com/drive/folders/153oDVpsSIPpiRxi63EiJMkW-PbCzJFD7)      |
-| Exámenes Viejos | [Redes - Exámenes Viejos](https://drive.google.com/drive/folders/1lNZodJCIGbwcMzIvYkJhpaOpyv4k2cmb) |
+|     Recurso     |                                                 Link                                                  |
+| :-------------: | :---------------------------------------------------------------------------------------------------: |
+|     Apuntes     |      [Redes - Apuntes](https://drive.google.com/drive/folders/1dQXYqiP9B2-Z0hmywDNgcWsQ_Sh7lc6B)      |
+|    Práctica     |     [Redes - Práctica](https://drive.google.com/drive/folders/17ZYX-ZisBSw87pqU_jgoqmeUumfadCM_)      |
+|     Resumen     | [Redes - Resumen](https://drive.google.com/file/d/1nfQiCKrL3jPLuZkz9gPhZ9VsiKZV-vEb/view?usp=sharing) |
+|      Guías      |       [Redes - Guías](https://drive.google.com/drive/folders/153oDVpsSIPpiRxi63EiJMkW-PbCzJFD7)       |
+| Exámenes Viejos |  [Redes - Exámenes Viejos](https://drive.google.com/drive/folders/1lNZodJCIGbwcMzIvYkJhpaOpyv4k2cmb)  |
 
 ---
 ## 📋 Índice de Unidades

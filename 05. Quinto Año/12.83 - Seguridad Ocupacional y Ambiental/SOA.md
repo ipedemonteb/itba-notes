@@ -9,12 +9,12 @@ Docentes:
 ---
 ## 🔗 Links Útiles
 
-|     Recurso     |                                               Link                                                |
-| :-------------: | :-----------------------------------------------------------------------------------------------: |
-|     Apuntes     |     [SOA - Apuntes](https://drive.google.com/drive/folders/1QTyOVKhAgfs50l32I8TnZr2oUgBKl3hK)     |
-|    Recursos     |    [SOA - Recursos](https://drive.google.com/drive/folders/18S3RiO5yO4zEW2pH18pTfxot3W_5Tb5v)     |
-|     Resumen     |     [SOA - Resumen](https://drive.google.com/drive/folders/1pWS2joM2XCvs3-GSePOp60CMy65sthX5)     |
-| Exámenes Viejos | [SOA - Exámenes Viejos](https://drive.google.com/drive/folders/1bRK3gVeyoZtEzM_Q8R55PCPdS0QjFwPz) |
+|     Recurso     |                                                Link                                                 |
+| :-------------: | :-------------------------------------------------------------------------------------------------: |
+|     Apuntes     |      [SOA - Apuntes](https://drive.google.com/drive/folders/1QTyOVKhAgfs50l32I8TnZr2oUgBKl3hK)      |
+|    Recursos     |     [SOA - Recursos](https://drive.google.com/drive/folders/18S3RiO5yO4zEW2pH18pTfxot3W_5Tb5v)      |
+|     Resumen     | [SOA - Resumen](https://drive.google.com/file/d/11PInkK4um7jWhODHA11FCgOUu4UVBS-V/view?usp=sharing) |
+| Exámenes Viejos |  [SOA - Exámenes Viejos](https://drive.google.com/drive/folders/1bRK3gVeyoZtEzM_Q8R55PCPdS0QjFwPz)  |
 
 ---
 ## 📋 Índice de Unidades
