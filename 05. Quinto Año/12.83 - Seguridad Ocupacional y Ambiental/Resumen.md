@@ -163,7 +163,7 @@ El órgano sensitivo del oído es la **cóclea**, que transforma las vibraciones
 - **Nivel de Presión Sonora (NPS)**: Se mide en decibeles (es la unidad de nivel de intensidad sonora). Se toma $20\cdot \log (P/Po)$.
 - **Umbral Audible (Po)**: $2 \times 10-5 \ \text{Newton}/\text{m}^2 = \text{Pascal}$ (a $1000 \text{Hz}$).
 - **Umbral de Dolor**: $20 \ \text{Newton}/\text{m}^2 = \text{Pa}$
-- **Zona Audible**: $20\text{Hz}$ (graves) a $20.000Hz$ (agudos)
+- **Zona Audible**: $20\text{Hz}$ (graves) a $20.000\text{Hz}$ (agudos)
 - **Nivel Sonoro Continuo Equivalente (NSCE)**: Ningún trabajador podrá estar expuesto a:
 	- Dosis superior a $85\text{dB}$ (A) de NSCE para una jornada de 8 h y 48 h semanales. 
 	- Dosis superior a $115\text{dB}$ (A) sin protección individual ininterrumpida mientras dure la agresión sonora. 
@@ -928,7 +928,7 @@ A partir de la rueda de estrategias LiDS (The LiDS Wheel, Van Hemel 1995), podem
 
 Un **indicador** es algo que nos ayuda a llevar registro y seguimiento de lo que nos interesa medir. La **huella ecológica** es un indicador ambiental que mide el impacto que ejerce sobre su entorno una persona o comunidad humana determinada, o más precisamente, las actividades que esa persona o comunidad genera. Se expresa como el área (tierra y agua) biológicamente productiva necesaria para generar los recursos naturales que consume y absorber los desechos que genera esa persona o comunidad humana. Se mide en **hectáreas globales (hag)**.
 
-La **huella de carbono** mide los **gases de efecto invernadero (GEI)**, cuantificados como emisiones de $CO_2$ equivalente en toneladas, que son liberados a la atmósfera como resultado de la actividad humana. Según la norma ISO 14064-1:2018, el cálculo se organiza en tres alcances operacionales.
+La **huella de carbono** mide los **gases de efecto invernadero (GEI)**, cuantificados como emisiones de $\text{CO}_2$ equivalente en toneladas, que son liberados a la atmósfera como resultado de la actividad humana. Según la norma ISO 14064-1:2018, el cálculo se organiza en tres alcances operacionales.
 - **Alcance 1**: emisiones directas de GEI. 
 - **Alcance 2**: emisiones indirectas de GEI asociadas a la electricidad. 
 - **Alcance 3**: otras emisiones indirectas. 

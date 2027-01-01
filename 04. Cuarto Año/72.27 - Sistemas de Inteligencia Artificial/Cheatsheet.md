@@ -48,15 +48,15 @@ Las **búsquedas informadas** tienen más información para comparar entre dos e
 
 Una heurística es **admisible** si nunca sobreestima el costo real ($h(e) \leq$ costo a la solución, para todo $e$). La heurística **perfecta** (que estima el costo real) se denomina heurística estrella: $h^*(n)$.
 
-Definimos un algoritmo de búsqueda genérico de la siguiente forma. Dados un árbol de búsqueda $Tr$, un conjunto frontera $Fr$ y un conjunto de nodos explorados $Exp$, el procedimiento es:
-1. Crear $Tr$, $Fr$ (y $Exp$) inicialmente vacíos.
-2. Insertar nodo inicial $n_0$ en $Tr$ y $Fr$.
-3. Mientras $Fr$ no esté vacía...
-	1. Extraer primer nodo de $Fr$ $\Rightarrow$ Nodo $n$
-	2. Si es goal: Devolver la solución, formada por el arco entre la raíz $n_0$, y el nodo $n$ en $Tr$. Termina Algoritmo.
-	3. Expandir el nodo $n$, generando los sucesores. Ingresar dichos sucesores en $Fr$ y colocarlos en $Tr$ como nodos sucesores de $n$. Agregar $n$ a $Exp$.
-4. Reordenar $Fr$ según un criterio dado (depende del método de búsqueda).
-5. Ir al Paso 3. Si $Fr$ está vacía en el Paso 3, no existe solución alcanzable.
+Definimos un algoritmo de búsqueda genérico de la siguiente forma. Dados un árbol de búsqueda $\text{Tr}$, un conjunto frontera $\text{Fr}$ y un conjunto de nodos explorados $\text{Exp}$, el procedimiento es:
+1. Crear $\text{Tr}$, $\text{Fr}$ (y $\text{Exp}$) inicialmente vacíos.
+2. Insertar nodo inicial $n_0$ en $\text{Tr}$ y $\text{Fr}$.
+3. Mientras $\text{Fr}$ no esté vacía...
+	1. Extraer primer nodo de $\text{Fr}$ $\Rightarrow$ Nodo $n$
+	2. Si es goal: Devolver la solución, formada por el arco entre la raíz $n_0$, y el nodo $n$ en $\text{Tr}$. Termina Algoritmo.
+	3. Expandir el nodo $n$, generando los sucesores. Ingresar dichos sucesores en $\text{Fr}$ y colocarlos en $\text{Tr}$ como nodos sucesores de $n$. Agregar $n$ a $\text{Exp}$.
+4. Reordenar $\text{Fr}$ según un criterio dado (depende del método de búsqueda).
+5. Ir al Paso 3. Si $\text{Fr}$ está vacía en el Paso 3, no existe solución alcanzable.
 
 >[!INFO] Cuándo Usarlos
 >Los métodos de búsqueda son particularmente efectivos para resolver problemas que pueden modelarse mediante un conjunto de estados concretos y acciones que permiten transicionar entre ellos, donde el objetivo es encontrar una secuencia de pasos que lleve desde un estado inicial hasta una solución óptima. Estos métodos son fundamentales cuando se busca optimizar el costo de una solución, ya sea minimizando el uso de recursos, el tiempo de procesamiento o la cantidad de acciones necesarias.
@@ -223,7 +223,7 @@ $$\begin{gathered}E(O) = \frac{1}{2} \sum_{\mu=0}^{p-1} (\zeta^{\mu} - O^{\mu})^
 
 El **Perceptrón Simple No Lineal** se utiliza en escenarios donde no es posible ajustar los datos mediante una línea recta, requiriendo en su lugar el uso de una función de naturaleza no lineal. La diferencia fundamental con respecto al modelo lineal radica en el cambio de la función de activación, sustituyendo la identidad por funciones de tipo sigmoideo, como la tangente hiperbólica (tanh) o la función logística. La regla de actualización de los pesos sinápticos se ajusta para incluir la derivada de la función de activación elegida. Esto permite que el entrenamiento siga siendo un proceso iterativo basado en el descenso del gradiente, con la ventaja de que el sistema puede emplear cualquier función de activación siempre y cuando sea derivable.
 $$\begin{gathered}
-O = \theta\left( \sum_{i=0}^{n} x_i \cdot w_i \right) \qquad \begin{array}{ll} \theta(x) = \tanh(\beta x) & Im = (-1, 1) \\[2ex] \theta(x) = \frac{1}{1+e^{-2\beta x}} & Im = (0, 1) \end{array} \\[2ex]
+O = \theta\left( \sum_{i=0}^{n} x_i \cdot w_i \right) \qquad \begin{array}{ll} \theta(x) = \tanh(\beta x) & \text{Im} = (-1, 1) \\[2ex] \theta(x) = \frac{1}{1+e^{-2\beta x}} & \text{Im} = (0, 1) \end{array} \\[2ex]
 \Delta w = -\eta \frac{\partial E}{\partial w} = \eta \displaystyle\sum_{\mu=0}^{p-1} (\zeta^{\mu} - O^{\mu}) \theta'(h) x^{\mu}
 \end{gathered}
 $$

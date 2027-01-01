@@ -757,11 +757,11 @@ El **apalancamiento operativo** refleja la cantidad de costos fijos que tiene in
 Comparamos dos estructuras de costos frente a un mismo mercado, el Plan A, con costos fijos de $\$20.000$, y el Plan B, con $\$60.000$. Los costos fijos amplifican los resultados (apalancamiento operativo). B gana más cuando las ventas son altas y pierde más cuando son bajas. Así, B tiene un $ROIC$ esperado de $12\%$ con un desvío de $14{,}8\%$, contra $9\%$ y $7{,}4\%$ de A. Ninguno es mejor en términos absolutos, sino que reflejan el compromiso entre riesgo y retorno, ya que más rendimiento exige más riesgo.
 
 El **punto de equilibrio** (break-even) es la cantidad en la que el $EBIT$ es cero. Se obtiene igualando ingresos y costos:
-$$Q_{BE} = \frac{F}{p - cv}$$
+$$Q_{BE} = \frac{F}{p - \text{cv}}$$
 Donde:
 - $F$: costos fijos
 - $p$: precio
-- $cv$: costo variable unitario
+- $\text{cv}$: costo variable unitario
 
 El riesgo financiero funciona de manera muy parecida al operativo, pero del lado del financiamiento. Se trata de elegir alternativas de financiamiento que implican costos fijos, que son sobre todo la **deuda** y las acciones preferidas. Esto nos permite distinguir dos betas:
 - **Beta no apalancado** ($\beta_U$): refleja el riesgo de negocio, es decir, el riesgo que tendría la firma suponiendo que no tiene nada de deuda.
@@ -775,7 +775,7 @@ Entendido el riesgo que estamos corriendo, la pregunta es si hay algún punto qu
 $$\text{Valor} = \sum_{t=1}^{n} \frac{FCF_t}{(1 + WACC)^t}$$
 Con:
 $$WACC=\frac{E}{E+D}\times K_e+\frac{D}{E+D}\times K_d\times(1-T)$$
-Como los flujos de la firma ($EBIT(1-T) - \Delta BU - \Delta K_{top}$) no dependen del nivel de deuda, maximizar el valor equivale a **minimizar el $WACC$**. Dado que la deuda es más barata que el equity, podríamos pensar que conviene endeudarse al máximo, pero el mercado no presta a la misma tasa a una empresa muy endeudada que a una poco endeudada. El costo de la deuda sube con el endeudamiento, pasando de $8\%$ sin deuda a $14\%$ con un $60\%$ de deuda. Para encontrar la estructura óptima, entonces, falta ver cómo se comporta el costo del equity.
+Como los flujos de la firma ($EBIT(1-T) - \Delta BU - \Delta K_{\text{top}}$) no dependen del nivel de deuda, maximizar el valor equivale a **minimizar el $WACC$**. Dado que la deuda es más barata que el equity, podríamos pensar que conviene endeudarse al máximo, pero el mercado no presta a la misma tasa a una empresa muy endeudada que a una poco endeudada. El costo de la deuda sube con el endeudamiento, pasando de $8\%$ sin deuda a $14\%$ con un $60\%$ de deuda. Para encontrar la estructura óptima, entonces, falta ver cómo se comporta el costo del equity.
 
 Miller y Modigliani estudiaron cómo afecta el endeudamiento al valor de la empresa en dos escenarios.
 - Sin impuestos, el valor no cambia ($V_L = V_U$), la empresa vale por lo que generan sus activos, y el mayor costo que exige el accionista por el riesgo adicional compensa exactamente la deuda más barata, por lo que el $WACC$ se mantiene constante.
@@ -802,10 +802,10 @@ Si conocemos el $\beta_L$ para un $D/E_1$ y queremos saber cuál sería para un 
 $$\beta_U = \frac{\beta_L}{1 + (1-T)\frac{D}{E}}$$
 
 Para lograr el efecto de apalancamiento hay que endeudarse a una tasa menor que la rentabilidad operativa. La relación entre rentabilidad y endeudamiento suele escribirse como:
-$$ROE = R_{op}^{\text{desp. imp.}} + \left(R_{op}^{\text{antes imp.}} - i\right) \times \frac{D}{E} \times (1-T)$$
+$$ROE = R_{\text{op}}^{\text{desp. imp.}} + \left(R_{\text{op}}^{\text{antes imp.}} - i\right) \times \frac{D}{E} \times (1-T)$$
 Donde:
-- $R_{op}^{\text{antes imp.}} = \frac{EBIT}{\text{Activos}} = \frac{EBIT}{D+E}$
-- $R_{op}^{\text{desp. imp.}} = R_{op}^{\text{antes imp.}} \times (1-T)$
+- $R_{\text{op}}^{\text{antes imp.}} = \frac{EBIT}{\text{Activos}} = \frac{EBIT}{D+E}$
+- $R_{\text{op}}^{\text{desp. imp.}} = R_{\text{op}}^{\text{antes imp.}} \times (1-T)$
 - $ROE = \frac{\text{Utilidad Neta}}{E}$
 - $i$: tasa a la que se endeuda la empresa
 
